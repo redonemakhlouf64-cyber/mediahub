@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-12-10T20:11:25+00:00",
+  "build": {
+    "command": "npm run build",
+    "duration_seconds": 24.79,
+    "sourcemaps": true,
+    "out_dir": "frontend/dist"
+  },
+  "bundle": {
+    "assets": [
+      {
+        "file": "index-D3bvMH-q.js",
+        "kind": "entry js",
+        "raw_bytes": 480957,
+        "gzip_bytes": 146955
+      },
+      {
+        "file": "react-CLc7YY5z.js",
+        "kind": "vendor js (react/react-dom/router)",
+        "raw_bytes": 164864,
+        "gzip_bytes": 53700
+      },
+      {
+        "file": "icons-DT3K8bjM.js",
+        "kind": "icons js (lucide)",
+        "raw_bytes": 49589,
+        "gzip_bytes": 9493
+      },
+      {
+        "file": "index-D75ajpX_.css",
+        "kind": "stylesheet",
+        "raw_bytes": 26725,
+        "gzip_bytes": 6162
+      }
+    ],
+    "initial_payload_gzip_bytes": 216310,
+    "initial_payload_gzip_kib": 211.2,
+    "budget_gzip_bytes": 262144,
+    "budget": "initial payload <= 256 KiB gzip",
+    "status": "pass"
+  },
+  "runtime_characteristics": [
+    "Fully static single-page app (hash routing, base './') — no server rendering, no SSR waterfalls.",
+    "All processing (images, audio, subtitles, PDF, metadata, QR, GIF) runs locally in the browser; no media is uploaded anywhere.",
+    "Long jobs (conversion, compression, contact sheets, WebM export) run through the shared job queue with real progress events.",
+    "Code-split by vendor (react/icons manual chunks); tool workspaces mount on demand inside ToolPage."
+  ],
+  "measurement_notes": [
+    "gzip sizes measured with Python gzip level 9 over the built dist assets.",
+    "Test suite duration measured on-device (Termux/Android) — CI runners are typically faster."
+  ]
+}

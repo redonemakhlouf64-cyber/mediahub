@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-12-10T20:11:25+00:00",
+  "environment": {
+    "platform": "android (Termux)",
+    "node": "v22.23.5",
+    "python": "3.14.10",
+    "ffmpeg": "9.1 (available for backend/local use, not required by the web app)"
+  },
+  "frontend": {
+    "typecheck": {
+      "command": "npx tsc --noEmit",
+      "errors": 0,
+      "status": "pass"
+    },
+    "tests": {
+      "command": "npx vitest run",
+      "files": 42,
+      "passed": 490,
+      "failed": 0,
+      "duration_seconds": 127,
+      "status": "pass"
+    },
+    "build": {
+      "command": "npm run build",
+      "status": "pass",
+      "duration_seconds": 24.79
+    }
+  },
+  "backend": {
+    "tests": {
+      "command": "pytest -q",
+      "passed": 26,
+      "failed": 0,
+      "status": "pass"
+    }
+  },
+  "research_integrity": {
+    "command": "python3 scripts/merge_research.py",
+    "repositories": 192,
+    "schema_errors": 0,
+    "status": "pass"
+  },
+  "ci_parity": [
+    "frontend job: npm ci && npm run typecheck && npm test && npm run build",
+    "backend job: pip install -r requirements.txt && pytest -q",
+    "research-integrity job: python scripts/merge_research.py (schema gate)"
+  ],
+  "notes": [
+    "All numbers above were produced by running the commands in this repository on the release candidate.",
+    "No test is skipped or skipped-by-default; there are no todo/failing tests."
+  ]
+}

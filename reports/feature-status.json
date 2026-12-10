@@ -1,0 +1,792 @@
+{
+  "generated_at": "2026-12-10T20:11:25+00:00",
+  "source_of_truth": "frontend/src/registry/tools.ts",
+  "totals": {
+    "tools": 59,
+    "usable_in_browser_build": 34,
+    "by_status": {
+      "IMPLEMENTED_WITH_LIMITATIONS": 12,
+      "IMPLEMENTED": 22,
+      "REQUIRES_BACKEND": 24,
+      "REQUIRES_GPU": 1
+    }
+  },
+  "capability_status_vocabulary": [
+    "IMPLEMENTED",
+    "IMPLEMENTED_WITH_LIMITATIONS",
+    "EXPERIMENTAL",
+    "REQUIRES_GPU",
+    "REQUIRES_BACKEND",
+    "BLOCKED",
+    "NOT_IMPLEMENTED"
+  ],
+  "tools": [
+    {
+      "id": "video-editor",
+      "name": "Video Editor",
+      "category": "video",
+      "status": "IMPLEMENTED_WITH_LIMITATIONS",
+      "runtime": "browser",
+      "route": "/video-editor",
+      "usable_in_browser_build": true,
+      "status_note": "Timeline, preview, trimming, splitting, merging, text overlays, speed, filters and WebCodecs/MediaRecorder export are implemented in-browser. Advanced effects (stabilization, chroma key, AI segmentation) require the optional backend.",
+      "evidence": [
+        "/video-editor — dedicated workspace (VideoEditorApp)"
+      ]
+    },
+    {
+      "id": "image-studio",
+      "name": "Image Studio",
+      "category": "image",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/image-studio",
+      "usable_in_browser_build": true,
+      "status_note": "All operations run locally in your browser via Canvas; no uploads leave the device.",
+      "evidence": [
+        "/image-studio — dedicated workspace"
+      ]
+    },
+    {
+      "id": "audio-studio",
+      "name": "Audio Studio",
+      "category": "audio",
+      "status": "IMPLEMENTED_WITH_LIMITATIONS",
+      "runtime": "browser",
+      "route": "/audio-studio",
+      "usable_in_browser_build": true,
+      "status_note": "This workspace aggregates the implemented audio tools: waveform inspection (zoom, playhead sync, true-peak/RMS stats, PNG export), WAV conversion with channel remix + resampling, and loudness compression with measured before/after peaks. Sample-accurate trim/fade editing and MP3/AAC output require the optional backend.",
+      "evidence": [
+        "/audio-studio — workspace aggregating waveform-viewer, audio-converter, audio-compressor"
+      ]
+    },
+    {
+      "id": "downloader",
+      "name": "Downloader Center",
+      "category": "download",
+      "status": "IMPLEMENTED_WITH_LIMITATIONS",
+      "runtime": "hybrid",
+      "route": "/downloader",
+      "usable_in_browser_build": true,
+      "status_note": "URL detection, validation and direct-media downloads work fully in the browser. Platform extractors (YouTube, TikTok, Instagram, …) require the optional self-hosted backend; without it those sources are shown as unavailable rather than pretending to work.",
+      "evidence": [
+        "/downloader — dedicated page"
+      ]
+    },
+    {
+      "id": "subtitle-studio",
+      "name": "Subtitle Studio",
+      "category": "subtitle",
+      "status": "IMPLEMENTED_WITH_LIMITATIONS",
+      "runtime": "hybrid",
+      "route": "/subtitle-studio",
+      "usable_in_browser_build": true,
+      "status_note": "Editing, SRT/VTT import/export, timing, styling and preview are implemented locally. Automatic transcription and translation require the optional backend (Whisper / local translation models).",
+      "evidence": [
+        "/subtitle-studio — dedicated workspace (SRT/VTT editor)"
+      ]
+    },
+    {
+      "id": "design-studio",
+      "name": "Design Studio",
+      "category": "design",
+      "status": "IMPLEMENTED_WITH_LIMITATIONS",
+      "runtime": "browser",
+      "route": "/design-studio",
+      "usable_in_browser_build": true,
+      "status_note": "This workspace aggregates the implemented design tools: typography animation studio (86 presets, CSS + PNG export), thumbnail maker (4 templates, exact canvas sizes), sticker maker (manual cutout tools) and color palette extraction. The layered canvas designer itself is not yet available; AI-generated assets require the optional backend.",
+      "evidence": [
+        "/design-studio — workspace aggregating text-studio, thumbnail-maker, sticker-maker, color-palette"
+      ]
+    },
+    {
+      "id": "ai-image-studio",
+      "name": "AI Image Studio",
+      "category": "ai",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "hybrid",
+      "route": "/ai/image",
+      "usable_in_browser_build": false,
+      "status_note": "Model registry and job pipeline are in place. Running generation models needs the optional backend with downloaded weights; without it the workspace honestly reports unavailable.",
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "ai-video-enhance",
+      "name": "AI Video Enhancement",
+      "category": "ai",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "hybrid",
+      "route": "/ai/video",
+      "usable_in_browser_build": false,
+      "status_note": "Pipeline, hardware detection and honest quality reporting are designed in. Model inference (ESRGAN/RIFE/etc.) requires the optional backend and weights.",
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "background-studio",
+      "name": "Background Studio",
+      "category": "video",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "hybrid",
+      "route": "/background-studio",
+      "usable_in_browser_build": false,
+      "status_note": "Chroma-key (green screen) runs in-browser. AI matting models (SAM 2, RVM, BiRefNet) require the optional backend.",
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "video-converter",
+      "name": "Video Converter",
+      "category": "video",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/tools/video-converter",
+      "usable_in_browser_build": false,
+      "status_note": "Requires the optional FFmpeg backend. The browser cannot reliably remux arbitrary codecs.",
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "video-compressor",
+      "name": "Video Compressor",
+      "category": "video",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/tools/video-compressor",
+      "usable_in_browser_build": false,
+      "status_note": "Requires the optional FFmpeg backend.",
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "audio-converter",
+      "name": "Audio Converter",
+      "category": "audio",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/tools/audio-converter",
+      "usable_in_browser_build": true,
+      "status_note": "Decodes via Web Audio API and encodes with the bundled WAV/PCM encoder plus browser-native encoders where supported.",
+      "evidence": [
+        "workspace component: frontend/src/tools/av/"
+      ]
+    },
+    {
+      "id": "image-converter",
+      "name": "Image Converter",
+      "category": "image",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/tools/image-converter",
+      "usable_in_browser_build": true,
+      "status_note": "Canvas-based conversion, fully local.",
+      "evidence": [
+        "workspace component: frontend/src/tools/image/"
+      ]
+    },
+    {
+      "id": "image-compressor",
+      "name": "Image Compressor",
+      "category": "image",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/tools/image-compressor",
+      "usable_in_browser_build": true,
+      "status_note": null,
+      "evidence": [
+        "workspace component: frontend/src/tools/image/"
+      ]
+    },
+    {
+      "id": "audio-compressor",
+      "name": "Audio Compressor",
+      "category": "audio",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/tools/audio-compressor",
+      "usable_in_browser_build": true,
+      "status_note": "Web Audio API DynamicsCompressorNode chain with WAV export.",
+      "evidence": [
+        "workspace component: frontend/src/tools/av/"
+      ]
+    },
+    {
+      "id": "metadata-inspector",
+      "name": "Metadata Inspector",
+      "category": "tools",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/tools/metadata-inspector",
+      "usable_in_browser_build": true,
+      "status_note": "Probes media with native browser decoders plus direct box/EXIF parsing for MP4 and JPEG.",
+      "evidence": [
+        "workspace component: frontend/src/tools/media/"
+      ]
+    },
+    {
+      "id": "gif-maker",
+      "name": "GIF Maker",
+      "category": "tools",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/tools/gif-maker",
+      "usable_in_browser_build": true,
+      "status_note": "In-browser GIF encoder (LZW) with frame sampling and palette control.",
+      "evidence": [
+        "workspace component: frontend/src/tools/media/"
+      ]
+    },
+    {
+      "id": "gif-to-video",
+      "name": "GIF ⇄ Video Converter",
+      "category": "tools",
+      "status": "IMPLEMENTED_WITH_LIMITATIONS",
+      "runtime": "browser",
+      "route": "/tools/gif-video",
+      "usable_in_browser_build": true,
+      "status_note": "Video→GIF works via canvas frame capture; GIF→video uses MediaRecorder (WebM). MP4 output requires the backend.",
+      "evidence": [
+        "workspace component: frontend/src/tools/media/"
+      ]
+    },
+    {
+      "id": "batch-processor",
+      "name": "Batch Processor",
+      "category": "tools",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/tools/batch",
+      "usable_in_browser_build": true,
+      "status_note": "Batch queue drives any registered browser-side tool pipeline.",
+      "evidence": [
+        "workspace component: frontend/src/tools/av/"
+      ]
+    },
+    {
+      "id": "qr-generator",
+      "name": "QR Code Generator",
+      "category": "tools",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/tools/qr-generator",
+      "usable_in_browser_build": true,
+      "status_note": "Original QR encoder implementation (byte mode, error correction levels), PNG/SVG export.",
+      "evidence": [
+        "workspace component: frontend/src/tools/media/"
+      ]
+    },
+    {
+      "id": "waveform-viewer",
+      "name": "Waveform & Visualizer",
+      "category": "audio",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/tools/waveform",
+      "usable_in_browser_build": true,
+      "status_note": null,
+      "evidence": [
+        "workspace component: frontend/src/tools/av/"
+      ]
+    },
+    {
+      "id": "contact-sheet",
+      "name": "Contact Sheet Generator",
+      "category": "tools",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/tools/contact-sheet",
+      "usable_in_browser_build": true,
+      "status_note": "Samples frames from video via seek-and-capture and composes a PNG grid.",
+      "evidence": [
+        "workspace component: frontend/src/tools/av/"
+      ]
+    },
+    {
+      "id": "scene-detector",
+      "name": "Scene Detector",
+      "category": "video",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/tools/scene-detector",
+      "usable_in_browser_build": true,
+      "status_note": "Browser-side histogram-difference detection. Backend (PySceneDetect) offers higher accuracy.",
+      "evidence": [
+        "workspace component: frontend/src/tools/av/"
+      ]
+    },
+    {
+      "id": "video-screenshots",
+      "name": "Frame Screenshot Extractor",
+      "category": "video",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/tools/frame-extractor",
+      "usable_in_browser_build": true,
+      "status_note": null,
+      "evidence": [
+        "workspace component: frontend/src/tools/av/"
+      ]
+    },
+    {
+      "id": "aspect-converter",
+      "name": "Aspect Ratio Converter",
+      "category": "video",
+      "status": "IMPLEMENTED_WITH_LIMITATIONS",
+      "runtime": "browser",
+      "route": "/tools/aspect",
+      "usable_in_browser_build": true,
+      "status_note": "Image aspect conversion is complete; video reframing requires the backend.",
+      "evidence": [
+        "workspace component: frontend/src/tools/image/"
+      ]
+    },
+    {
+      "id": "duplicate-detector",
+      "name": "Duplicate Media Detector",
+      "category": "tools",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/tools/duplicates",
+      "usable_in_browser_build": true,
+      "status_note": "Average/perceptual hash comparison for images; file hash + duration for video.",
+      "evidence": [
+        "workspace component: frontend/src/tools/image/"
+      ]
+    },
+    {
+      "id": "smart-renamer",
+      "name": "Smart File Renamer",
+      "category": "tools",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/tools/renamer",
+      "usable_in_browser_build": true,
+      "status_note": null,
+      "evidence": [
+        "workspace component: frontend/src/tools/av/"
+      ]
+    },
+    {
+      "id": "pdf-image",
+      "name": "PDF ⇄ Image",
+      "category": "tools",
+      "status": "IMPLEMENTED_WITH_LIMITATIONS",
+      "runtime": "browser",
+      "route": "/tools/pdf-image",
+      "usable_in_browser_build": true,
+      "status_note": "Image → PDF works fully in-browser: JPEGs embedded losslessly, other formats re-encoded to JPEG at 92%, one page per image, measured output size. PDF → image rendering requires pdf.js and is NOT available in this build (backend stage).",
+      "evidence": [
+        "workspace component: frontend/src/tools/pdf/"
+      ]
+    },
+    {
+      "id": "ai-tts",
+      "name": "Text to Speech",
+      "category": "ai",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/ai/tts",
+      "usable_in_browser_build": false,
+      "status_note": "Piper/Coqui-class models run on the optional backend.",
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "ai-transcription",
+      "name": "Speech to Text",
+      "category": "ai",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/ai/transcription",
+      "usable_in_browser_build": false,
+      "status_note": "Whisper/faster-whisper on the optional backend.",
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "ai-separation",
+      "name": "Vocal & Instrument Separation",
+      "category": "ai",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/ai/separation",
+      "usable_in_browser_build": false,
+      "status_note": "Demucs/MDX-class models on the optional backend.",
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "ai-music",
+      "name": "Music & SFX Generation",
+      "category": "ai",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/ai/music",
+      "usable_in_browser_build": false,
+      "status_note": "MusicGen/Stable-Audio-class models on the optional backend.",
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "ai-translate",
+      "name": "AI Translation",
+      "category": "ai",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "hybrid",
+      "route": "/ai/translate",
+      "usable_in_browser_build": false,
+      "status_note": "No translation engine ships in this release — nothing was faked here. Local neural translation (NLLB-class) and subtitle batch translation arrive with the optional backend.",
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "ai-write",
+      "name": "AI Writing Assistant",
+      "category": "ai",
+      "status": "IMPLEMENTED_WITH_LIMITATIONS",
+      "runtime": "browser",
+      "route": "/ai/writing",
+      "usable_in_browser_build": true,
+      "status_note": "Rule-based template composer works offline now; LLM-backed drafting requires connecting a model endpoint in Settings.",
+      "evidence": [
+        "workspace component: frontend/src/tools/text/"
+      ]
+    },
+    {
+      "id": "ai-video-gen",
+      "name": "AI Video Generation",
+      "category": "ai",
+      "status": "REQUIRES_GPU",
+      "runtime": "backend",
+      "route": "/ai/video-gen",
+      "usable_in_browser_build": false,
+      "status_note": "SVD/CogVideoX/Wan/LTX-class models need a GPU backend (typically 8–24 GB VRAM). The registry shows requirements before launching jobs.",
+      "evidence": [
+        "honest placeholder — REQUIRES_GPU; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "dl-direct",
+      "name": "Direct Media URLs",
+      "category": "download",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/downloader?source=direct",
+      "usable_in_browser_build": true,
+      "status_note": "Validated URL fetch with progress, size checks and safe filenames.",
+      "evidence": [
+        "Downloader Center page (source detection + honest availability)"
+      ]
+    },
+    {
+      "id": "dl-youtube",
+      "name": "YouTube",
+      "category": "download",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/downloader?source=youtube",
+      "usable_in_browser_build": false,
+      "status_note": "Requires the optional self-hosted extractor backend (yt-dlp based). Not offered in browser-only mode.",
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "dl-tiktok",
+      "name": "TikTok",
+      "category": "download",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/downloader?source=tiktok",
+      "usable_in_browser_build": false,
+      "status_note": "Requires the optional backend extractor. Watermark-free claims are never made.",
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "dl-instagram",
+      "name": "Instagram",
+      "category": "download",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/downloader?source=instagram",
+      "usable_in_browser_build": false,
+      "status_note": "Requires the optional backend extractor. Only public content the user is entitled to access.",
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "dl-facebook",
+      "name": "Facebook",
+      "category": "download",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/downloader?source=facebook",
+      "usable_in_browser_build": false,
+      "status_note": null,
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "dl-reddit",
+      "name": "Reddit",
+      "category": "download",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/downloader?source=reddit",
+      "usable_in_browser_build": false,
+      "status_note": null,
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "dl-x",
+      "name": "X / Twitter",
+      "category": "download",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/downloader?source=x",
+      "usable_in_browser_build": false,
+      "status_note": null,
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "dl-pinterest",
+      "name": "Pinterest",
+      "category": "download",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/downloader?source=pinterest",
+      "usable_in_browser_build": false,
+      "status_note": null,
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "dl-vimeo",
+      "name": "Vimeo",
+      "category": "download",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/downloader?source=vimeo",
+      "usable_in_browser_build": false,
+      "status_note": null,
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "dl-dailymotion",
+      "name": "Dailymotion",
+      "category": "download",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/downloader?source=dailymotion",
+      "usable_in_browser_build": false,
+      "status_note": null,
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "dl-twitch",
+      "name": "Twitch",
+      "category": "download",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/downloader?source=twitch",
+      "usable_in_browser_build": false,
+      "status_note": null,
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "dl-soundcloud",
+      "name": "SoundCloud",
+      "category": "download",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/downloader?source=soundcloud",
+      "usable_in_browser_build": false,
+      "status_note": null,
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "dl-tumblr",
+      "name": "Tumblr",
+      "category": "download",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/downloader?source=tumblr",
+      "usable_in_browser_build": false,
+      "status_note": null,
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "dl-threads",
+      "name": "Threads",
+      "category": "download",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/downloader?source=threads",
+      "usable_in_browser_build": false,
+      "status_note": null,
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "dl-linkedin",
+      "name": "LinkedIn",
+      "category": "download",
+      "status": "REQUIRES_BACKEND",
+      "runtime": "backend",
+      "route": "/downloader?source=linkedin",
+      "usable_in_browser_build": false,
+      "status_note": null,
+      "evidence": [
+        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+      ]
+    },
+    {
+      "id": "dl-archive",
+      "name": "Public Media Archives",
+      "category": "download",
+      "status": "IMPLEMENTED_WITH_LIMITATIONS",
+      "runtime": "hybrid",
+      "route": "/downloader?source=archive",
+      "usable_in_browser_build": true,
+      "status_note": "Internet Archive items expose direct file URLs, so downloads work browser-side; search integration arrives with the backend.",
+      "evidence": [
+        "Downloader Center page (source detection + honest availability)"
+      ]
+    },
+    {
+      "id": "text-studio",
+      "name": "Text & Typography Studio",
+      "category": "design",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/tools/text-studio",
+      "usable_in_browser_build": true,
+      "status_note": "Typography preset library with live preview, animation presets and PNG export.",
+      "evidence": [
+        "workspace component: frontend/src/tools/text/"
+      ]
+    },
+    {
+      "id": "thumbnail-maker",
+      "name": "Thumbnail Maker",
+      "category": "design",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/tools/thumbnail-maker",
+      "usable_in_browser_build": true,
+      "status_note": null,
+      "evidence": [
+        "workspace component: frontend/src/tools/image/"
+      ]
+    },
+    {
+      "id": "sticker-maker",
+      "name": "Sticker Maker",
+      "category": "image",
+      "status": "IMPLEMENTED_WITH_LIMITATIONS",
+      "runtime": "browser",
+      "route": "/tools/sticker-maker",
+      "usable_in_browser_build": true,
+      "status_note": "Manual cutout (brush/shape) with transparent PNG export is implemented; AI subject cutout requires the backend.",
+      "evidence": [
+        "workspace component: frontend/src/tools/image/"
+      ]
+    },
+    {
+      "id": "color-palette",
+      "name": "Color & Palette Tools",
+      "category": "image",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/tools/palette",
+      "usable_in_browser_build": true,
+      "status_note": null,
+      "evidence": [
+        "workspace component: frontend/src/tools/image/"
+      ]
+    },
+    {
+      "id": "filters",
+      "name": "Image Filters & Color Correction",
+      "category": "image",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/tools/filters",
+      "usable_in_browser_build": true,
+      "status_note": "Canvas/WebGL filter chain with before/after comparison.",
+      "evidence": [
+        "workspace component: frontend/src/tools/image/"
+      ]
+    },
+    {
+      "id": "exif-viewer",
+      "name": "EXIF Viewer",
+      "category": "tools",
+      "status": "IMPLEMENTED_WITH_LIMITATIONS",
+      "runtime": "browser",
+      "route": "/tools/exif",
+      "usable_in_browser_build": true,
+      "status_note": "JPEG EXIF is parsed in-house (camera, capture settings, GPS coordinates) and metadata can be stripped from JPEG and PNG before sharing. Maker notes, XMP sidecars and HEIC/AVIF EXIF are not parsed yet.",
+      "evidence": [
+        "workspace component: frontend/src/tools/media/"
+      ]
+    },
+    {
+      "id": "history",
+      "name": "History & Recent Projects",
+      "category": "tools",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/history",
+      "usable_in_browser_build": true,
+      "status_note": null,
+      "evidence": [
+        "/history — dedicated page"
+      ]
+    },
+    {
+      "id": "queue",
+      "name": "Processing Queue",
+      "category": "tools",
+      "status": "IMPLEMENTED",
+      "runtime": "browser",
+      "route": "/queue",
+      "usable_in_browser_build": true,
+      "status_note": null,
+      "evidence": [
+        "/queue — dedicated page"
+      ]
+    }
+  ]
+}
