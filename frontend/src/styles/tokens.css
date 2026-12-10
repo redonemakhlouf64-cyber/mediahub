@@ -1,0 +1,199 @@
+/* =========================================================================
+   Kaleido Studio — Design System Tokens
+   Original identity. Deep charcoal base, category accent system,
+   subtle glass surfaces, accessible contrast. Dark is default.
+   ========================================================================= */
+
+:root {
+  /* --- Core surfaces (dark) --- */
+  --bg-base: #0c0d10;
+  --bg-sunken: #08090b;
+  --bg-raised: #14161b;
+  --bg-elevated: #1b1e25;
+  --bg-hover: #22262f;
+  --glass: rgba(28, 31, 39, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.07);
+  --glass-highlight: rgba(255, 255, 255, 0.045);
+
+  /* --- Text --- */
+  --text-primary: #f2f3f6;
+  --text-secondary: #a8aebc;
+  --text-tertiary: #6f7686;
+  --text-inverse: #101115;
+
+  /* --- Brand: Kaleido spectrum (original, not derived from any product) --- */
+  --brand-1: #7c5cff; /* violet — the signature */
+  --brand-2: #21d0b2; /* teal */
+  --brand-3: #ff7a59; /* coral */
+  --brand-gradient: linear-gradient(120deg, #7c5cff 0%, #21d0b2 55%, #ff7a59 110%);
+  --brand-gradient-soft: linear-gradient(120deg, rgba(124, 92, 255, 0.18), rgba(33, 208, 178, 0.12));
+  --brand-glow: 0 0 0 1px rgba(124, 92, 255, 0.35), 0 8px 30px -10px rgba(124, 92, 255, 0.55);
+
+  /* --- Category accents (distinct per tool family) --- */
+  --cat-video: #ff6b6b;
+  --cat-image: #ffb84d;
+  --cat-audio: #4dd2ff;
+  --cat-ai: #a78bfa;
+  --cat-download: #34d399;
+  --cat-design: #f472b6;
+  --cat-subtitle: #facc15;
+  --cat-tools: #94a3b8;
+
+  /* --- Semantics --- */
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --err: #f87171;
+  --info: #60a5fa;
+
+  /* --- Status pill colors (implementation status honesty system) --- */
+  --status-implemented: rgba(52, 211, 153, 0.14);
+  --status-implemented-border: rgba(52, 211, 153, 0.4);
+  --status-limited: rgba(251, 191, 36, 0.14);
+  --status-limited-border: rgba(251, 191, 36, 0.4);
+  --status-experimental: rgba(96, 165, 250, 0.14);
+  --status-experimental-border: rgba(96, 165, 250, 0.4);
+  --status-requires: rgba(167, 139, 250, 0.14);
+  --status-requires-border: rgba(167, 139, 250, 0.4);
+  --status-blocked: rgba(248, 113, 113, 0.14);
+  --status-blocked-border: rgba(248, 113, 113, 0.45);
+  --status-none: rgba(148, 163, 184, 0.12);
+  --status-none-border: rgba(148, 163, 184, 0.32);
+
+  /* --- Typography (open-license system stack + optional web fonts) --- */
+  --font-sans: "Inter var", "Inter", "Segoe UI", system-ui, -apple-system,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas,
+    monospace;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.9375rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
+  --fs-3xl: 2.75rem;
+  --lh-tight: 1.15;
+  --lh-normal: 1.55;
+
+  /* --- Spacing scale --- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  /* --- Radii / elevation --- */
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --r-full: 999px;
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-2: 0 6px 24px -8px rgba(0, 0, 0, 0.55);
+  --shadow-3: 0 18px 48px -18px rgba(0, 0, 0, 0.7);
+
+  /* --- Motion --- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur: 240ms;
+  --dur-slow: 420ms;
+
+  --sidebar-w: 244px;
+  --topbar-h: 60px;
+}
+
+/* --- Light theme (optional) --- */
+[data-theme="light"] {
+  --bg-base: #f6f7fa;
+  --bg-sunken: #eceef3;
+  --bg-raised: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-hover: #eef0f5;
+  --glass: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(16, 17, 21, 0.09);
+  --glass-highlight: rgba(255, 255, 255, 0.6);
+
+  --text-primary: #14161b;
+  --text-secondary: #4b5262;
+  --text-tertiary: #767e90;
+  --text-inverse: #f6f7fa;
+
+  --brand-glow: 0 0 0 1px rgba(124, 92, 255, 0.3), 0 8px 26px -12px rgba(124, 92, 255, 0.5);
+  --shadow-1: 0 1px 2px rgba(20, 22, 27, 0.08);
+  --shadow-2: 0 6px 24px -10px rgba(20, 22, 27, 0.18);
+  --shadow-3: 0 18px 48px -20px rgba(20, 22, 27, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--fs-md);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(124, 92, 255, 0.4);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-2);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--bg-hover) transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--bg-hover);
+  border-radius: var(--r-full);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
