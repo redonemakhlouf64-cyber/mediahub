@@ -1,0 +1,123 @@
+# Features
+
+Every feature below maps to real code. Statuses use the platform's
+seven-value honesty system (see `TOOLS_CATALOG.md` for the generated
+per-tool list).
+
+## Status legend
+
+| Status | Meaning |
+| --- | --- |
+| `IMPLEMENTED` | End-to-end pipeline works in this build |
+| `IMPLEMENTED_WITH_LIMITATIONS` | Works, with documented constraints |
+| `EXPERIMENTAL` | Real code, may be unstable |
+| `REQUIRES_GPU` | Needs a GPU to run acceptably |
+| `REQUIRES_BACKEND` | Needs the optional processing backend |
+| `BLOCKED` | Cannot ship until an external blocker clears |
+| `NOT_IMPLEMENTED` | Planned — no code yet |
+
+## 1. Platform & UX
+
+- Homepage with logo, navigation, global search (Ctrl/⌘K), upload,
+  recent projects, favorites, featured AI tools, studio entry points,
+  templates, tool library, processing queue, settings — **IMPLEMENTED**
+- Dashboard with measured stats (tools by status/category, jobs, history)
+  — **IMPLEMENTED**
+- Dark-first design system with optional light mode, category accent colors,
+  glass surfaces, responsive layout, accessible focus states — **IMPLEMENTED**
+- Global search palette over tools/pages/actions — **IMPLEMENTED**
+- Favorites, history, projects, settings (theme, limits, backend endpoint,
+  privacy) — **IMPLEMENTED**
+- Keyboard shortcuts (search, escape) — **IMPLEMENTED**
+
+## 2. Upload & processing infrastructure
+
+- Multi-file drag-and-drop upload with progress — **IMPLEMENTED**
+- Magic-byte + MIME validation, mismatch rejection, size caps — **IMPLEMENTED**
+- Filename sanitising (traversal/control/length) — **IMPLEMENTED**
+- Native media probing (dimensions, duration) — **IMPLEMENTED**
+- Job queue with real progress, cancellation, retry, failure reporting,
+  history integration — **IMPLEMENTED**
+- Object URL lifecycle management — **IMPLEMENTED**
+
+## 3. Downloader center
+
+- Live URL detection for 16 sources with honest availability badges —
+  **IMPLEMENTED**
+- Direct media URL download with streaming progress and safe filenames —
+  **IMPLEMENTED**
+- Platform extractors (YouTube/TikTok/Instagram/Facebook/Reddit/X/
+  Pinterest/Vimeo/Dailymotion/Twitch/SoundCloud/Tumblr/Threads/LinkedIn) —
+  **REQUIRES_BACKEND** (registered but honestly unavailable without it)
+- Internet Archive provider (backend, public metadata API) —
+  **IMPLEMENTED_WITH_LIMITATIONS**
+- Backend URL/SSRF validation with private-range blocking — **IMPLEMENTED**
+- Backend provider registry with `ProviderUnavailable` honesty contract —
+  **IMPLEMENTED**
+
+## 4. Video editor
+
+- Timeline data model (tracks/clips/keyframes) with pure operations —
+  **IMPLEMENTED**
+- Multi-track UI: zoom, snapping, trim handles, split, ripple, reorder,
+  keyboard shortcuts, undo/redo — **IMPLEMENTED**
+- Preview monitor with text overlays and playback mapping — **IMPLEMENTED**
+- Media library with drag-to-timeline — **IMPLEMENTED**
+- Export: WebM via MediaRecorder + project JSON import/export —
+  **IMPLEMENTED_WITH_LIMITATIONS**
+- Project autosave/restore — **IMPLEMENTED**
+- Frame-accurate multi-clip GPU compositing, transitions, keyframe curves,
+  MP4 export — **NOT_IMPLEMENTED** (backend/next phase)
+
+## 5. Image studio & tools
+
+- Convert / resize / compress with measured real output sizes —
+  **IMPLEMENTED**
+- Filter chain (brightness, contrast, saturation, temperature, sharpen,
+  blur, vignette, grain…) with before/after — **IMPLEMENTED**
+- Palette extraction, aspect conversion, perceptual duplicate detection,
+  sticker cutout, thumbnail composer — **IMPLEMENTED**
+- Batch processing across files — **IMPLEMENTED**
+
+## 6. Audio tools
+
+- Audio → WAV conversion with resampling/downmix — **IMPLEMENTED**
+- Compression/normalization chain with measured dB reporting —
+  **IMPLEMENTED**
+- Waveform viewer with peak/RMS stats — **IMPLEMENTED**
+- Transcription, TTS, separation, music generation — **REQUIRES_BACKEND**
+
+## 7. Media utilities
+
+- QR generator (own encoder, decode-verified in tests) — **IMPLEMENTED**
+- GIF maker (own GIF89a/LZW encoder, decode-verified) — **IMPLEMENTED**
+- GIF ⇄ video — **IMPLEMENTED_WITH_LIMITATIONS** (WebM only, browser-bound)
+- Container metadata inspector (MP4/WebM/JPEG/PNG/WAV parsers) —
+  **IMPLEMENTED**
+- EXIF viewer/stripper — **IMPLEMENTED**
+- Scene detector, contact sheet, frame extraction, smart renamer —
+  **IMPLEMENTED**
+- PDF ⇄ image, duplicate detection, aspect tools — **IMPLEMENTED**
+
+## 8. Text & design
+
+- Typography studio: searchable original preset library, animation state
+  machine, PNG export of current frame, local font loading —
+  **IMPLEMENTED**
+- Rule-based offline writing assistant (titles/descriptions/hashtags/prompts)
+  — **IMPLEMENTED_WITH_LIMITATIONS**
+- Full layer-based design editor — **NOT_IMPLEMENTED** (Phase 4)
+
+## 9. AI workspaces
+
+- Model registry foundation with license/VRAM display — **EXPERIMENTAL**
+- Image/video/audio AI pipelines (generation, enhancement, matting,
+  transcription, TTS, separation) — **REQUIRES_BACKEND** / **REQUIRES_GPU**
+  (hardware detected before jobs launch; no fake results)
+
+## 10. Security & privacy
+
+- Local-only processing by default, no telemetry, no third-party scripts —
+  **IMPLEMENTED**
+- Backend SSRF defences, argument-array subprocess policy, rate limiting,
+  temp storage TTL — **IMPLEMENTED** (core); full queue isolation in Phase 2
