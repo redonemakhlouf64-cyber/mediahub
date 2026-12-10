@@ -1,0 +1,10 @@
+# Netlify build configuration — static SPA (hash routing, no redirects needed).
+# Paths are repo-root-relative: the command runs from the root, the app is
+# built inside frontend/ and frontend/dist is published.
+
+[build]
+  command = "cd frontend && npm ci && npm run build"
+  publish = "frontend/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
