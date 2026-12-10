@@ -8,6 +8,7 @@ import { QueuePanel } from "../components/QueuePanel";
 import { CATEGORY_LABEL, CATEGORY_VAR, isUsable } from "../lib/status";
 import { getFavorites, toggleFavorite } from "../lib/storage";
 import { hasRunner } from "../lib/jobs";
+import { TOOL_UI } from "../tools/uiRegistry";
 import { useState } from "react";
 
 /**
@@ -89,6 +90,16 @@ export function ToolPage({ fixedToolId }: { fixedToolId?: string }) {
           </div>
         </div>
       )}
+
+      {(() => {
+        const Workspace = TOOL_UI[tool.id];
+        if (!Workspace) return null;
+        return (
+          <div style={{ marginBottom: 20 }}>
+            <Workspace />
+          </div>
+        );
+      })()}
 
       <div className="grid grid-3" style={{ marginBottom: 20 }}>
         <div className="card">
