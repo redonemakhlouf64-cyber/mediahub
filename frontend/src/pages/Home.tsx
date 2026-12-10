@@ -92,7 +92,7 @@ export function Home() {
     <div>
       {/* ------------------------------------------------------------ hero */}
       <section className="hero">
-        <div className="row" style={{ gap: 10, marginBottom: 14 }}>
+        <div className="row wrap" style={{ gap: 10, marginBottom: 14 }}>
           <Logo size={30} />
           <span className="pill pill-ok" style={{ fontWeight: 650 }}>
             Open source · MIT

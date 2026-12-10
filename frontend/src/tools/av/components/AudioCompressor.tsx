@@ -196,7 +196,7 @@ export function AudioCompressor() {
 
           {report && (
             <>
-              <table className="table" style={{ marginTop: 12 }}>
+              <div className="table-wrap"><table className="table" style={{ marginTop: 12 }}>
                 <thead>
                   <tr>
                     <th>Stage</th>
@@ -216,7 +216,7 @@ export function AudioCompressor() {
                     <td className="mono">{db(report.after.rmsDb)}</td>
                   </tr>
                 </tbody>
-              </table>
+              </table></div>
               <div className="stat-grid" style={{ marginTop: 12 }}>
                 <Stat
                   k="Peak change"

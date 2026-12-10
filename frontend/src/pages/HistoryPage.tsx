@@ -16,7 +16,7 @@ export function HistoryPage() {
         </div>
       ) : (
         <div className="card" style={{ padding: 0 }}>
-          <table className="table">
+          <div className="table-wrap"><table className="table">
             <thead>
               <tr>
                 <th>When</th>
@@ -47,7 +47,7 @@ export function HistoryPage() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </div>
       )}
     </div>

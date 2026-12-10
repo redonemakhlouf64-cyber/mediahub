@@ -40,7 +40,7 @@ export function HelpPage() {
 
         <div className="card">
           <div className="tool-name">Keyboard shortcuts</div>
-          <table className="table" style={{ marginTop: 8 }}>
+          <div className="table-wrap"><table className="table" style={{ marginTop: 8 }}>
             <tbody>
               <tr>
                 <td>Global search</td>
@@ -61,7 +61,7 @@ export function HelpPage() {
                 </td>
               </tr>
             </tbody>
-          </table>
+          </table></div>
         </div>
 
         <div className="card">

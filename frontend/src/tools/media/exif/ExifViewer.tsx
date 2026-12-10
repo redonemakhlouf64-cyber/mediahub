@@ -110,7 +110,7 @@ export function ExifViewer() {
         </Notice>
       ) : (
         <>
-          <table className="table">
+          <div className="table-wrap"><table className="table">
             <tbody>
               <Row label="Camera make" value={r.make} />
               <Row label="Camera model" value={r.model} />
@@ -141,7 +141,7 @@ export function ExifViewer() {
                 </>
               )}
             </tbody>
-          </table>
+          </table></div>
           {r.skippedTags > 0 && (
             <Notice kind="info">{r.skippedTags} unknown tag(s) were skipped by the parser.</Notice>
           )}

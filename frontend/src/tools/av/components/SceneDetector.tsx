@@ -128,7 +128,7 @@ export function SceneDetector() {
 
               {report.cuts.length > 0 ? (
                 <div style={{ marginTop: 14, maxHeight: 320, overflowY: "auto" }}>
-                  <table className="table">
+                  <div className="table-wrap"><table className="table">
                     <thead>
                       <tr>
                         <th>#</th>
@@ -145,7 +145,7 @@ export function SceneDetector() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </table></div>
                 </div>
               ) : (
                 <div className="empty" style={{ marginTop: 12 }}>

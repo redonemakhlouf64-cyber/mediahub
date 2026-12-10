@@ -104,6 +104,85 @@ export function Timeline({
     node.scrollLeft = Math.max(0, pz.t * pxPerSec + HEAD_W - (pz.clientX - rect.left));
   }, [pxPerSec]);
 
+  // ---- custom touch gestures: one-finger pan + two-finger pinch zoom ----
+  // `.ed-tl-scroll` sets `touch-action: none`, so the browser never starts a
+  // native scroll or page zoom over the timeline; we drive scrollLeft and
+  // zoom ourselves from pointer events (mouse input is unaffected).
+  useEffect(() => {
+    const node = scrollRef.current;
+    if (!node) return;
+    const pts = new Map<number, { x: number; y: number }>();
+    let pinchStartDist = 0;
+    let pinchStartPps = 0;
+    let pan: { x: number; scroll: number } | null = null;
+
+    const anchorAt = (clientX: number) => {
+      const rect = node.getBoundingClientRect();
+      const contentX = node.scrollLeft + (clientX - rect.left) - HEAD_W;
+      pendingZoom.current = { t: Math.max(0, contentX) / pxPerSec, clientX };
+    };
+
+    const onDown = (e: PointerEvent) => {
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size === 2) {
+        // Second finger: start a pinch and abandon any clip drag in progress.
+        const [a, b] = [...pts.values()];
+        pinchStartDist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        pinchStartPps = pxPerSec;
+        dragRef.current = null;
+        setGuide(null);
+        pan = null;
+        node.setPointerCapture?.(e.pointerId);
+        return;
+      }
+      if (pts.size > 2) return;
+      const target = e.target as HTMLElement | null;
+      // Pan only from empty space (not clips, handles, ruler or track buttons).
+      if (target && !target.closest(".ed-clip, .ed-handle, .ed-ruler-body, .ed-lane-btn")) {
+        pan = { x: e.clientX, scroll: node.scrollLeft };
+        node.setPointerCapture?.(e.pointerId);
+      }
+    };
+
+    const onMove = (e: PointerEvent) => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pts.size >= 2 && pinchStartDist > 0) {
+        // A second pointer landing on a clip re-arms the clip drag AFTER our
+        // capture handler, so keep abandoning it while pinching.
+        dragRef.current = null;
+        const [a, b] = [...pts.values()];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        anchorAt((a.x + b.x) / 2);
+        onSetZoom(Math.min(400, Math.max(8, pinchStartPps * (dist / pinchStartDist))));
+        return;
+      }
+      if (pan && !dragRef.current) {
+        node.scrollLeft = pan.scroll - (e.clientX - pan.x);
+      }
+    };
+
+    const onUp = (e: PointerEvent) => {
+      pts.delete(e.pointerId);
+      if (pts.size < 2) {
+        pinchStartDist = 0;
+        if (node.hasPointerCapture?.(e.pointerId)) node.releasePointerCapture(e.pointerId);
+      }
+      if (pts.size === 0) pan = null;
+    };
+
+    node.addEventListener("pointerdown", onDown, true);
+    node.addEventListener("pointermove", onMove, true);
+    node.addEventListener("pointerup", onUp, true);
+    node.addEventListener("pointercancel", onUp, true);
+    return () => {
+      node.removeEventListener("pointerdown", onDown, true);
+      node.removeEventListener("pointermove", onMove, true);
+      node.removeEventListener("pointerup", onUp, true);
+      node.removeEventListener("pointercancel", onUp, true);
+    };
+  }, [pxPerSec, onSetZoom]);
+
   const timeAtClientX = useCallback(
     (clientX: number): number => {
       const node = canvasRef.current;

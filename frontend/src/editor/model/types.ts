@@ -14,6 +14,18 @@ export interface CanvasSize {
   height: number;
 }
 
+/** Non-destructive crop mask over a media clip's box, as fractions (0..1). */
+export interface CropRect {
+  /** Left edge (0..1 of media width). */
+  x: number;
+  /** Top edge (0..1 of media height). */
+  y: number;
+  /** Visible width (0..1). */
+  w: number;
+  /** Visible height (0..1). */
+  h: number;
+}
+
 export interface Transform {
   /** Horizontal offset as a percentage of canvas width (-100..100, 0 = center). */
   x: number;
@@ -75,6 +87,8 @@ export interface Clip {
   /** 0..1 */
   opacity: number;
   transform: Transform;
+  /** Optional non-destructive crop mask (media clips only). */
+  crop?: CropRect;
   filters: FilterId[];
   /** Present on text-track clips. */
   text?: TextContent;

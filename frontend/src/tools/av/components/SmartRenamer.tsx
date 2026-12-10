@@ -166,7 +166,7 @@ export function SmartRenamer() {
           </div>
 
           <div style={{ marginTop: 12, maxHeight: 360, overflowY: "auto" }}>
-            <table className="table">
+            <div className="table-wrap"><table className="table">
               <thead>
                 <tr>
                   <th>Current name</th>
@@ -197,7 +197,7 @@ export function SmartRenamer() {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </table></div>
           </div>
         </>
       )}

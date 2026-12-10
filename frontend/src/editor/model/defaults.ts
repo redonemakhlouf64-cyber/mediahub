@@ -5,6 +5,7 @@
 
 import type {
   Clip,
+  CropRect,
   MediaAsset,
   MediaKind,
   Project,
@@ -43,6 +44,15 @@ export function defaultTransform(): Transform {
   return { x: 0, y: 0, scale: 1, rotation: 0 };
 }
 
+/** Clamp a crop rect into the unit box with a minimum visible size. */
+export function clampCrop(c: CropRect): CropRect {
+  const x = Math.min(0.99, Math.max(0, c.x));
+  const y = Math.min(0.99, Math.max(0, c.y));
+  const w = Math.min(1 - x, Math.max(0.02, c.w));
+  const h = Math.min(1 - y, Math.max(0.02, c.h));
+  return { x, y, w, h };
+}
+
 export function defaultTextStyle(): TextStyle {
   return {
     fontFamily: "Inter, Segoe UI, system-ui, sans-serif",
@@ -73,6 +83,7 @@ export function createClip(patch: Partial<Clip> & { assetId: string }): Clip {
     volume: patch.volume ?? 1,
     opacity: patch.opacity ?? 1,
     transform: patch.transform ?? defaultTransform(),
+    crop: patch.crop,
     filters: patch.filters ?? [],
     text: patch.text,
     transitionIn: patch.transitionIn ?? { type: "none", duration: 0.5 },

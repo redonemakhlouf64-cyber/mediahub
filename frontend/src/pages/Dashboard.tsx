@@ -106,7 +106,7 @@ export function Dashboard() {
           <h2 className="section-title">Tools by category</h2>
         </div>
         <div className="card">
-          <table className="table">
+          <div className="table-wrap"><table className="table">
             <thead>
               <tr>
                 <th>Category</th>
@@ -138,7 +138,7 @@ export function Dashboard() {
                 );
               })}
             </tbody>
-          </table>
+          </table></div>
         </div>
       </section>
 

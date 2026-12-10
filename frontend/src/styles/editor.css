@@ -19,8 +19,22 @@
 }
 
 .ed-name {
-  min-width: 180px;
+  min-width: 140px;
+  flex: 1 1 auto;
+  width: auto;
   font-weight: 600;
+}
+
+/* Panel wrappers: transparent on desktop (display: contents), collapsible
+   cards on phones — see the 1180px block below. */
+.ed-panel {
+  display: contents;
+}
+.ed-panel-body {
+  display: contents;
+}
+.ed-panel-toggle {
+  display: none;
 }
 
 .ed-notice {
@@ -35,8 +49,102 @@
 }
 
 @media (max-width: 1180px) {
+  /* Dedicated single-column editing layout: preview → timeline → panels.
+     `.ed-body` dissolves so its children become flex items of `.ed-app`
+     and can be ordered around the timeline. */
   .ed-body {
-    grid-template-columns: 1fr;
+    display: contents;
+  }
+  .ed-center {
+    order: 2;
+    min-width: 0;
+  }
+  .ed-timeline {
+    order: 3;
+  }
+  .ed-panel {
+    order: 4;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-elev, #14161c);
+    border: 1px solid var(--border, #262a33);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .ed-panel-body {
+    display: block;
+    min-width: 0;
+  }
+  .ed-panel.collapsed > .ed-panel-body {
+    display: none;
+  }
+  .ed-panel-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    font-weight: 620;
+    cursor: pointer;
+    text-align: start;
+  }
+  .ed-panel-toggle svg {
+    transition: transform var(--dur, 160ms) var(--ease, ease);
+    flex: none;
+  }
+  .ed-panel-toggle[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+  }
+  .ed-panel .ed-bin,
+  .ed-panel .ed-inspector {
+    border: none;
+    border-radius: 0;
+    max-height: none;
+  }
+
+  /* Topbar: project name gets its own full-width row on phones. */
+  .ed-topbar .row {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .ed-name {
+    min-width: 120px;
+  }
+
+  /* Touch timeline. */
+  .ed-ruler-body {
+    touch-action: none; /* scrub instead of page-pan */
+  }
+  .ed-handle {
+    width: 16px; /* comfortable trim targets */
+    background: rgba(245, 217, 10, 0.22);
+  }
+  .ed-handle-l {
+    left: -4px;
+  }
+  .ed-handle-r {
+    right: -4px;
+  }
+  .ed-lane-btn {
+    min-width: 34px;
+    min-height: 34px;
+  }
+  .ed-tl-toolbar {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .ed-stage-frame {
+    padding: 6px;
+    min-height: 140px;
+  }
+  .ed-transport {
+    gap: 6px;
   }
 }
 
@@ -158,6 +266,10 @@
 .ed-tl-scroll {
   overflow-x: auto;
   overflow-y: hidden;
+  /* Fully custom touch gestures: one-finger pan over empty areas, two-finger
+     pinch zoom, scrub on the ruler, drag/trim on clips (see Timeline.tsx).
+     The browser must not steal any of these with native scrolling. */
+  touch-action: none;
 }
 
 .ed-tl-canvas {

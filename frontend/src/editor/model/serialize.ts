@@ -6,6 +6,7 @@
  */
 
 import type { Clip, MediaAsset, Project, Track } from "./types";
+import { clampCrop } from "./defaults";
 
 export const PROJECT_FILE_FORMAT = "kaleido.video-project";
 export const PROJECT_FILE_VERSION = 1;
@@ -115,6 +116,14 @@ function parseClip(v: unknown, field: string): Clip {
     transitionOut: parseTransition(v.transitionOut, `${field}.transitionOut`),
   };
   if (!(clip.speed > 0)) throw new ProjectFileError(`Clip "${field}" has a non-positive speed.`);
+  if (isRecord(v.crop)) {
+    clip.crop = clampCrop({
+      x: num(v.crop.x, `${field}.crop.x`),
+      y: num(v.crop.y, `${field}.crop.y`),
+      w: num(v.crop.w, `${field}.crop.w`),
+      h: num(v.crop.h, `${field}.crop.h`),
+    });
+  }
   if (isRecord(v.text)) {
     const style = isRecord(v.text.style) ? v.text.style : {};
     clip.text = {

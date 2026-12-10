@@ -62,7 +62,7 @@ export function MetadataInspector() {
       {inspection.rows.length === 0 ? (
         <Notice kind="warn">Format recognised, but no metadata fields were found in it.</Notice>
       ) : (
-        <table className="table">
+        <div className="table-wrap"><table className="table">
           <tbody>
             {inspection.rows.map((row) => (
               <tr key={row.label}>
@@ -73,7 +73,7 @@ export function MetadataInspector() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
 
       {inspection.notes.length > 0 && (

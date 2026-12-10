@@ -6,7 +6,7 @@
 
 import { Copy, Scissors, Trash2, Crosshair } from "lucide-react";
 import type { MediaAsset, Project, Selection } from "../model/types";
-import { CANVAS_SIZES, FPS_OPTIONS } from "../model/defaults";
+import { CANVAS_SIZES, FPS_OPTIONS, clampCrop } from "../model/defaults";
 import { FILTER_PRESETS, formatTimecode } from "../model/timeline";
 import { duplicateClip, removeClip, setSpeed, splitClipAt, updateClip } from "../model/ops";
 
@@ -246,6 +246,108 @@ export function Inspector({
           <Num value={clip.transform.rotation} step={5} min={-360} max={360} onChange={(v) => patch({ transform: { rotation: v } }, "rot")} />
         </Row>
       </div>
+
+      {asset && asset.mimeType !== "text/kaleido" && (
+        <>
+          <h4>Crop</h4>
+          <div className="ed-grid2">
+            <Row label="Left %">
+              <Num
+                value={Math.round((clip.crop?.x ?? 0) * 100)}
+                step={1}
+                min={0}
+                max={97}
+                onChange={(v) =>
+                  patch(
+                    {
+                      crop: clampCrop({
+                        x: v / 100,
+                        y: clip.crop?.y ?? 0,
+                        w: Math.min(clip.crop?.w ?? 1, 1 - v / 100),
+                        h: clip.crop?.h ?? 1,
+                      }),
+                    },
+                    "crop",
+                  )
+                }
+              />
+            </Row>
+            <Row label="Top %">
+              <Num
+                value={Math.round((clip.crop?.y ?? 0) * 100)}
+                step={1}
+                min={0}
+                max={97}
+                onChange={(v) =>
+                  patch(
+                    {
+                      crop: clampCrop({
+                        x: clip.crop?.x ?? 0,
+                        y: v / 100,
+                        w: clip.crop?.w ?? 1,
+                        h: Math.min(clip.crop?.h ?? 1, 1 - v / 100),
+                      }),
+                    },
+                    "crop",
+                  )
+                }
+              />
+            </Row>
+            <Row label="Width %">
+              <Num
+                value={Math.round((clip.crop?.w ?? 1) * 100)}
+                step={1}
+                min={2}
+                max={100}
+                onChange={(v) =>
+                  patch(
+                    {
+                      crop: clampCrop({
+                        x: clip.crop?.x ?? 0,
+                        y: clip.crop?.y ?? 0,
+                        w: v / 100,
+                        h: clip.crop?.h ?? 1,
+                      }),
+                    },
+                    "crop",
+                  )
+                }
+              />
+            </Row>
+            <Row label="Height %">
+              <Num
+                value={Math.round((clip.crop?.h ?? 1) * 100)}
+                step={1}
+                min={2}
+                max={100}
+                onChange={(v) =>
+                  patch(
+                    {
+                      crop: clampCrop({
+                        x: clip.crop?.x ?? 0,
+                        y: clip.crop?.y ?? 0,
+                        w: clip.crop?.w ?? 1,
+                        h: v / 100,
+                      }),
+                    },
+                    "crop",
+                  )
+                }
+              />
+            </Row>
+          </div>
+          <div className="ed-actions">
+            <button
+              type="button"
+              className="btn btn-sm"
+              disabled={!clip.crop}
+              onClick={() => patch({ crop: null }, "crop-reset")}
+            >
+              Reset crop
+            </button>
+          </div>
+        </>
+      )}
 
       <h4>Filters</h4>
       <div className="ed-chips">

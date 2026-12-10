@@ -9,6 +9,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
+  ChevronDown,
   Download,
   FileDown,
   FileUp,
@@ -78,6 +79,12 @@ export function VideoEditorApp() {
   const [notice, setNotice] = useState<string | null>(null);
   const [offlineIds, setOfflineIds] = useState<ReadonlySet<string>>(new Set());
   const [importErrors, setImportErrors] = useState<string[]>([]);
+
+  // Mobile: panels start collapsed so the preview + timeline own the screen.
+  const narrowAtMount =
+    typeof window !== "undefined" && !!window.matchMedia?.("(max-width: 1180px)").matches;
+  const [mediaOpen, setMediaOpen] = useState(!narrowAtMount);
+  const [inspectOpen, setInspectOpen] = useState(!narrowAtMount);
 
   const project = history.present;
   const duration = projectDuration(project);
@@ -449,15 +456,28 @@ export function VideoEditorApp() {
       )}
 
       <div className="ed-body">
-        <MediaBin
-          assets={assets}
-          offlineIds={offlineIds}
-          importErrors={importErrors}
-          onImport={(files) => void doImport(files)}
-          onAddAssetClip={addAssetClip}
-          onAddText={addTextClip}
-          onRelink={(id, file) => void doRelink(id, file)}
-        />
+        <div className={`ed-panel${mediaOpen ? "" : " collapsed"}`}>
+          <button
+            type="button"
+            className="ed-panel-toggle"
+            aria-expanded={mediaOpen}
+            onClick={() => setMediaOpen((v) => !v)}
+          >
+            <span>Media library</span>
+            <ChevronDown size={16} />
+          </button>
+          <div className="ed-panel-body">
+            <MediaBin
+              assets={assets}
+              offlineIds={offlineIds}
+              importErrors={importErrors}
+              onImport={(files) => void doImport(files)}
+              onAddAssetClip={addAssetClip}
+              onAddText={addTextClip}
+              onRelink={(id, file) => void doRelink(id, file)}
+            />
+          </div>
+        </div>
 
         <div className="ed-center">
           <Preview
@@ -472,17 +492,30 @@ export function VideoEditorApp() {
           />
         </div>
 
-        <Inspector
-          project={project}
-          assets={assets}
-          selection={selection}
-          playhead={playhead}
-          offlineIds={offlineIds}
-          onCommit={apply}
-          onSelect={setSelection}
-          onSeek={seek}
-          onNotice={setNotice}
-        />
+        <div className={`ed-panel${inspectOpen ? "" : " collapsed"}`}>
+          <button
+            type="button"
+            className="ed-panel-toggle"
+            aria-expanded={inspectOpen}
+            onClick={() => setInspectOpen((v) => !v)}
+          >
+            <span>Properties</span>
+            <ChevronDown size={16} />
+          </button>
+          <div className="ed-panel-body">
+            <Inspector
+              project={project}
+              assets={assets}
+              selection={selection}
+              playhead={playhead}
+              offlineIds={offlineIds}
+              onCommit={apply}
+              onSelect={setSelection}
+              onSeek={seek}
+              onNotice={setNotice}
+            />
+          </div>
+        </div>
       </div>
 
       <Timeline

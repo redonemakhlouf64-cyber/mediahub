@@ -8,7 +8,7 @@
  * Together with `history.ts` these form the entire write path of the editor.
  */
 
-import { uid } from "./defaults";
+import { clampCrop, uid } from "./defaults";
 import { snapMove } from "./snap";
 import type {
   Clip,
@@ -350,6 +350,8 @@ export interface ClipPatch {
   transitionIn?: Clip["transitionIn"];
   transitionOut?: Clip["transitionOut"];
   transform?: Partial<Transform>;
+  /** Crop rect, or `null` to remove the mask. */
+  crop?: Clip["crop"] | null;
   text?: Partial<Omit<TextContent, "style">> & { style?: Partial<TextStyle> };
 }
 
@@ -370,6 +372,10 @@ export function updateClip(project: Project, clipId: string, patch: ClipPatch): 
     if (patch.transitionIn !== undefined) next.transitionIn = { ...patch.transitionIn };
     if (patch.transitionOut !== undefined) next.transitionOut = { ...patch.transitionOut };
     if (patch.transform !== undefined) next.transform = { ...c.transform, ...patch.transform };
+    if (patch.crop !== undefined) {
+      if (patch.crop === null) delete next.crop;
+      else next.crop = clampCrop(patch.crop);
+    }
     if (patch.text !== undefined) {
       const base = c.text ?? { value: "", style: {} as TextStyle };
       const { style, ...textRest } = patch.text;

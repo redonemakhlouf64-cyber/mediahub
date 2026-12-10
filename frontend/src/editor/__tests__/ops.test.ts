@@ -447,6 +447,14 @@ describe("updateClip (inspector patches)", () => {
     expect(c.duration).toBeCloseTo(1 / 30, 6);
   });
 
+  it("clamps crop rects into the unit box and clears them with null", () => {
+    const { project, clipId } = withClip(freshProject(), "video", { assetId: "a" });
+    const cropped = updateClip(project, clipId, { crop: { x: -4, y: 0.5, w: 9, h: 9 } });
+    expect(clipIn(cropped, clipId).crop).toEqual({ x: 0, y: 0.5, w: 1, h: 0.5 });
+    const cleared = updateClip(cropped, clipId, { crop: null });
+    expect(clipIn(cleared, clipId).crop).toBeUndefined();
+  });
+
   it("merges transform and text style patches partially", () => {
     const { project, clipId } = withClip(freshProject(), "text", {
       assetId: "t",

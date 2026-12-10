@@ -182,6 +182,13 @@ export function renderFrame({ ctx, project, assets, els, t }: RenderFrameArgs): 
     ctx.filter = filtersToCss(clip.filters);
     ctx.translate(cx, cy);
     ctx.rotate((clip.transform.rotation * Math.PI) / 180);
+    if (clip.crop) {
+      // Same visible region as the preview's CSS clip-path inset().
+      const c = clip.crop;
+      ctx.beginPath();
+      ctx.rect(-w / 2 + c.x * w, -h / 2 + c.y * h, c.w * w, c.h * h);
+      ctx.clip();
+    }
     ctx.drawImage(el, -w / 2, -h / 2, w, h);
     ctx.restore();
   };

@@ -77,6 +77,7 @@ export function mediaLayerStyle(
 ): React.CSSProperties {
   const fit = mediaFitSize(asset, canvas);
   const { cx, cy } = clipCenter(clip, canvas);
+  const c = clip.crop;
   return {
     position: "absolute",
     left: cx,
@@ -84,6 +85,13 @@ export function mediaLayerStyle(
     width: fit.width * clip.transform.scale,
     height: fit.height * clip.transform.scale,
     transform: `translate(-50%, -50%) rotate(${clip.transform.rotation}deg)`,
+    // inset(top right bottom left) — mirrors the exporter's ctx.clip() rect.
+    clipPath: c
+      ? `inset(${(c.y * 100).toFixed(4)}% ${((1 - c.x - c.w) * 100).toFixed(4)}% ${(
+          (1 - c.y - c.h) *
+          100
+        ).toFixed(4)}% ${(c.x * 100).toFixed(4)}%)`
+      : undefined,
     opacity,
     filter: filterCss || undefined,
     objectFit: "contain",
