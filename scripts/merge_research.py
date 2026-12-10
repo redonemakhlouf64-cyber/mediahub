@@ -47,7 +47,8 @@ VALID_PROD = {"yes", "conditional", "no"}
 def load_records() -> tuple[list[dict], list[str]]:
     records: list[dict] = []
     errors: list[str] = []
-    files = sorted(FRAGMENTS.glob("*.json"))
+    # models.json uses a different schema and is handled by build_model_directory
+    files = sorted(f for f in FRAGMENTS.glob("*.json") if f.name != "models.json")
     if not files:
         print("No fragments found.", file=sys.stderr)
         sys.exit(1)
