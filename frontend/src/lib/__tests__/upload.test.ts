@@ -35,7 +35,7 @@ describe("kindOf", () => {
 });
 
 function file(bytes: Uint8Array, name: string, type: string): File {
-  return new File([bytes], name, { type });
+  return new File([bytes.slice().buffer as ArrayBuffer], name, { type });
 }
 
 describe("sniffKind (magic bytes)", () => {

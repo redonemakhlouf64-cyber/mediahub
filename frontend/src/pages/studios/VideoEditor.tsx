@@ -1,18 +1,10 @@
-import { StudioShell } from "./StudioShell";
+import { VideoEditorApp } from "../../editor/VideoEditorApp";
 
+/**
+ * Multi-track video editor workspace. Everything here is the real
+ * implementation (timeline model + DOM preview + WebM export) — see
+ * `src/editor/` for the pure model, tested in `src/editor/__tests__/`.
+ */
 export function VideoEditor() {
-  return (
-    <StudioShell
-      toolId="video-editor"
-      roadmap={[
-        "Phase 3: multi-track timeline with drag, snap, ripple and zoom",
-        "Phase 3: preview monitor with frame-accurate seeking and scrubbing",
-        "Phase 3: trim / split / merge / duplicate with undo-redo history",
-        "Phase 3: text & typography tracks with animation presets",
-        "Phase 3: transitions, keyframes and opacity/scale/position animation",
-        "Phase 4: color correction, grading and filter chain",
-        "Phase 5: stabilization, chroma key and AI scene segmentation",
-      ]}
-    />
-  );
+  return <VideoEditorApp />;
 }
