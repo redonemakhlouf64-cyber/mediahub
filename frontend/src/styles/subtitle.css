@@ -1,0 +1,210 @@
+/* Subtitle Studio workspace. Scoped under .sub-*; reuses .ed-row/.ed-lane-btn
+   primitives from editor.css. */
+
+.sub-app {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sub-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--bg-elev, #14161c);
+  border: 1px solid var(--border, #262a33);
+  border-radius: 10px;
+}
+
+.sub-rescale {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary, #9aa3b2);
+}
+
+.sub-rescale input {
+  width: 64px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border, #262a33);
+  color: inherit;
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+
+.sub-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 12px;
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .sub-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sub-list {
+  padding: 10px 12px;
+  min-height: 220px;
+}
+
+.sub-list-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sub-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.sub-row {
+  display: grid;
+  grid-template-columns: 34px 108px 14px 108px minmax(0, 1fr) 54px;
+  gap: 6px;
+  align-items: start;
+  padding: 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.sub-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sub-idx {
+  font-size: 12px;
+  color: var(--text-secondary, #8b93a5);
+  padding-top: 6px;
+  text-align: right;
+}
+
+.sub-time {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border, #262a33);
+  color: inherit;
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 12px;
+  width: 100%;
+}
+
+.sub-arrow {
+  color: var(--text-secondary, #8b93a5);
+  font-size: 12px;
+  padding-top: 6px;
+  text-align: center;
+}
+
+.sub-text {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border, #262a33);
+  color: inherit;
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 13px;
+  resize: vertical;
+  min-height: 44px;
+}
+
+.sub-row-actions {
+  display: flex;
+  gap: 2px;
+  padding-top: 4px;
+}
+
+.sub-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sub-preview,
+.sub-style,
+.sub-validation {
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.sub-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sub-video-wrap {
+  position: relative;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.sub-video {
+  display: block;
+  width: 100%;
+  max-height: 300px;
+}
+
+.sub-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding: 0 6%;
+}
+
+.sub-overlay-text {
+  text-align: center;
+  line-height: 1.25;
+  padding: 2px 8px;
+  border-radius: 4px;
+  max-width: 100%;
+}
+
+.sub-video-time {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #e8ecf4;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.sub-validation.sub-bad {
+  border-color: rgba(255, 145, 0, 0.55);
+}
+
+.sub-issues {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.linkish {
+  background: none;
+  border: none;
+  color: #4dd4ff;
+  cursor: pointer;
+  padding: 0;
+  font-size: inherit;
+  text-decoration: underline;
+}

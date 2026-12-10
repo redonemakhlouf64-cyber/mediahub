@@ -5,6 +5,7 @@ import { getTheme } from "./lib/storage";
 import "./styles/tokens.css";
 import "./styles/app.css";
 import "./styles/editor.css";
+import "./styles/subtitle.css";
 
 document.documentElement.setAttribute("data-theme", getTheme());
 
