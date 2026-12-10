@@ -14,6 +14,7 @@ import {
   FileDown,
   FileUp,
   Redo2,
+  Sparkles,
   Undo2,
 } from "lucide-react";
 import { getTool } from "../registry/tools";
@@ -46,6 +47,8 @@ import { Preview } from "./components/Preview";
 import { Timeline } from "./components/Timeline";
 import { Inspector } from "./components/Inspector";
 import { MediaBin } from "./components/MediaBin";
+import { AutoEditWizard } from "./autoedit/AutoEditWizard";
+import type { AutoEditResult } from "./autoedit/sequence";
 
 const AUTOSAVE_DELAY = 600;
 
@@ -85,6 +88,7 @@ export function VideoEditorApp() {
     typeof window !== "undefined" && !!window.matchMedia?.("(max-width: 1180px)").matches;
   const [mediaOpen, setMediaOpen] = useState(!narrowAtMount);
   const [inspectOpen, setInspectOpen] = useState(!narrowAtMount);
+  const [autoOpen, setAutoOpen] = useState(false);
 
   const project = history.present;
   const duration = projectDuration(project);
@@ -246,6 +250,26 @@ export function VideoEditorApp() {
 
   const doUndo = useCallback(() => setHistory((h) => undo(h)), []);
   const doRedo = useCallback(() => setHistory((h) => redo(h)), []);
+
+  /** Accept an auto-edit proposal as ONE undoable timeline replacement. */
+  const acceptAutoEdit = useCallback(
+    (res: AutoEditResult) => {
+      setHistory((h) => commit(h, res.project));
+      setAssets((prev) => {
+        const have = new Set(prev.map((a) => a.id));
+        return [...prev, ...res.newAssets.filter((a) => !have.has(a.id))];
+      });
+      setSelection(null);
+      setPlayhead(0);
+      setPlaying(false);
+      setAutoOpen(false);
+      setNotice(
+        `Auto edit applied — ${res.stats.clips} clips, ${res.stats.cuts} cuts, ` +
+          `${res.stats.duration.toFixed(1)}s. One undo step (Ctrl+Z) reverts it.`,
+      );
+    },
+    [],
+  );
 
   const doExport = useCallback(() => {
     if (duration <= 0) {
@@ -435,6 +459,32 @@ export function VideoEditorApp() {
           <Download size={15} /> Export WebM
         </button>
       </div>
+
+      {/* Prominent AI auto-edit launcher — real local analysis, real timeline. */}
+      <div className="ed-auto-bar">
+        <button
+          type="button"
+          className="btn btn-primary ed-auto-btn"
+          onClick={() => setAutoOpen(true)}
+          data-testid="ed-autoedit-open"
+        >
+          <Sparkles size={17} /> Generate My Video
+        </button>
+        <span className="ed-auto-hint small muted">
+          Guided auto-edit: scene detection, pause removal, beat-synced cuts, transitions and
+          titles — analysed locally, applied as an editable timeline you can adjust, regenerate
+          or export.
+        </span>
+      </div>
+
+      {autoOpen && (
+        <AutoEditWizard
+          assets={assets}
+          current={project}
+          onAccept={acceptAutoEdit}
+          onClose={() => setAutoOpen(false)}
+        />
+      )}
 
       <div className="notice notice-info ed-notice">
         <strong>Runs entirely in your browser.</strong> Timeline, preview, trim/split/move, text,

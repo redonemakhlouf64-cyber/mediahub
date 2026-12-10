@@ -13,7 +13,7 @@ export const TOOLS: Tool[] = [
     id: "video-editor",
     name: "Video Editor",
     description:
-      "Multi-track timeline editor: trim, split, merge, text, transitions, keyframes and export.",
+      "Multi-track timeline editor with a guided auto-edit: trim, split, crop, text, transitions, undo/redo and “Generate My Video” presets.",
     category: "video",
     icon: "Clapperboard",
     route: "/video-editor",
@@ -21,7 +21,7 @@ export const TOOLS: Tool[] = [
     runtime: "browser",
     gpuUseful: false,
     statusNote:
-      "Timeline, preview, trimming, splitting, merging, text overlays, speed, filters and WebCodecs/MediaRecorder export are implemented in-browser. Advanced effects (stabilization, chroma key, AI segmentation) require the optional backend.",
+      "Timeline, preview, trimming, splitting, cropping, text overlays, speed, filters, undo/redo and real-time WebM export are implemented in-browser, including touch gestures (pan, pinch zoom) and a dedicated mobile layout. “Generate My Video” runs local scene/silence/beat analysis with 10 presets and applies a real editable timeline; speech-to-text captions, stabilization, chroma key and AI segmentation require the optional backend.",
     keywords: ["editor", "timeline", "cut", "trim", "split", "merge", "capcut"],
     group: "studio",
   },
