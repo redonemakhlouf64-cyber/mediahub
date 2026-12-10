@@ -427,3 +427,7 @@ Public ≠ licensed. Excluded from production until verified; research-only refe
   - compatibility: UNCLEAR/NOASSERTION (Apache-2.0 in practice) - verify before adopting.
 - [videojs/video.js](https://github.com/videojs/video.js) — `NOASSERTION` · 2026-12-10
   - compatibility: LICENSE file not auto-detected; Video.js is Apache-2.0 per upstream docs - confirm before relying.
+
+## Model & weight licenses
+
+Model weights are licensed separately from code — see [MODEL_CATALOG.md](MODEL_CATALOG.md) for commercial-use flags, VRAM requirements and output restrictions per model.
