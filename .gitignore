@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local env & secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+secrets.*
+
+# Runtime data
+frontend/var/
+backend/var/
+storage/
+*.log
+
+# Research working fragments (merged outputs are committed)
+research/_fragments/
