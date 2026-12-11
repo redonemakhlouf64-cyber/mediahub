@@ -8,6 +8,7 @@ import { SceneDetector } from "./components/SceneDetector";
 import { VideoScreenshots } from "./components/VideoScreenshots";
 import { SmartRenamer } from "./components/SmartRenamer";
 import { BatchProcessor } from "./components/BatchProcessor";
+import { ChromaKeyStudio } from "./components/ChromaKeyStudio";
 
 // Register the long-job runners as soon as the AV area is imported, so the
 // shared queue can execute audio conversion, compression, contact sheets,
@@ -24,4 +25,5 @@ export const TOOL_UI_AV: Record<string, ComponentType> = {
   "video-screenshots": VideoScreenshots,
   "smart-renamer": SmartRenamer,
   "batch-processor": BatchProcessor,
+  "background-studio": ChromaKeyStudio,
 };

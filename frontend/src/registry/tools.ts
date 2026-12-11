@@ -144,11 +144,11 @@ export const TOOLS: Tool[] = [
     category: "video",
     icon: "Layers",
     route: "/background-studio",
-    status: "REQUIRES_BACKEND",
+    status: "IMPLEMENTED_WITH_LIMITATIONS",
     runtime: "hybrid",
     gpuUseful: true,
     statusNote:
-      "Chroma-key (green screen) runs in-browser. AI matting models (SAM 2, RVM, BiRefNet) require the optional backend.",
+      "Chroma-key (green screen) runs in-browser on the GPU (WebGL): real-time preview, click-to-pick key colour, similarity/edge/spill controls, transparent/solid/image backgrounds, PNG frame export and real-time video recording. AI subject matting without a green screen (SAM 2, RVM, BiRefNet) requires the optional backend.",
     keywords: ["background", "green screen", "chroma key", "matting", "remove"],
     group: "ai",
   },

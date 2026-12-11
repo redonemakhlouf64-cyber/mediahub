@@ -18,6 +18,7 @@ const EXPECTED = [
   "video-screenshots",
   "smart-renamer",
   "batch-processor",
+  "background-studio",
 ];
 
 describe("TOOL_UI_AV", () => {

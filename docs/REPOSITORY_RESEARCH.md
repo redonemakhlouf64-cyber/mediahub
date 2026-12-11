@@ -12,10 +12,10 @@
 ## Headline numbers
 
 - Repositories audited: **204**
-- Distinct licenses: **18** (top: MIT×80, Apache-2.0×33, NOASSERTION×21, GPL-3.0×18, BSD-3-Clause×9)
-- Stale/abandoned (no meaningful activity): **46**
+- Distinct licenses: **19** (top: MIT×88, Apache-2.0×34, NOASSERTION×21, GPL-3.0×18, BSD-3-Clause×9)
+- Stale/abandoned (no meaningful activity): **49**
 - Assessed not production-suitable: **25**
-- Requires paid services: **1**
+- Requires paid services: **2**
 - Requires API credentials: **8**
 
 ## What this means for the platform
@@ -103,14 +103,17 @@
 - [Vanilagy/mediabunny](https://github.com/Vanilagy/mediabunny) — `MPL-2.0` · TypeScript · 2026-12-09 · 7635★
 - [gpac/mp4box.js](https://github.com/gpac/mp4box.js) — `BSD-3-Clause` · TypeScript · 2026-12-09 · 2488★
 
-### Browser-based video editing (2)
+### Browser-based video editing (4)
 
+- [OpenCut](https://github.com/OpenCut-app/OpenCut) — `MIT` · TypeScript · 2026-09-24 · 100250★
+- [Remotion](https://github.com/remotion-dev/remotion) — `Remotion License (source-available)` · TypeScript · 2026-12-10 · 78842★
 - [kuldeeprajput-dev/cutnora](https://github.com/kuldeeprajput-dev/cutnora) — `MIT` · TypeScript · 2026-10-13 · 135★
 - [framecrafter/framecrafter](https://github.com/framecrafter/framecrafter) — `MIT` · TypeScript · 2023-06-24 · 50★
 
-### Canvas/WebGL compositing & effects (1)
+### Canvas/WebGL compositing & effects (2)
 
 - [pixijs/pixijs](https://github.com/pixijs/pixijs) — `MIT` · TypeScript · 2026-12-01 · 49065★
+- [Fabric.js](https://github.com/fabricjs/fabric.js) — `MIT` · TypeScript · 2026-12-08 · 31582★
 
 ### Color correction / HDR processing (1)
 
@@ -304,10 +307,11 @@
 - [MLflow](https://github.com/mlflow/mlflow) — `Apache-2.0` · Python · 2026-12-10 · 29173★
 - [huggingface_hub](https://github.com/huggingface/huggingface_hub) — `Apache-2.0` · Python · 2026-12-10 · 4120★
 
-### Motion graphics / animation libraries (2)
+### Motion graphics / animation libraries (3)
 
 - [anime](https://github.com/juliangarnier/anime) — `MIT` · JavaScript · 2026-12-08 · 75636★
 - [lottie-web](https://github.com/airbnb/lottie-web) — `MIT` · JavaScript · 2025-09-01 · 32857★
+- [Motion Canvas](https://github.com/motion-canvas/motion-canvas) — `MIT` · TypeScript · 2026-07-02 · 20879★
 
 ### Motion tracking (1)
 
@@ -339,9 +343,10 @@
 - [ProPainter](https://github.com/sczhou/ProPainter) — `NOASSERTION (NTU S-Lab 1.0, non-commercial)` · Python · 2026-10-27 · 7151★
 - [inpaint-web](https://github.com/lxfater/inpaint-web) — `GPL-3.0` · TypeScript · 2025-12-23 · 6142★
 
-### Object segmentation (2)
+### Object segmentation (3)
 
 - [segment-anything](https://github.com/facebookresearch/segment-anything) — `Apache-2.0` · Jupyter Notebook · 2024-09-18 · 55240★
+- [Segment Anything 2 (SAM 2)](https://github.com/facebookresearch/sam2) — `Apache-2.0` · Jupyter Notebook · 2026-05-30 · 20328★
 - [sam2](https://github.com/facebookresearch/sam2) — `Apache-2.0` · Jupyter Notebook · 2026-05-30 · 20326★
 
 ### PDF processing (2)
@@ -391,8 +396,9 @@
 
 - [MMAudio](https://github.com/hkchengrex/MMAudio) — `MIT` · Python · 2026-02-23 · 2389★
 
-### Speech-to-text (1)
+### Speech-to-text (2)
 
+- [whisper.cpp](https://github.com/ggml-org/whisper.cpp) — `MIT` · C++ · 2026-12-10 · 56087★
 - [faster-whisper](https://github.com/SYSTRAN/faster-whisper) — `MIT` · Python · 2026-11-25 · 27394★
 
 ### Sticker creation tools (1)
@@ -436,8 +442,9 @@
 
 - [stable-diffusion](https://github.com/CompVis/stable-diffusion) — `NOASSERTION (CreativeML OpenRAIL-M)` · Jupyter Notebook · 2024-06-18 · 73622★
 
-### Text-to-speech (2)
+### Text-to-speech (3)
 
+- [Coqui TTS](https://github.com/coqui-ai/TTS) — `MPL-2.0` · Python · 2024-08-16 · 46337★
 - [piper](https://github.com/rhasspy/piper) — `MIT` · C++ · 2025-08-26 · 11346★
 - [kokoro-tts](https://github.com/nazdridoy/kokoro-tts) — `MIT` · Python · 2026-08-22 · 2077★
 
@@ -450,10 +457,11 @@
 - [JoeanAmier/TikTokDownloader](https://github.com/JoeanAmier/TikTokDownloader) — `GPL-3.0` · JavaScript · 2026-12-02 · 18013★
 - [avilash/TikTokAPI-Python](https://github.com/avilash/TikTokAPI-Python) — `MIT` · Python · 2023-04-13 · 507★
 
-### Timeline editing libraries (2)
+### Timeline editing libraries (3)
 
 - [mifi/editly](https://github.com/mifi/editly) — `MIT` · TypeScript · 2025-05-12 · 5677★
 - [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) — `Apache-2.0` · C++ · 2026-12-09 · 2151★
+- [react-timeline-editor](https://github.com/xzdarcy/react-timeline-editor) — `MIT` · TypeScript · 2026-12-06 · 802★
 
 ### Typography / open-license fonts (2)
 
@@ -482,11 +490,13 @@
 - [soimort/you-get](https://github.com/soimort/you-get) — `NOASSERTION` · Python · 2026-11-15 · 56845★
 - [iawia002/lux](https://github.com/iawia002/lux) — `MIT` · Go · 2026-03-29 · 31879★
 
-### Video editors (desktop/CLI) (4)
+### Video editors (desktop/CLI) (6)
 
 - [mifi/lossless-cut](https://github.com/mifi/lossless-cut) — `GPL-2.0` · TypeScript · 2026-12-09 · 46911★
 - [mltframework/shotcut](https://github.com/mltframework/shotcut) — `GPL-3.0` · C++ · 2026-12-09 · 15909★
+- [MoviePy](https://github.com/Zulko/moviepy) — `MIT` · Python · 2026-08-26 · 15292★
 - [OpenShot/openshot-qt](https://github.com/OpenShot/openshot-qt) — `NOASSERTION` · Python · 2026-12-10 · 6920★
+- [auto-editor](https://github.com/WyattBlue/auto-editor) — `Unlicense` · Nim · 2026-12-08 · 6384★
 - [KDE/kdenlive](https://github.com/KDE/kdenlive) — `GPL-3.0` · C++ · 2026-12-10 · 6285★
 
 ### Video enhancement suites (4)
@@ -557,9 +567,11 @@
 
 - [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) — `MIT` · C · 2026-09-29 · 18026★
 
-### WebCodecs editing libraries (1)
+### WebCodecs editing libraries (3)
 
 - [WebAV-Tech/WebAV](https://github.com/WebAV-Tech/WebAV) — `MIT` · TypeScript · 2026-01-10 · 2107★
+- [mp4-muxer](https://github.com/vanilagy/mp4-muxer) — `MIT` · TypeScript · 2025-09-21 · 620★
+- [webm-muxer](https://github.com/vanilagy/webm-muxer) — `MIT` · TypeScript · 2025-07-03 · 341★
 
 ### WebGPU inference (1)
 

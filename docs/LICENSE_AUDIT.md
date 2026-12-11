@@ -13,9 +13,9 @@ Kaleido Studio is MIT. Integration policy:
 
 | Bucket | Count |
 | --- | --- |
-| permissive | 132 |
+| permissive | 143 |
 | copyleft | 27 |
-| other | 5 |
+| other | 6 |
 | non-commercial | 2 |
 | unclear | 26 |
 
@@ -31,6 +31,8 @@ Safe to depend on or port, keeping copyright notices.
   - compatibility: BSD-3-Clause - MIT-compatible.
 - [BullMQ](https://github.com/taskforcesh/bullmq) — `MIT` · 2026-12-10
   - compatibility: MIT - fully compatible with MIT project.
+- [Coqui TTS](https://github.com/coqui-ai/TTS) — `MPL-2.0` · 2024-08-16
+  - compatibility: MPL-2.0 file-level copyleft — fine to call unmodified; modifications to its files must be published.
 - [Dask](https://github.com/dask/dask) — `BSD-3-Clause` · 2026-12-10
   - compatibility: BSD-3-Clause - fully compatible with MIT project.
 - [DeOldify](https://github.com/jantic/DeOldify) — `MIT` · 2024-10-19
@@ -41,6 +43,8 @@ Safe to depend on or port, keeping copyright notices.
   - compatibility: Apache-2.0 - compatible with MIT project.
 - [FBCNN](https://github.com/jiaxi-jiang/FBCNN) — `Apache-2.0` · 2024-04-19
   - compatibility: Apache-2.0 code — MIT-compatible with notice retention; confirm pre-trained weights distribution terms.
+- [Fabric.js](https://github.com/fabricjs/fabric.js) — `MIT` · 2026-12-08
+  - compatibility: MIT — fully compatible.
 - [Firefox Translations (mozilla/translations)](https://github.com/mozilla/translations) — `MPL-2.0` · 2026-11-27
   - compatibility: MPL-2.0 - file-level weak copyleft: compatible with MIT project as long as modifications to MPL-covered files are published; unmodified use needs no contamination.
 - [FxEmbed/FxTwitter](https://github.com/FxEmbed/FxTwitter) — `MIT` · 2026-12-10
@@ -61,10 +65,16 @@ Safe to depend on or port, keeping copyright notices.
   - compatibility: MIT — code compatible; verify individual checkpoint licenses on release
 - [Milkshiift/YouTubeTLDR](https://github.com/Milkshiift/YouTubeTLDR) — `MIT` · 2026-06-18 — *API credentials*
   - compatibility: MIT - compatible.
+- [Motion Canvas](https://github.com/motion-canvas/motion-canvas) — `MIT` · 2026-07-02
+  - compatibility: MIT — fully compatible.
+- [MoviePy](https://github.com/Zulko/moviepy) — `MIT` · 2026-08-26
+  - compatibility: MIT — fully compatible.
 - [Node-RED](https://github.com/node-red/node-red) — `Apache-2.0` · 2026-12-08
   - compatibility: Apache-2.0 - compatible with MIT project.
 - [OpenColorIO](https://github.com/AcademySoftwareFoundation/OpenColorIO) — `BSD-3-Clause` · 2026-10-01
   - compatibility: BSD-3-Clause — MIT-compatible with attribution retention.
+- [OpenCut](https://github.com/OpenCut-app/OpenCut) — `MIT` · 2026-09-24
+  - compatibility: MIT — compatible.
 - [OpenCut-app/OpenCut](https://github.com/OpenCut-app/OpenCut) — `MIT` · 2026-09-24
   - compatibility: MIT - compatible.
 - [OpenVoice](https://github.com/myshell-ai/OpenVoice) — `MIT` · 2025-04-19
@@ -83,6 +93,8 @@ Safe to depend on or port, keeping copyright notices.
   - compatibility: MIT code, but pre-trained models are typically released for non-commercial/research use only
 - [SeaweedFS](https://github.com/seaweedfs/seaweedfs) — `Apache-2.0` · 2026-12-10
   - compatibility: Apache-2.0 - fully compatible with MIT project.
+- [Segment Anything 2 (SAM 2)](https://github.com/facebookresearch/sam2) — `Apache-2.0` · 2026-05-30
+  - compatibility: Apache-2.0 — compatible (attribution preserved).
 - [Squoosh](https://github.com/GoogleChromeLabs/squoosh) — `Apache-2.0` · 2026-12-06
   - compatibility: Apache-2.0 - compatible with MIT project.
 - [Stability-AI/generative-models](https://github.com/Stability-AI/generative-models) — `MIT` · 2025-12-16
@@ -133,6 +145,8 @@ Safe to depend on or port, keeping copyright notices.
   - compatibility: LGPL-3.0 - dynamic linking possible but not MIT-clean; archived anyway.
 - [audiocraft](https://github.com/facebookresearch/audiocraft) — `MIT` · 2026-03-03
   - compatibility: MIT code; MusicGen/AudioGen weights often CC-BY-NC 4.0 — non-commercial restriction on outputs' underlying model use
+- [auto-editor](https://github.com/WyattBlue/auto-editor) — `Unlicense` · 2026-12-08
+  - compatibility: Unlicense (public domain) — maximally compatible.
 - [avilash/TikTokAPI-Python](https://github.com/avilash/TikTokAPI-Python) — `MIT` · 2023-04-13 — *not production-suitable*
   - compatibility: MIT - compatible, but abandoned.
 - [bytedance/LatentSync](https://github.com/bytedance/LatentSync) — `Apache-2.0` · 2025-06-20
@@ -217,6 +231,8 @@ Safe to depend on or port, keeping copyright notices.
   - compatibility: MIT - fully compatible.
 - [mifi/editly](https://github.com/mifi/editly) — `MIT` · 2025-05-12
   - compatibility: MIT - fully compatible with MIT project.
+- [mp4-muxer](https://github.com/vanilagy/mp4-muxer) — `MIT` · 2025-09-21
+  - compatibility: MIT — fully compatible.
 - [mp4box.js](https://github.com/gpac/mp4box.js) — `BSD-3-Clause` · 2026-12-09
   - compatibility: BSD-3-Clause - fully compatible with MIT project.
 - [nilaoda/N_m3u8DL-RE](https://github.com/nilaoda/N_m3u8DL-RE) — `MIT` · 2026-11-23
@@ -241,6 +257,8 @@ Safe to depend on or port, keeping copyright notices.
   - compatibility: MIT - compatible.
 - [radix-ui/primitives](https://github.com/radix-ui/primitives) — `MIT` · 2026-12-09
   - compatibility: MIT - fully compatible.
+- [react-timeline-editor](https://github.com/xzdarcy/react-timeline-editor) — `MIT` · 2026-12-06
+  - compatibility: MIT — fully compatible.
 - [rembg](https://github.com/danielgatis/rembg) — `MIT` · 2026-12-09
   - compatibility: MIT — fully compatible; bundled U2-Net weights are Apache-2.0 (original U2-Net) — compatible.
 - [rnnoise](https://github.com/xiph/rnnoise) — `BSD-3-Clause` · 2025-02-22
@@ -277,6 +295,10 @@ Safe to depend on or port, keeping copyright notices.
   - compatibility: MIT (code); waifu2x original models derived from nagadomi/waifu2x (MIT-ish/CC — verify per-model) — ncnn port is MIT.
 - [wang-xinyu/tensorrtx](https://github.com/wang-xinyu/tensorrtx) — `MIT` · 2026-08-18
   - compatibility: Repo MIT, but TensorRT itself is under NVIDIA's proprietary license - redistribution of engines/runtime constrained.
+- [webm-muxer](https://github.com/vanilagy/webm-muxer) — `MIT` · 2025-07-03
+  - compatibility: MIT — fully compatible.
+- [whisper.cpp](https://github.com/ggml-org/whisper.cpp) — `MIT` · 2026-12-10
+  - compatibility: MIT — compatible (models also MIT).
 - [whisperX](https://github.com/m-bain/whisperX) — `BSD-2-Clause` · 2026-11-21
   - compatibility: BSD-2 — fully compatible with MIT target
 - [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) — `Unlicense` · 2026-12-09
@@ -355,6 +377,8 @@ Case-by-case review required.
   - compatibility: Code Apache-2.0 (MIT-compatible) but FFHQ-derived weights raise non-commercial/dataset-rights questions — legal review required for commercial face processing.
 - [JetBrainsMono](https://github.com/JetBrains/JetBrainsMono) — `OFL-1.1` · 2025-01-31
   - compatibility: OFL-1.1 — compatible
+- [Remotion](https://github.com/remotion-dev/remotion) — `Remotion License (source-available)` · 2026-12-10 — *paid service*
+  - compatibility: NOT MIT-compatible — may not be embedded in competing products or used commercially above the free-tier limits; unsuitable for this MIT project.
 - [inter](https://github.com/rsms/inter) — `OFL-1.1` · 2024-11-19
   - compatibility: OFL-1.1 — compatible with MIT product; allows bundling/redistribution with attribution preserved
 - [pytorch-CycleGAN-and-pix2pix](https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix) — `NOASSERTION (BSD-3-Clause text)` · 2025-08-06
