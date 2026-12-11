@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Search, CornerDownLeft } from "lucide-react";
 import { TOOLS } from "../registry/tools";
 import { icon } from "./iconMap";
-import { STATUS_LABEL } from "../lib/status";
+import { statusKey, useT } from "../i18n";
 
 interface Entry {
   id: string;
@@ -24,19 +24,20 @@ const STATIC: Entry[] = [
 ];
 
 export function SearchPalette({ onClose }: { onClose: () => void }) {
+  const t = useT();
   const [q, setQ] = useState("");
   const [sel, setSel] = useState(0);
   const navigate = useNavigate();
   const inputRef = useRef<HTMLInputElement>(null);
 
   const entries = useMemo<Entry[]>(() => {
-    const tools: Entry[] = TOOLS.map((t) => ({
-      id: t.id,
-      label: t.name,
-      hint: STATUS_LABEL[t.status],
-      route: t.route,
+    const tools: Entry[] = TOOLS.map((tool) => ({
+      id: tool.id,
+      label: tool.name,
+      hint: t(statusKey(tool.status)),
+      route: tool.route,
       group: "Tools",
-      iconName: t.icon,
+      iconName: tool.icon,
     }));
     const pool = [...tools, ...STATIC];
     const needle = q.trim().toLowerCase();
@@ -63,7 +64,7 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
       .sort((a, b) => b.score - a.score)
       .map((x) => x.e)
       .slice(0, 14);
-  }, [q]);
+  }, [q, t]);
 
   useEffect(() => inputRef.current?.focus(), []);
   useEffect(() => setSel(0), [q]);

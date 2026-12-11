@@ -15,6 +15,7 @@ import {
 import { TOOLS, getTool } from "../registry/tools";
 import { ToolCard, StatusPill, Logo } from "../components/Bits";
 import { UploadsPanel } from "../components/UploadsPanel";
+import { categoryKey, useT } from "../i18n";
 import { QueuePanel } from "../components/QueuePanel";
 import { getFavorites, getRecents, toggleFavorite, type RecentProject } from "../lib/storage";
 import { CATEGORY_LABEL, CATEGORY_VAR, isUsable } from "../lib/status";
@@ -52,6 +53,7 @@ const STUDIO_ENTRIES = [
 ] as const;
 
 export function Home() {
+  const tr = useT();
   const [favorites, setFavorites] = useState<string[]>(getFavorites());
   const [recents, setRecents] = useState<RecentProject[]>(getRecents());
 
@@ -100,22 +102,18 @@ export function Home() {
           <span className="pill pill-muted">Phase 1 foundation</span>
         </div>
         <h1>
-          One studio for <em>video, image, audio</em> and the AI tools between them.
+          {tr("page.home-title-a")} <em>{tr("page.home-title-em")}</em> {tr("page.home-title-b")}
         </h1>
-        <p>
-          Kaleido Studio is an all-in-one creative media platform: a real multi-track
-          editor, local-first media processing, a downloader center, subtitle and design
-          workspaces — with honest status on every tool and no fake buttons.
-        </p>
+        <p>{tr("page.home-sub")}</p>
         <div className="hero-actions">
           <button
             className="btn btn-primary"
             onClick={() => document.getElementById("home-upload")?.scrollIntoView({ behavior: "smooth" })}
           >
-            <UploadIcon size={16} /> Upload media
+            <UploadIcon size={16} /> {tr("page.home-upload")}
           </button>
           <Link className="btn" to="/video-editor">
-            <Clapperboard size={16} /> Open Video Editor
+            <Clapperboard size={16} /> {tr("page.home-open-editor")}
           </Link>
           <Link className="btn btn-ghost" to="/tools">
             Browse all {TOOLS.length} tools <ArrowRight size={15} />
@@ -322,7 +320,7 @@ export function Home() {
                   display: "inline-block",
                 }}
               />
-              {CATEGORY_LABEL[c]}
+              {tr(categoryKey(c))}
             </Link>
           ))}
         </div>

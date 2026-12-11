@@ -1,12 +1,14 @@
 import { Link } from "react-router-dom";
+import { useT } from "../i18n";
 import { getHistory } from "../lib/storage";
 
 export function HistoryPage() {
+  const t = useT();
   const history = getHistory();
   return (
     <div>
       <div className="page-head">
-        <h1>History</h1>
+        <h1>{t("page.history")}</h1>
         <p>Completed, failed and cancelled operations from this browser. Stored locally.</p>
       </div>
       {history.length === 0 ? (

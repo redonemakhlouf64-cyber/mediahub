@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import { TOOLS } from "../registry/tools";
-import { STATUS_LABEL, isUsable } from "../lib/status";
+import { isUsable } from "../lib/status";
+import { statusKey, useT } from "../i18n";
 
 export function HelpPage() {
+  const t = useT();
   const counts = TOOLS.reduce<Record<string, number>>((acc, t) => {
     acc[t.status] = (acc[t.status] ?? 0) + 1;
     return acc;
@@ -11,7 +13,7 @@ export function HelpPage() {
   return (
     <div>
       <div className="page-head">
-        <h1>Help &amp; about</h1>
+        <h1>{t("page.help")}</h1>
         <p>
           Kaleido Studio is an open-source (MIT) creative media platform: video editing,
           image/audio processing, subtitles, design and downloader tools in one interface.
@@ -27,7 +29,7 @@ export function HelpPage() {
             <div className="row wrap" style={{ gap: 6, marginTop: 10 }}>
               {Object.entries(counts).map(([s, n]) => (
                 <span key={s} className="pill pill-muted">
-                  {STATUS_LABEL[s as keyof typeof STATUS_LABEL]}: {n}
+                  {t(statusKey(s as Parameters<typeof statusKey>[0]))}: {n}
                 </span>
               ))}
             </div>

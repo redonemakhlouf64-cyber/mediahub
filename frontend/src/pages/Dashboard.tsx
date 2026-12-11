@@ -1,7 +1,8 @@
 import { useMemo } from "react";
+import { categoryKey, statusKey, useT } from "../i18n";
 import { Link } from "react-router-dom";
 import { TOOLS } from "../registry/tools";
-import { STATUS_LABEL, CATEGORY_LABEL, isUsable, CATEGORY_VAR } from "../lib/status";
+import { CATEGORY_LABEL, isUsable, CATEGORY_VAR } from "../lib/status";
 import type { ImplementationStatus, ToolCategory } from "../types";
 import { useJobs } from "../components/QueuePanel";
 import { getHistory, getFavorites } from "../lib/storage";
@@ -19,6 +20,7 @@ const ALL_STATUSES: ImplementationStatus[] = [
 ];
 
 export function Dashboard() {
+  const t = useT();
   const jobs = useJobs();
   const history = getHistory();
   const favorites = getFavorites();
@@ -35,7 +37,7 @@ export function Dashboard() {
   return (
     <div>
       <div className="page-head">
-        <h1>Dashboard</h1>
+        <h1>{t("page.dashboard")}</h1>
         <p>Live status of your studio: tools, jobs, files and history — all measured, not estimated.</p>
       </div>
 
@@ -83,7 +85,7 @@ export function Dashboard() {
           {ALL_STATUSES.map((s) => (
             <div className="card" key={s}>
               <div className="row">
-                <span className="pill pill-muted">{STATUS_LABEL[s]}</span>
+                <span className="pill pill-muted">{t(statusKey(s))}</span>
                 <div className="spacer" />
                 <strong style={{ fontSize: "1.3rem" }}>{byStatus.get(s) ?? 0}</strong>
               </div>
@@ -130,7 +132,7 @@ export function Dashboard() {
                           marginRight: 8,
                         }}
                       />
-                      <strong>{CATEGORY_LABEL[c]}</strong>
+                      <strong>{t(categoryKey(c))}</strong>
                     </td>
                     <td>{list.length}</td>
                     <td>{list.filter((t) => isUsable(t.status)).length}</td>

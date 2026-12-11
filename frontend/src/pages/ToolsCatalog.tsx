@@ -1,11 +1,11 @@
 import { useMemo, useState } from "react";
+import { categoryKey, statusKey, useT } from "../i18n";
 import { useSearchParams } from "react-router-dom";
 import { Search } from "lucide-react";
 import { TOOLS } from "../registry/tools";
 import { ToolCard } from "../components/Bits";
 import {
   CATEGORY_LABEL,
-  STATUS_LABEL,
   isUsable,
 } from "../lib/status";
 import { getFavorites, toggleFavorite } from "../lib/storage";
@@ -21,6 +21,7 @@ const STATUSES: ImplementationStatus[] = [
 ];
 
 export function ToolsCatalog() {
+  const t = useT();
   const [params, setParams] = useSearchParams();
   const [q, setQ] = useState("");
   const [favorites, setFavorites] = useState(getFavorites());
@@ -50,7 +51,7 @@ export function ToolsCatalog() {
   return (
     <div>
       <div className="page-head">
-        <h1>Tools catalog</h1>
+        <h1>{t("page.tools")}</h1>
         <p>
           Every tool in Kaleido Studio with its real implementation status. Filter by
           category or status to see exactly what works today.
@@ -85,10 +86,10 @@ export function ToolsCatalog() {
           onChange={(e) => setParam("cat", e.target.value || null)}
           aria-label="Filter by category"
         >
-          <option value="">All categories</option>
+          <option value="">{t("tools.all-categories")}</option>
           {(Object.keys(CATEGORY_LABEL) as ToolCategory[]).map((c) => (
             <option key={c} value={c}>
-              {CATEGORY_LABEL[c]}
+              {t(categoryKey(c))}
             </option>
           ))}
         </select>
@@ -98,10 +99,10 @@ export function ToolsCatalog() {
           onChange={(e) => setParam("status", e.target.value || null)}
           aria-label="Filter by status"
         >
-          <option value="">All statuses</option>
+          <option value="">{t("tools.all-statuses")}</option>
           {STATUSES.map((s) => (
             <option key={s} value={s}>
-              {STATUS_LABEL[s]}
+              {t(statusKey(s))}
             </option>
           ))}
         </select>

@@ -1,12 +1,14 @@
 import { getRecents } from "../lib/storage";
+import { useT } from "../i18n";
 import { Link } from "react-router-dom";
 
 export function Projects() {
+  const t = useT();
   const recents = getRecents();
   return (
     <div>
       <div className="page-head">
-        <h1>My projects</h1>
+        <h1>{t("page.projects")}</h1>
         <p>
           Project sessions are stored in your browser (IndexedDB-backed export arrives in
           Phase 3 with the editor autosave).

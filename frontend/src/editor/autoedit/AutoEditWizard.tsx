@@ -16,6 +16,7 @@ import { analyzeAll, type AssetAnalysis } from "./analyze";
 import { AUTO_EDIT_PRESETS, getPreset, type AutoEditPreset } from "./presets";
 import { generateEdit, type AutoEditOptions, type AutoEditResult } from "./sequence";
 import { Preview } from "../components/Preview";
+import { useT } from "../../i18n";
 
 type Step = "preset" | "options" | "analyzing" | "result";
 
@@ -34,6 +35,7 @@ const LENGTHS = [
 ];
 
 export function AutoEditWizard({ assets, current, onAccept, onClose }: AutoEditWizardProps) {
+  const t = useT();
   const [step, setStep] = useState<Step>("preset");
   const [presetId, setPresetId] = useState("youtube");
   const preset = getPreset(presetId);
@@ -176,16 +178,20 @@ export function AutoEditWizard({ assets, current, onAccept, onClose }: AutoEditW
 
   return (
     <div className="ae-backdrop" role="presentation" onMouseDown={(e) => e.target === e.currentTarget && (abortRef.current?.abort(), onClose())}>
-      <div className="ae-modal" role="dialog" aria-modal="true" aria-label="Generate My Video">
+      <div className="ae-modal" role="dialog" aria-modal="true" aria-label={t("wiz.title")}>
         <div className="ae-head">
           <span className="ae-title">
-            <Sparkles size={17} aria-hidden /> Generate My Video
+            <Sparkles size={17} aria-hidden /> {t("wiz.title")}
           </span>
           <span className="ae-steps" aria-hidden>
-            {["Preset", "Options", "Result"].map((s, i) => (
-              <span key={s} className={`ae-step${i <= stepIndex ? " on" : ""}`}>
+            {[
+              { k: "preset", label: t("wiz.step-preset") },
+              { k: "options", label: t("wiz.step-options") },
+              { k: "result", label: t("wiz.step-result") },
+            ].map(({ k, label }, i) => (
+              <span key={k} className={`ae-step${i <= stepIndex ? " on" : ""}`}>
                 {i < stepIndex ? <Check size={12} /> : i + 1}
-                <span className="hide-mobile"> {s}</span>
+                <span className="hide-mobile"> {label}</span>
               </span>
             ))}
           </span>
@@ -196,7 +202,7 @@ export function AutoEditWizard({ assets, current, onAccept, onClose }: AutoEditW
               abortRef.current?.abort();
               onClose();
             }}
-            aria-label="Close"
+            aria-label={t("common.close")}
           >
             <X size={15} />
           </button>
@@ -253,7 +259,7 @@ export function AutoEditWizard({ assets, current, onAccept, onClose }: AutoEditW
           <>
             <div className="ae-options">
               <label className="ae-option">
-                <span>Target length</span>
+                <span>{t("wiz.option-length")}</span>
                 <select
                   className="btn"
                   value={targetLength}
@@ -267,13 +273,13 @@ export function AutoEditWizard({ assets, current, onAccept, onClose }: AutoEditW
                 </select>
               </label>
               <label className="ae-option">
-                <span>Background music</span>
+                <span>{t("wiz.option-music")}</span>
                 <select
                   className="btn"
                   value={musicAssetId}
                   onChange={(e) => setMusicAssetId(e.target.value)}
                 >
-                  <option value="">None</option>
+                  <option value="">{t("wiz.option-none")}</option>
                   {audioAssets.map((a) => (
                     <option key={a.id} value={a.id}>
                       {a.name}
@@ -288,7 +294,7 @@ export function AutoEditWizard({ assets, current, onAccept, onClose }: AutoEditW
                   onChange={(e) => setRemovePauses(e.target.checked)}
                 />
                 <span>
-                  Remove silent pauses <em>(RMS analysis, −45 dBFS)</em>
+                  {t("wiz.option-pauses")} <em>(RMS analysis, −45 dBFS)</em>
                 </span>
               </label>
               <label className="ae-check">
@@ -299,8 +305,8 @@ export function AutoEditWizard({ assets, current, onAccept, onClose }: AutoEditW
                   onChange={(e) => setMusicSync(e.target.checked)}
                 />
                 <span>
-                  Sync cuts to beats <em>(onset detection)</em>
-                  {audioAssets.length === 0 && " — no audio imported"}
+                  {t("wiz.option-beats")} <em>(onset detection)</em>
+                  {audioAssets.length === 0 && ` ${t("wiz.option-no-audio")}`}
                 </span>
               </label>
               <label className="ae-check">
@@ -310,7 +316,7 @@ export function AutoEditWizard({ assets, current, onAccept, onClose }: AutoEditW
                   onChange={(e) => setTitles(e.target.checked)}
                 />
                 <span>
-                  Add title cards <em>(editable text clips)</em>
+                  {t("wiz.option-titles")} <em>(editable text clips)</em>
                 </span>
               </label>
             </div>
@@ -331,7 +337,7 @@ export function AutoEditWizard({ assets, current, onAccept, onClose }: AutoEditW
 
             <div className="ae-actions">
               <button type="button" className="btn" onClick={() => setStep("preset")}>
-                <ChevronLeft size={15} /> Back
+                <ChevronLeft size={15} /> {t("wiz.back")}
               </button>
               <button
                 type="button"
@@ -339,7 +345,7 @@ export function AutoEditWizard({ assets, current, onAccept, onClose }: AutoEditW
                 disabled={editable.length === 0}
                 onClick={() => void runGenerate(seed)}
               >
-                <Zap size={15} /> Analyze &amp; generate
+                <Zap size={15} /> {t("wiz.analyze")}
               </button>
             </div>
           </>
@@ -442,7 +448,7 @@ export function AutoEditWizard({ assets, current, onAccept, onClose }: AutoEditW
                 <ChevronLeft size={15} /> Adjust
               </button>
               <button type="button" className="btn" onClick={regenerate}>
-                <RefreshCw size={15} /> Regenerate
+                <RefreshCw size={15} /> {t("wiz.regenerate")}
               </button>
               <button
                 type="button"
@@ -463,7 +469,7 @@ export function AutoEditWizard({ assets, current, onAccept, onClose }: AutoEditW
                   onAccept(proposal);
                 }}
               >
-                <Check size={15} /> Accept &amp; add to timeline
+                <Check size={15} /> {t("wiz.apply")}
               </button>
             </div>
             <p className="small muted">

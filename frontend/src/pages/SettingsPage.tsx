@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useT } from "../i18n";
 import {
   cancelJob,
   deleteJob,
@@ -37,6 +38,7 @@ function pillFor(state: BackendJob["state"]): string {
 }
 
 export function SettingsPage() {
+  const t = useT();
   const [theme, setThemeState] = useState<Theme>(getTheme());
   const [quota, setQuotaState] = useState<QuotaPrefs>(getQuota());
   const [backend, setBackend] = useState(
@@ -109,7 +111,7 @@ export function SettingsPage() {
   return (
     <div>
       <div className="page-head">
-        <h1>Settings</h1>
+        <h1>{t("page.settings")}</h1>
         <p>Preferences are stored locally. Nothing here is sent to a third party.</p>
       </div>
 

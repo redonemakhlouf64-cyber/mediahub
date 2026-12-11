@@ -81,7 +81,7 @@
   opacity: 0.85;
 }
 .nav-item .nav-count {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: var(--fs-xs);
   color: var(--text-tertiary);
   background: var(--bg-raised);
@@ -455,7 +455,7 @@
   align-items: center;
   gap: 12px;
   width: 100%;
-  text-align: left;
+  text-align: start;
   padding: 10px 12px;
   border-radius: var(--r-sm);
   border: none;
@@ -467,7 +467,7 @@
   background: var(--bg-hover);
 }
 .palette-item .pi-meta {
-  margin-left: auto;
+  margin-inline-start: auto;
   color: var(--text-tertiary);
   font-size: var(--fs-xs);
 }
@@ -615,7 +615,7 @@
   font-size: var(--fs-sm);
 }
 .table th {
-  text-align: left;
+  text-align: start;
   color: var(--text-tertiary);
   font-weight: 600;
   font-size: var(--fs-xs);
@@ -884,7 +884,7 @@
   display: grid;
   gap: 4px;
   justify-items: start;
-  text-align: left;
+  text-align: start;
   padding: 10px;
   border: 1px solid var(--glass-border);
   border-radius: var(--r-md);

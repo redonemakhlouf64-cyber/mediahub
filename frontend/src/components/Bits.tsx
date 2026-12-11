@@ -1,7 +1,8 @@
 import { Star } from "lucide-react";
 import { icon } from "./iconMap";
 import type { Tool } from "../types";
-import { CATEGORY_VAR, STATUS_CLASS, STATUS_LABEL } from "../lib/status";
+import { CATEGORY_VAR, STATUS_CLASS } from "../lib/status";
+import { statusKey, useT } from "../i18n";
 
 /** Original Kaleido mark: a prismatic aperture splitting light into a spectrum. */
 export function Logo({ size = 26 }: { size?: number }) {
@@ -39,7 +40,8 @@ export function Logo({ size = 26 }: { size?: number }) {
 }
 
 export function StatusPill({ status }: { status: Tool["status"] }) {
-  return <span className={`pill ${STATUS_CLASS[status]}`}>{STATUS_LABEL[status]}</span>;
+  const t = useT();
+  return <span className={`pill ${STATUS_CLASS[status]}`}>{t(statusKey(status))}</span>;
 }
 
 export function ToolCard({

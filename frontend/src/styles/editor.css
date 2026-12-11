@@ -191,7 +191,7 @@
 
 .ed-stage-timecode {
   position: absolute;
-  right: 8px;
+  inset-inline-end: 8px;
   bottom: 6px;
   font-family: var(--font-mono, monospace);
   font-size: 12px;
@@ -469,7 +469,7 @@
 
 .ed-clip-badge {
   font-size: 10px;
-  margin-left: 6px;
+  margin-inline-start: 6px;
   padding: 0 4px;
   border-radius: 4px;
   background: rgba(0, 0, 0, 0.4);
@@ -1002,4 +1002,17 @@
     width: 100%;
     justify-content: center;
   }
+}
+
+/* ------------------------------------------------------------------ RTL
+   The timeline is direction-neutral: media time always flows left→right,
+   even in Arabic UIs. Pin timeline internals and time readouts to LTR so
+   sticky lane heads, tick labels and timecode never flip. */
+html[dir="rtl"] .ed-tl-scroll,
+html[dir="rtl"] .ed-stage-timecode {
+  direction: ltr;
+}
+html[dir="rtl"] .ed-tl-scroll .ed-lane-head,
+html[dir="rtl"] .ed-stage-timecode {
+  text-align: left;
 }

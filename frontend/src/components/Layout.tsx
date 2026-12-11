@@ -22,58 +22,62 @@ import {
   Menu,
   X,
   Star,
+  Globe,
 } from "lucide-react";
 import { Logo } from "./Bits";
 import { getTheme, setTheme, type Theme, getFavorites } from "../lib/storage";
 import { subscribeJobs } from "../lib/jobs";
 import { SearchPalette } from "./SearchPalette";
+import { getLang, setLang, useT, type Lang } from "../i18n";
 
 const NAV = [
   {
-    label: "Studios",
+    label: "nav.studios",
     items: [
-      { to: "/", label: "Home", icon: Home, end: true },
-      { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-      { to: "/video-editor", label: "Video Editor", icon: Clapperboard },
-      { to: "/image-studio", label: "Image Studio", icon: ImageIcon },
-      { to: "/audio-studio", label: "Audio Studio", icon: AudioLines },
-      { to: "/design-studio", label: "Design Studio", icon: Palette },
-      { to: "/subtitle-studio", label: "Subtitle Studio", icon: Captions },
-      { to: "/downloader", label: "Downloader", icon: Download },
+      { to: "/", label: "nav.home", icon: Home, end: true },
+      { to: "/dashboard", label: "nav.dashboard", icon: LayoutDashboard },
+      { to: "/video-editor", label: "nav.video-editor", icon: Clapperboard },
+      { to: "/image-studio", label: "nav.image-studio", icon: ImageIcon },
+      { to: "/audio-studio", label: "nav.audio-studio", icon: AudioLines },
+      { to: "/design-studio", label: "nav.design-studio", icon: Palette },
+      { to: "/subtitle-studio", label: "nav.subtitle-studio", icon: Captions },
+      { to: "/downloader", label: "nav.downloader", icon: Download },
     ],
   },
   {
-    label: "AI",
+    label: "nav.ai",
     items: [
-      { to: "/ai/image", label: "AI Image", icon: Sparkles },
-      { to: "/ai/video", label: "AI Video", icon: Clapperboard },
-      { to: "/ai/video-gen", label: "AI Video Gen", icon: Sparkles },
-      { to: "/ai/tts", label: "Speech", icon: AudioLines },
-      { to: "/ai/music", label: "Music & SFX", icon: AudioLines },
-      { to: "/background-studio", label: "Backgrounds", icon: Palette },
+      { to: "/ai/image", label: "nav.ai-image", icon: Sparkles },
+      { to: "/ai/video", label: "nav.ai-video", icon: Clapperboard },
+      { to: "/ai/video-gen", label: "nav.ai-video-gen", icon: Sparkles },
+      { to: "/ai/tts", label: "nav.speech", icon: AudioLines },
+      { to: "/ai/music", label: "nav.music", icon: AudioLines },
+      { to: "/background-studio", label: "nav.backgrounds", icon: Palette },
     ],
   },
   {
-    label: "Library",
+    label: "nav.library",
     items: [
-      { to: "/tools", label: "All Tools", icon: Palette },
-      { to: "/favorites", label: "Favorites", icon: Star },
-      { to: "/queue", label: "Processing Queue", icon: ListTodo },
-      { to: "/history", label: "History", icon: History },
-      { to: "/projects", label: "My Projects", icon: FolderOpen },
+      { to: "/tools", label: "nav.all-tools", icon: Palette },
+      { to: "/favorites", label: "nav.favorites", icon: Star },
+      { to: "/queue", label: "nav.queue", icon: ListTodo },
+      { to: "/history", label: "nav.history", icon: History },
+      { to: "/projects", label: "nav.projects", icon: FolderOpen },
     ],
   },
   {
-    label: "System",
+    label: "nav.system",
     items: [
-      { to: "/settings", label: "Settings", icon: Settings },
-      { to: "/help", label: "Help & About", icon: HelpCircle },
+      { to: "/settings", label: "nav.settings", icon: Settings },
+      { to: "/help", label: "nav.help", icon: HelpCircle },
     ],
   },
 ] as const;
 
 export function Layout() {
+  const t = useT();
   const [theme, setThemeState] = useState<Theme>(getTheme());
+  const [lang, setLangState] = useState<Lang>(getLang());
   const [mobileNav, setMobileNav] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [queueCount, setQueueCount] = useState(0);
@@ -113,16 +117,16 @@ export function Layout() {
           </div>
           <button
             className="btn btn-icon btn-ghost mobile-only"
-            style={{ marginLeft: "auto" }}
+            style={{ marginInlineStart: "auto" }}
             onClick={() => setMobileNav(false)}
-            aria-label="Close navigation"
+            aria-label={t("layout.close-nav")}
           >
             <X size={16} />
           </button>
         </div>
         {NAV.map((section) => (
           <nav className="nav-section" key={section.label}>
-            <div className="nav-label">{section.label}</div>
+            <div className="nav-label">{t(section.label)}</div>
             {section.items.map((item) => (
               <NavLink
                 key={item.to}
@@ -131,7 +135,7 @@ export function Layout() {
                 className={({ isActive }) => `nav-item ${isActive ? "active" : ""}`}
               >
                 <item.icon size={16} aria-hidden />
-                {item.label}
+                {t(item.label)}
                 {item.to === "/queue" && queueCount > 0 && (
                   <span className="nav-count">{queueCount}</span>
                 )}
@@ -144,7 +148,7 @@ export function Layout() {
         ))}
         <div style={{ flex: 1 }} />
         <div className="muted small" style={{ padding: "8px 10px", fontSize: 11 }}>
-          v0.1.0 · MIT licensed · processing stays on your device
+          {t("layout.footer")}
         </div>
       </aside>
 
@@ -153,25 +157,25 @@ export function Layout() {
           <button
             className="btn btn-icon btn-ghost mobile-only"
             onClick={() => setMobileNav(true)}
-            aria-label="Open navigation"
+            aria-label={t("layout.open-nav")}
           >
             <Menu size={18} />
           </button>
           <button
             className="btn btn-ghost"
             onClick={() => setPaletteOpen(true)}
-            aria-label="Open global search"
+            aria-label={t("layout.open-search")}
             style={{ flex: 1, maxWidth: 460, justifyContent: "flex-start", color: "var(--text-tertiary)" }}
           >
             <Search size={15} />
-            <span className="hide-mobile">Search tools, actions, presets…</span>
+            <span className="hide-mobile">{t("layout.search")}</span>
             <span className="spacer" />
             <span className="kbd hide-mobile">Ctrl K</span>
           </button>
           <div className="spacer" />
-          <label className="btn btn-ghost" style={{ cursor: "pointer" }} title="Upload files">
+          <label className="btn btn-ghost" style={{ cursor: "pointer" }} title={t("layout.upload")}>
             <Upload size={15} />
-            <span className="hide-mobile">Upload</span>
+            <span className="hide-mobile">{t("layout.upload")}</span>
             <input
               type="file"
               multiple
@@ -190,13 +194,27 @@ export function Layout() {
             />
           </label>
           <button
+            className="btn btn-ghost"
+            onClick={() => {
+              const next: Lang = lang === "ar" ? "en" : "ar";
+              setLang(next);
+              setLangState(next);
+            }}
+            aria-label={t("layout.language")}
+            title={t("layout.language")}
+            data-testid="lang-switch"
+          >
+            <Globe size={15} />
+            <span>{lang === "ar" ? "EN" : "ع"}</span>
+          </button>
+          <button
             className="btn btn-icon btn-ghost"
             onClick={() => {
               const next: Theme = theme === "dark" ? "light" : "dark";
               setTheme(next);
               setThemeState(next);
             }}
-            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            aria-label={theme === "dark" ? t("layout.theme-to-light") : t("layout.theme-to-dark")}
           >
             {theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}
           </button>

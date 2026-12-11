@@ -43,6 +43,7 @@ import { loadAutosave, saveAutosave } from "./model/autosave";
 import { parseProjectFile, stringifyProjectFile } from "./model/serialize";
 import { importMediaFiles, relinkAsset } from "./importMedia";
 import { configureExport, supportsMp4Export } from "./exportProject";
+import { useT } from "../i18n";
 import { Preview } from "./components/Preview";
 import { Timeline } from "./components/Timeline";
 import { Inspector } from "./components/Inspector";
@@ -71,6 +72,7 @@ function readInitial(): InitialState {
 }
 
 export function VideoEditorApp() {
+  const t = useT();
   const initial = useMemo(readInitial, []);
   const [history, setHistory] = useState<History<Project>>(initial.history);
   const [assets, setAssets] = useState<MediaAsset[]>(initial.assets);
@@ -429,24 +431,24 @@ export function VideoEditorApp() {
           className="btn btn-sm"
           onClick={doUndo}
           disabled={!canUndo(history)}
-          title="Undo (Ctrl+Z)"
+          title={`${t("ed.undo")} (Ctrl+Z)`}
         >
-          <Undo2 size={14} /> Undo
+          <Undo2 size={14} /> {t("ed.undo")}
         </button>
         <button
           type="button"
           className="btn btn-sm"
           onClick={doRedo}
           disabled={!canRedo(history)}
-          title="Redo (Ctrl+Shift+Z)"
+          title={`${t("ed.redo")} (Ctrl+Shift+Z)`}
         >
-          <Redo2 size={14} /> Redo
+          <Redo2 size={14} /> {t("ed.redo")}
         </button>
         <button type="button" className="btn btn-sm" onClick={doSaveProject} title="Download project JSON">
-          <FileDown size={14} /> Save
+          <FileDown size={14} /> {t("ed.save")}
         </button>
         <button type="button" className="btn btn-sm" onClick={() => loadFileRef.current?.click()} title="Load project JSON">
-          <FileUp size={14} /> Load
+          <FileUp size={14} /> {t("ed.load")}
         </button>
         <input
           ref={loadFileRef}
@@ -479,7 +481,7 @@ export function VideoEditorApp() {
           onClick={doExport}
           title={`Export timeline to ${(mp4Supported ? exportFormat : "webm").toUpperCase()}`}
         >
-          <Download size={15} /> Export {(mp4Supported ? exportFormat : "webm").toUpperCase()}
+          <Download size={15} /> {t("ed.export")} {(mp4Supported ? exportFormat : "webm").toUpperCase()}
         </button>
       </div>
 
@@ -491,13 +493,9 @@ export function VideoEditorApp() {
           onClick={() => setAutoOpen(true)}
           data-testid="ed-autoedit-open"
         >
-          <Sparkles size={17} /> Generate My Video
+          <Sparkles size={17} /> {t("ed.generate")}
         </button>
-        <span className="ed-auto-hint small muted">
-          Guided auto-edit: scene detection, pause removal, beat-synced cuts, transitions and
-          titles — analysed locally, applied as an editable timeline you can adjust, regenerate
-          or export.
-        </span>
+        <span className="ed-auto-hint small muted">{t("ed.auto-hint")}</span>
       </div>
 
       {autoOpen && (
@@ -536,7 +534,7 @@ export function VideoEditorApp() {
             aria-expanded={mediaOpen}
             onClick={() => setMediaOpen((v) => !v)}
           >
-            <span>Media library</span>
+            <span>{t("ed.media-library")}</span>
             <ChevronDown size={16} />
           </button>
           <div className="ed-panel-body">
@@ -572,7 +570,7 @@ export function VideoEditorApp() {
             aria-expanded={inspectOpen}
             onClick={() => setInspectOpen((v) => !v)}
           >
-            <span>Properties</span>
+            <span>{t("ed.properties")}</span>
             <ChevronDown size={16} />
           </button>
           <div className="ed-panel-body">
