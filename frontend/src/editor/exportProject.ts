@@ -25,6 +25,8 @@ import { mediaFitSize, clipCenter, textBlock } from "./render";
 export interface ExportConfig {
   project: Project;
   assets: MediaAsset[];
+  /** Container preference — capability-detected at export time. */
+  format?: "mp4" | "webm";
 }
 
 let pending: ExportConfig | null = null;
@@ -34,7 +36,14 @@ export function configureExport(config: ExportConfig): void {
   pending = config;
 }
 
-const MIME_CANDIDATES = [
+/** MP4/H.264 first — universal playback wherever the browser can record it. */
+const MP4_CANDIDATES = [
+  "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
+  "video/mp4;codecs=avc1.42E01E",
+  "video/mp4",
+];
+
+const WEBM_CANDIDATES = [
   "video/webm;codecs=vp9,opus",
   "video/webm;codecs=vp8,opus",
   "video/webm;codecs=vp9",
@@ -49,9 +58,24 @@ interface Elements {
   images: Map<string, HTMLImageElement>;
 }
 
-function pickMime(): string {
-  if (typeof MediaRecorder === "undefined") return "";
-  return MIME_CANDIDATES.find((m) => MediaRecorder.isTypeSupported(m)) ?? "";
+function pickMime(format: "mp4" | "webm" | undefined): string {
+  if (typeof MediaRecorder === "undefined" || typeof MediaRecorder.isTypeSupported !== "function") {
+    return "";
+  }
+  const list = format === "mp4" ? MP4_CANDIDATES : WEBM_CANDIDATES;
+  for (const m of list) {
+    try {
+      if (MediaRecorder.isTypeSupported(m)) return m;
+    } catch {
+      /* continue probing */
+    }
+  }
+  return "";
+}
+
+/** True when this browser can actually record MP4 (capability-probed). */
+export function supportsMp4Export(): boolean {
+  return pickMime("mp4").startsWith("video/mp4");
 }
 
 async function buildElements(project: Project, assets: readonly MediaAsset[]): Promise<Elements> {
@@ -298,7 +322,12 @@ async function runExport(
     audioCtx = null; // video-only export is still honest output
   }
 
-  const mime = pickMime();
+  const mime = pickMime(config.format);
+  if (config.format === "mp4" && !mime) {
+    throw new Error(
+      "This browser cannot record MP4 (no video/mp4 MediaRecorder support) — choose WebM instead.",
+    );
+  }
   const recorder = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 8_000_000 } : undefined);
   const chunks: BlobPart[] = [];
   recorder.addEventListener("dataavailable", (e) => {
@@ -374,9 +403,10 @@ async function runExport(
   if (cancelled) throw new Error("Export cancelled.");
   if (chunks.length === 0) throw new Error("Export produced no data — try a shorter timeline.");
 
+  const isMp4 = (mime || "").startsWith("video/mp4");
   const blob = new Blob(chunks, { type: mime || "video/webm" });
   const safeName = (project.name || "kaleido-export").replace(/[^\w.-]+/g, "_");
-  return { resultUrl: URL.createObjectURL(blob), resultName: `${safeName}.webm` };
+  return { resultUrl: URL.createObjectURL(blob), resultName: `${safeName}.${isMp4 ? "mp4" : "webm"}` };
 }
 
 registerRunner("video-editor", runExport);

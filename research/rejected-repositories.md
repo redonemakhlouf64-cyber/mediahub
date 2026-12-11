@@ -2,7 +2,7 @@
 
 Every repository audited in `research/repository-directory.json` that is **not** an integration candidate, with the concrete reason. (Repositories accepted for vendoring or process-isolation are in `research/integration-decisions.md`.) Rejection reasons are grouped; a repository may appear in more than one group — the *governing* reason is listed first.
 
-Summary: **26 license-blocked · 26 not-suitable-for-production · 45 stale/abandoned · 8 credential-bound · 1 paid-API · 12 abuse-prone sources · 7 license-review model repos** — with overlap, 60+ distinct repositories rejected outright.
+Summary: **26 license-blocked · 26 not-suitable-for-production · 45 stale/abandoned · 8 credential-bound · 1 paid-API · 12 abuse-prone sources · 7 license-review model repos** — with overlap, 60+ distinct repositories rejected outright. Round-2 additions (§9): **1 source-available non-open, 1 archived, 3 stale**.
 
 ## 1. License unverifiable — never vendored (26)
 
@@ -63,3 +63,12 @@ GFPGAN · CodeFormer · ProPainter · pytorch-CycleGAN-and-pix2pix · stable-dif
 ## 8. Non-commercial weight licenses — never bundled
 
 MusicGen/AudioGen (CC-BY-NC), OpenVoice V2, RVC community models, NTU S-Lab (1.0, non-commercial) entries — catalogued with `licenseCompatibility: non_commercial` in `research/model-directory.json`.
+
+## 9. Round-2 additions (2026-12-10, video-editing research batch)
+
+| Repository | Governing reason |
+| --- | --- |
+| Remotion | Source-available "Remotion License" — free only under revenue limits; companies need a paid license. Not OSI-open, not MIT-compatible → never vendored (78k★, active, but license rules it out). |
+| Piper (archived) | Upstream repository ARCHIVED; successor moved to a GPL license → TTS stays a documented backend feature, no adoption without a fresh license review. |
+| Coqui TTS | Stale since 2024-08 (MPL-2.0, heavy GPU stack) → recorded as a backend candidate only, never a runtime dependency. |
+| mp4-muxer, webm-muxer | Stale (>12 months) and only useful with a hand-written WebCodecs audio pipeline — evaluated, documented in `integration-decisions.md`, not bundled this round. |

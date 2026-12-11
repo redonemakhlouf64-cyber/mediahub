@@ -1,6 +1,6 @@
 # License Audit
 
-Audited **192** repositories (generated from `research/repository-directory.json`).
+Audited **204** repositories (generated from `research/repository-directory.json`).
 
 Kaleido Studio is MIT. Integration policy:
 

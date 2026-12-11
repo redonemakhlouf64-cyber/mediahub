@@ -1,22 +1,23 @@
 {
   "generated_by": "scripts/build_research_docs.py",
-  "repository_count": 192,
+  "repository_count": 204,
   "target_license": "MIT",
   "summary": {
     "by_license": {
-      "MIT": 80,
-      "Apache-2.0": 33,
+      "MIT": 88,
+      "Apache-2.0": 34,
       "NOASSERTION": 21,
       "GPL-3.0": 18,
       "BSD-3-Clause": 9,
       "AGPL-3.0": 5,
       "UNCLEAR": 5,
+      "MPL-2.0": 4,
       "GPL-2.0": 4,
-      "MPL-2.0": 3,
       "BSD-2-Clause": 3,
+      "Unlicense": 3,
       "NOASSERTION (NTU S-Lab 1.0, non-commercial)": 2,
       "OFL-1.1": 2,
-      "Unlicense": 2,
+      "Remotion License (source-available)": 1,
       "LGPL-3.0": 1,
       "NOASSERTION (Apache-2.0 per LICENSE file)": 1,
       "NOASSERTION (BSD-3-Clause text)": 1,
@@ -24,13 +25,13 @@
       "LGPL-2.1": 1
     },
     "by_verdict": {
-      "compatible": 127,
-      "process_isolate_only": 32,
+      "compatible": 137,
+      "process_isolate_only": 33,
       "blocked": 26,
-      "review_required": 7
+      "review_required": 8
     },
     "blocked_count": 26,
-    "copyleft_count": 32
+    "copyleft_count": 33
   },
   "policy": "Kaleido Studio ships as MIT. Permissive code may be vendored with attribution. Copyleft code may only run as a separate process invoked over a documented CLI/HTTP boundary (no linking, no derived works). Unknown-license repositories are never vendored. Non-commercial model weights are never bundled or default-enabled.",
   "repositories": [
@@ -341,6 +342,15 @@
       "recommendedModule": "AI Audio Studio"
     },
     {
+      "name": "auto-editor",
+      "url": "https://github.com/WyattBlue/auto-editor",
+      "license": "Unlicense",
+      "verdict": "compatible",
+      "reason": "Permissive license compatible with shipping an MIT-licensed application.",
+      "integrationStrategy": "algorithm influence only — original TypeScript reimplementation",
+      "recommendedModule": "editor/autoedit (silence-removal concept)"
+    },
+    {
       "name": "avilash/TikTokAPI-Python",
       "url": "https://github.com/avilash/TikTokAPI-Python",
       "license": "MIT",
@@ -483,6 +493,15 @@
       "reason": "Permissive license compatible with shipping an MIT-licensed application.",
       "integrationStrategy": "npm dependency inside the metadata worker service; keep a persistent exiftool pool for throughput.",
       "recommendedModule": "Metadata Inspection"
+    },
+    {
+      "name": "Fabric.js",
+      "url": "https://github.com/fabricjs/fabric.js",
+      "license": "MIT",
+      "verdict": "compatible",
+      "reason": "Permissive license compatible with shipping an MIT-licensed application.",
+      "integrationStrategy": "evaluated for the future layered canvas designer; current Design Studio tools use plain canvas",
+      "recommendedModule": "none (documented next step)"
     },
     {
       "name": "facebookresearch/sam2",
@@ -863,6 +882,33 @@
       "recommendedModule": "AI Audio Studio"
     },
     {
+      "name": "Motion Canvas",
+      "url": "https://github.com/motion-canvas/motion-canvas",
+      "license": "MIT",
+      "verdict": "compatible",
+      "reason": "Permissive license compatible with shipping an MIT-licensed application.",
+      "integrationStrategy": "design reference for animated title cards",
+      "recommendedModule": "none"
+    },
+    {
+      "name": "MoviePy",
+      "url": "https://github.com/Zulko/moviepy",
+      "license": "MIT",
+      "verdict": "compatible",
+      "reason": "Permissive license compatible with shipping an MIT-licensed application.",
+      "integrationStrategy": "backend reference only",
+      "recommendedModule": "none"
+    },
+    {
+      "name": "mp4-muxer",
+      "url": "https://github.com/vanilagy/mp4-muxer",
+      "license": "MIT",
+      "verdict": "compatible",
+      "reason": "Permissive license compatible with shipping an MIT-licensed application.",
+      "integrationStrategy": "evaluated for a future WebCodecs fast-export path; MediaRecorder MP4 capability detection shipped instead",
+      "recommendedModule": "none (documented in integration-decisions.md)"
+    },
+    {
       "name": "mp4box.js",
       "url": "https://github.com/gpac/mp4box.js",
       "license": "BSD-3-Clause",
@@ -924,6 +970,15 @@
       "reason": "Permissive license compatible with shipping an MIT-licensed application.",
       "integrationStrategy": "Embed as the grading engine (pip wheel `opencolorio` available) for .cube/.3dl LUT application and ACES pipelines.",
       "recommendedModule": "Color Grading & LUT Engine"
+    },
+    {
+      "name": "OpenCut",
+      "url": "https://github.com/OpenCut-app/OpenCut",
+      "license": "MIT",
+      "verdict": "compatible",
+      "reason": "Permissive license compatible with shipping an MIT-licensed application.",
+      "integrationStrategy": "UX comparison reference — no code reused",
+      "recommendedModule": "none"
     },
     {
       "name": "OpenCut-app/OpenCut",
@@ -1034,6 +1089,15 @@
       "recommendedModule": "UI Foundation"
     },
     {
+      "name": "react-timeline-editor",
+      "url": "https://github.com/xzdarcy/react-timeline-editor",
+      "license": "MIT",
+      "verdict": "compatible",
+      "reason": "Permissive license compatible with shipping an MIT-licensed application.",
+      "integrationStrategy": "evaluated — not adopted; our multi-track timeline already ships snapping, trimming, touch gestures and undo with tests",
+      "recommendedModule": "none"
+    },
+    {
       "name": "Real-ESRGAN",
       "url": "https://github.com/xinntao/Real-ESRGAN",
       "license": "BSD-3-Clause",
@@ -1086,6 +1150,15 @@
       "reason": "Permissive license compatible with shipping an MIT-licensed application.",
       "integrationStrategy": "Run master+volume+filer via Docker; expose S3 API to app via aws-sdk-compatible client; good self-hosted storage for media originals.",
       "recommendedModule": "Object Storage"
+    },
+    {
+      "name": "Segment Anything 2 (SAM 2)",
+      "url": "https://github.com/facebookresearch/sam2",
+      "license": "Apache-2.0",
+      "verdict": "compatible",
+      "reason": "Permissive license compatible with shipping an MIT-licensed application.",
+      "integrationStrategy": "backend roadmap candidate for segmentation features",
+      "recommendedModule": "none yet (Background Studio backend)"
     },
     {
       "name": "segment-anything",
@@ -1331,6 +1404,15 @@
       "recommendedModule": "Browser AI Inference"
     },
     {
+      "name": "webm-muxer",
+      "url": "https://github.com/vanilagy/webm-muxer",
+      "license": "MIT",
+      "verdict": "compatible",
+      "reason": "Permissive license compatible with shipping an MIT-licensed application.",
+      "integrationStrategy": "evaluated — current export already produces WebM via MediaRecorder",
+      "recommendedModule": "none"
+    },
+    {
       "name": "Whisper",
       "url": "https://github.com/openai/whisper",
       "license": "MIT",
@@ -1338,6 +1420,15 @@
       "reason": "Permissive license compatible with shipping an MIT-licensed application.",
       "integrationStrategy": "Caption worker behind the job queue: ffmpeg extracts audio, Whisper produces SRT/VTT, stored as caption tracks on media items for the a11y player.",
       "recommendedModule": "Media Accessibility"
+    },
+    {
+      "name": "whisper.cpp",
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "license": "MIT",
+      "verdict": "compatible",
+      "reason": "Permissive license compatible with shipping an MIT-licensed application.",
+      "integrationStrategy": "backend STT candidate for Subtitle Studio auto-transcription",
+      "recommendedModule": "none yet (documented backend path)"
     },
     {
       "name": "whisperX",
@@ -1446,6 +1537,15 @@
       "reason": "Copyleft/GPL-family license: usable only as a separately invoked process or service (CLI/API boundary); no code may be vendored into the MIT codebase.",
       "integrationStrategy": "Run as an isolated sidecar service; integrate via its REST/queue API; pin node list from trusted sources only.",
       "recommendedModule": "Workflow Orchestration"
+    },
+    {
+      "name": "Coqui TTS",
+      "url": "https://github.com/coqui-ai/TTS",
+      "license": "MPL-2.0",
+      "verdict": "process_isolate_only",
+      "reason": "Copyleft/GPL-family license: usable only as a separately invoked process or service (CLI/API boundary); no code may be vendored into the MIT codebase.",
+      "integrationStrategy": "backend TTS candidate (heavy GPU/CPU stack — not bundled)",
+      "recommendedModule": "none"
     },
     {
       "name": "dandere2x",
@@ -1752,6 +1852,15 @@
       "reason": "License not in the known allow/deny lists; manual review required before integration.",
       "integrationStrategy": "Use as reference implementation; for production img2img prefer diffusion-based ControlNet/IP-Adapter pipelines.",
       "recommendedModule": "AI Image-to-Image Studio"
+    },
+    {
+      "name": "Remotion",
+      "url": "https://github.com/remotion-dev/remotion",
+      "license": "Remotion License (source-available)",
+      "verdict": "review_required",
+      "reason": "License not in the known allow/deny lists; manual review required before integration.",
+      "integrationStrategy": "none — evaluated only",
+      "recommendedModule": "none"
     },
     {
       "name": "stable-diffusion",

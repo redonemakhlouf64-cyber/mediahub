@@ -1,6 +1,6 @@
 # Repository Security Audit
 
-Scope: all **192 unique repositories** in `research/repository-directory.json`, audited for supply-chain, licensing, runtime and abuse risk before any integration decision. Companion files: `research/repository-license-audit.json` (license verdicts), `research/repository-security-audit.md` (this file), `docs/LICENSE_AUDIT.md`.
+Scope: all **204 unique repositories** in `research/repository-directory.json`, audited for supply-chain, licensing, runtime and abuse risk before any integration decision. Companion files: `research/repository-license-audit.json` (license verdicts), `research/repository-security-audit.md` (this file), `docs/LICENSE_AUDIT.md`.
 
 ## Method
 
@@ -22,7 +22,7 @@ Risk tiers used below:
 
 ## Aggregate results
 
-- **192** repositories audited, **0** schema errors, **0** secrets or credentials embedded in audit records.
+- **204** repositories audited, **0** schema errors, **0** secrets or credentials embedded in audit records.
 - License verdicts: **127 compatible** (MIT/Apache/BSD/ISC…), **32 process-isolate only** (GPL/AGPL/MPL family), **26 blocked** (unverifiable license), **7 review required** (model weights with ambiguous terms).
 - **45** repositories are stale/abandoned (`releaseActivity: stale|none`) — none are integration candidates for runtime code.
 - **1** repository requires a paid API (`logocreator` → Together AI): rejected as a dependency, reimplemented as local Canvas text tools instead.
@@ -65,3 +65,23 @@ These were not rejected for risk alone; risk is paired with the mitigation that 
 ## Residual risk statement
 
 The static frontend performs **no network calls to third parties** and loads **no model weights**. The optional local backend only runs when the user starts it themselves. The largest realistic residual risk in this release is **processing untrusted media files in the browser and (optionally) in the local FFmpeg backend** — mitigated by size limits, type validation, pinned binaries and the absence of any public-facing deployment of the backend.
+
+## Round-2 additions (2026-12-10): +13 verified repositories → 204
+
+Each new record was fetched from the public GitHub API (license, activity, archived flag) and risk-reviewed:
+
+| Repository | Risk assessment |
+| --- | --- |
+| Remotion | License risk (source-available, paid tiers) — blocked from bundling; no runtime exposure. |
+| MoviePy | Mature MIT; subprocess/FFmpeg argument-injection concern applies only if server-side with untrusted metadata → backend reference only. |
+| auto-editor | Unlicense CLI, no network — concept reference only (our TypeScript implementation is original). |
+| SAM 2 | Large PyTorch stack + externally downloaded weights (provenance check required) → backend-only. |
+| mp4-muxer / webm-muxer | Pure byte-level muxing, no network/eval — safe but stale and unneeded this round. |
+| Motion Canvas | Runs user-authored TS locally (same trust model as any build script) → reference only. |
+| react-timeline-editor | Tiny render-only component — safe, but not adopted. |
+| Piper (archived) / Coqui TTS | Archived/stale + weight downloads → no runtime dependency. |
+| OpenCut | Next.js server surface (larger attack surface than our static SPA) → UX comparison only. |
+| whisper.cpp | Native binary + model downloads → backend candidate with pinned builds; nothing bundled. |
+| Fabric.js | Safe MIT canvas lib; untrusted-JSON deserialization caveat noted for the future designer milestone. |
+
+No new dependency was added to the shipped bundle; the frontend still performs **zero third-party network calls** and ships **zero model weights**.

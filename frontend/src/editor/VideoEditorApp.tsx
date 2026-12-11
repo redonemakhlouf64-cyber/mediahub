@@ -42,7 +42,7 @@ import { projectDuration, formatTimecode } from "./model/timeline";
 import { loadAutosave, saveAutosave } from "./model/autosave";
 import { parseProjectFile, stringifyProjectFile } from "./model/serialize";
 import { importMediaFiles, relinkAsset } from "./importMedia";
-import { configureExport } from "./exportProject";
+import { configureExport, supportsMp4Export } from "./exportProject";
 import { Preview } from "./components/Preview";
 import { Timeline } from "./components/Timeline";
 import { Inspector } from "./components/Inspector";
@@ -89,6 +89,9 @@ export function VideoEditorApp() {
   const [mediaOpen, setMediaOpen] = useState(!narrowAtMount);
   const [inspectOpen, setInspectOpen] = useState(!narrowAtMount);
   const [autoOpen, setAutoOpen] = useState(false);
+  // Container choice for export — MP4 only offered when the browser can record it.
+  const [mp4Supported] = useState(() => supportsMp4Export());
+  const [exportFormat, setExportFormat] = useState<"mp4" | "webm">("webm");
 
   const project = history.present;
   const duration = projectDuration(project);
@@ -276,15 +279,16 @@ export function VideoEditorApp() {
       setNotice("Timeline is empty — add clips before exporting.");
       return;
     }
-    configureExport({ project, assets });
+    const format = mp4Supported ? exportFormat : "webm";
+    configureExport({ project, assets, format });
     enqueue(
       "video-editor",
       `Export “${project.name || "Untitled"}”`,
       `${project.canvasSize.width}×${project.canvasSize.height} · ${project.fps}fps · ` +
-        `${formatTimecode(duration)} — real-time WebM, keep this tab visible`,
+        `${formatTimecode(duration)} — real-time ${format.toUpperCase()}, keep this tab visible`,
     );
     setNotice("Export queued — watch its progress in the Queue panel.");
-  }, [assets, duration, project]);
+  }, [assets, duration, exportFormat, mp4Supported, project]);
 
   const doSaveProject = useCallback(() => {
     const blob = new Blob([stringifyProjectFile(project, assets)], {
@@ -455,8 +459,27 @@ export function VideoEditorApp() {
             e.target.value = "";
           }}
         />
-        <button type="button" className="btn btn-primary" onClick={doExport} title="Export timeline to WebM">
-          <Download size={15} /> Export WebM
+        <select
+          className="btn btn-sm"
+          value={mp4Supported ? exportFormat : "webm"}
+          aria-label="Export format"
+          title={
+            mp4Supported
+              ? "Export container format"
+              : "This browser cannot record MP4 — only WebM is available"
+          }
+          onChange={(e) => setExportFormat(e.target.value === "mp4" ? "mp4" : "webm")}
+        >
+          {mp4Supported && <option value="mp4">MP4</option>}
+          <option value="webm">WebM</option>
+        </select>
+        <button
+          type="button"
+          className="btn btn-primary"
+          onClick={doExport}
+          title={`Export timeline to ${(mp4Supported ? exportFormat : "webm").toUpperCase()}`}
+        >
+          <Download size={15} /> Export {(mp4Supported ? exportFormat : "webm").toUpperCase()}
         </button>
       </div>
 

@@ -1,6 +1,6 @@
 # Repository Research
 
-**192 audited repositories** across 124 categories. Full records: [`research/repository-directory.json`](../research/repository-directory.json) · human list: [`research/repository-directory.md`](../research/repository-directory.md).
+**204 audited repositories** across 124 categories. Full records: [`research/repository-directory.json`](../research/repository-directory.json) · human list: [`research/repository-directory.md`](../research/repository-directory.md).
 
 ## Method
 
@@ -11,7 +11,7 @@
 
 ## Headline numbers
 
-- Repositories audited: **192**
+- Repositories audited: **204**
 - Distinct licenses: **18** (top: MIT×80, Apache-2.0×33, NOASSERTION×21, GPL-3.0×18, BSD-3-Clause×9)
 - Stale/abandoned (no meaningful activity): **46**
 - Assessed not production-suitable: **25**

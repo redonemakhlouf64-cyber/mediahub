@@ -1,6 +1,6 @@
 # Repository Directory
 
-**192 unique audited repositories** across 124 research categories (4 duplicates removed, 0 schema errors).
+**204 unique audited repositories** across 124 research categories (5 duplicates removed, 0 schema errors).
 
 Every record was fetched from the GitHub API (`gh api`) and assessed for license, activity, dependencies, hardware needs, security risk and integration strategy. Stars are research context only.
 
@@ -34,170 +34,182 @@ Every record was fetched from the GitHub API (`gh api`) and assessed for license
 | 26 | [Transformers.js](https://github.com/huggingface/transformers.js) | Browser AI inference | Apache-2.0 | JavaScript | 2026-12-10 | 16491 | conditional | Browser AI Inference |
 | 27 | [Vanilagy/mediabunny](https://github.com/Vanilagy/mediabunny) | Browser media processing libraries | MPL-2.0 | TypeScript | 2026-12-09 | 7635 | yes | browser-media |
 | 28 | [gpac/mp4box.js](https://github.com/gpac/mp4box.js) | Browser media processing libraries | BSD-3-Clause | TypeScript | 2026-12-09 | 2488 | yes | browser-media |
-| 29 | [kuldeeprajput-dev/cutnora](https://github.com/kuldeeprajput-dev/cutnora) | Browser-based video editing | MIT | TypeScript | 2026-10-13 | 135 | conditional | editor-web |
-| 30 | [framecrafter/framecrafter](https://github.com/framecrafter/framecrafter) | Browser-based video editing | MIT | TypeScript | 2023-06-24 | 50 | no | editor-web |
-| 31 | [pixijs/pixijs](https://github.com/pixijs/pixijs) | Canvas/WebGL compositing & effects | MIT | TypeScript | 2026-12-01 | 49065 | yes | Video Editor |
-| 32 | [colour](https://github.com/colour-science/colour) | Color correction / HDR processing | BSD-3-Clause | Python | 2026-12-08 | 2717 | yes | Color Science & HDR Correction Studio |
-| 33 | [OpenColorIO](https://github.com/AcademySoftwareFoundation/OpenColorIO) | Color grading (LUTs, open grading tools) | BSD-3-Clause | C++ | 2026-10-01 | 2163 | yes | Color Grading & LUT Engine |
-| 34 | [FBCNN](https://github.com/jiaxi-jiang/FBCNN) | Compression artifact reduction / deblocking | Apache-2.0 | Python | 2024-04-19 | 541 | conditional | Compression Cleanup Studio |
-| 35 | [Squoosh](https://github.com/GoogleChromeLabs/squoosh) | Compression optimization tools | Apache-2.0 | TypeScript | 2026-12-06 | 26287 | conditional | Compression Optimization |
-| 36 | [amietn/vcsi](https://github.com/amietn/vcsi) | Contact sheet generation (gap-fill) | MIT | Python | 2026-07-21 | 649 | yes | Media Organizer |
-| 37 | [n8n-io/n8n](https://github.com/n8n-io/n8n) | Creative workflow automation | NOASSERTION | TypeScript | 2026-12-10 | 213650 | conditional | Creative Workflow |
-| 38 | [Node-RED](https://github.com/node-red/node-red) | Creative workflow automation (Node-RED/Temporal-style) | Apache-2.0 | JavaScript | 2026-12-08 | 23967 | yes | Creative Workflow Automation |
-| 39 | [Gotenberg](https://github.com/gotenberg/gotenberg) | Document-to-image conversion | MIT | Go | 2026-12-08 | 13758 | yes | Document Conversion |
-| 40 | [elisemercury/Duplicate-Image-Finder](https://github.com/elisemercury/Duplicate-Image-Finder) | Duplicate detection (perceptual hashing) | MIT | Python | 2025-11-17 | 549 | conditional | Media Organizer |
-| 41 | [ffmpegwasm/ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) | FFmpeg WebAssembly builds (ffmpeg.wasm etc.) | MIT | C | 2026-09-29 | 18026 | conditional | transcode-browser |
-| 42 | [kkroening/ffmpeg-python](https://github.com/kkroening/ffmpeg-python) | FFmpeg interfaces/wrappers | Apache-2.0 | Python | 2024-08-04 | 11031 | conditional | ffmpeg-service |
-| 43 | [fluent-ffmpeg/node-fluent-ffmpeg](https://github.com/fluent-ffmpeg/node-fluent-ffmpeg) | FFmpeg interfaces/wrappers | MIT | JavaScript | 2025-05-22 | 8223 | no | ffmpeg-service |
-| 44 | [arthenica/ffmpeg-kit](https://github.com/arthenica/ffmpeg-kit) | FFmpeg interfaces/wrappers | LGPL-3.0 | C | 2026-07-02 | 5860 | no | ffmpeg-service |
-| 45 | [CodeFormer](https://github.com/sczhou/CodeFormer) | Face enhancement | NOASSERTION (NTU S-Lab 1.0, non-commercial) | Python | 2025-11-18 | 18289 | no | Face Restoration & Enhancement Studio |
-| 46 | [GFPGAN](https://github.com/TencentARC/GFPGAN) | Face restoration | NOASSERTION (Apache-2.0 per LICENSE file) | Python | 2024-07-26 | 37725 | conditional | Face Restoration & Enhancement Studio |
-| 47 | [vikas5914/Facebook-Video-Downloader](https://github.com/vikas5914/Facebook-Video-Downloader) | Facebook media handling | MIT | HTML | 2023-11-11 | 235 | no | social-facebook |
-| 48 | [bellingcat/facebook-downloader](https://github.com/bellingcat/facebook-downloader) | Facebook media handling | GPL-3.0 | Python | 2023-10-12 | 40 | no | social-facebook |
-| 49 | [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template) | FastAPI backend scaffolds | MIT | TypeScript | 2026-12-09 | 46456 | yes | Backend Scaffold |
-| 50 | [MinIO](https://github.com/minio/minio) | File storage / object storage adapters | AGPL-3.0 | Go | 2026-04-24 | 61303 | conditional | Object Storage |
-| 51 | [SeaweedFS](https://github.com/seaweedfs/seaweedfs) | File storage / object storage adapters | Apache-2.0 | Go | 2026-12-10 | 36501 | yes | Object Storage |
-| 52 | [tusd](https://github.com/tus/tusd) | File upload systems | MIT | Go | 2026-12-02 | 3933 | yes | Upload Infrastructure |
-| 53 | [tus-js-client](https://github.com/tus/tus-js-client) | File upload systems | MIT | JavaScript | 2026-12-02 | 2642 | yes | Upload Infrastructure |
-| 54 | [Practical-RIFE](https://github.com/hzwer/Practical-RIFE) | Frame interpolation | MIT | Python | 2026-08-27 | 1068 | conditional | Frame Interpolation & Slow Motion Studio |
-| 55 | [gifenc](https://github.com/mattdesl/gifenc) | GIF creation/optimization | MIT | JavaScript | 2024-09-19 | 438 | yes | Motion Studio |
-| 56 | [piskelapp/piskel](https://github.com/piskelapp/piskel) | GIF/animation editors | Apache-2.0 | TypeScript | 2026-12-10 | 13058 | conditional | Animation Editor |
-| 57 | [gl-chromakey](https://github.com/bhj/gl-chromakey) | Green-screen / chroma key processing | MIT | TypeScript | 2026-02-28 | 31 | conditional | Chroma Key & Compositing Studio |
-| 58 | [lucide-icons/lucide](https://github.com/lucide-icons/lucide) | Icon libraries | NOASSERTION | TypeScript | 2026-12-10 | 26423 | yes | UI Foundation |
-| 59 | [tabler/tabler-icons](https://github.com/tabler/tabler-icons) | Icon libraries | MIT | JavaScript | 2026-12-09 | 22991 | yes | UI Foundation |
-| 60 | [DeOldify](https://github.com/jantic/DeOldify) | Image colorization | MIT | Python | 2024-10-19 | 18439 | conditional | Design Studio |
-| 61 | [FFmpeg](https://github.com/FFmpeg/FFmpeg) | Image conversion / format conversion | NOASSERTION | C | 2026-12-10 | 69169 | yes | Additional Media Tools |
-| 62 | [ImageMagick](https://github.com/ImageMagick/ImageMagick) | Image conversion / format conversion | NOASSERTION | C | 2026-12-10 | 18059 | yes | Additional Media Tools |
-| 63 | [imgproxy](https://github.com/imgproxy/imgproxy) | Image conversion / format conversion | Apache-2.0 | Go | 2026-12-09 | 11244 | yes | Additional Media Tools |
-| 64 | [oidn](https://github.com/RenderKit/oidn) | Image denoising | Apache-2.0 | C++ | 2026-12-04 | 2136 | yes | Image Denoising & Cleanup Studio |
-| 65 | [darktable](https://github.com/darktable-org/darktable) | Image filters / retouching | GPL-3.0 | C | 2026-12-10 | 13596 | conditional | Design Studio |
-| 66 | [jspaint](https://github.com/1j01/jspaint) | Image filters / retouching | MIT | JavaScript | 2026-07-19 | 7946 | conditional | Design Studio |
-| 67 | [generative-models](https://github.com/Stability-AI/generative-models) | Image generation (general) | MIT | Python | 2025-12-16 | 27361 | conditional | AI Image Generation Studio |
-| 68 | [SwinIR](https://github.com/JingyunLiang/SwinIR) | Image restoration | Apache-2.0 | Python | 2024-05-14 | 5647 | conditional | AI Image Restoration Studio |
-| 69 | [EasyOCR](https://github.com/JaidedAI/EasyOCR) | Image text extraction | Apache-2.0 | Python | 2026-11-13 | 30204 | conditional | Image Text Extraction |
-| 70 | [waifu2x-ncnn-vulkan](https://github.com/nihui/waifu2x-ncnn-vulkan) | Image upscaling | MIT | C++ | 2026-04-13 | 3528 | yes | AI Image Upscaling Studio |
-| 71 | [pytorch-CycleGAN-and-pix2pix](https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix) | Image-to-image generation | NOASSERTION (BSD-3-Clause text) | Python | 2025-08-06 | 25288 | conditional | AI Image-to-Image Studio |
-| 72 | [Stability-AI/generative-models](https://github.com/Stability-AI/generative-models) | Image-to-video pipelines | MIT | Python | 2025-12-16 | 27361 | conditional | Image-to-video |
-| 73 | [instaloader/instaloader](https://github.com/instaloader/instaloader) | Instagram media handling | MIT | Python | 2026-12-01 | 14092 | conditional | social-instagram |
-| 74 | [Celery](https://github.com/celery/celery) | Job queues | NOASSERTION | Python | 2026-12-09 | 29343 | yes | Job Queue |
-| 75 | [RQ (Redis Queue)](https://github.com/rq/rq) | Job queues | NOASSERTION | Python | 2026-12-10 | 10716 | conditional | Job Queue |
-| 76 | [BullMQ](https://github.com/taskforcesh/bullmq) | Job queues | MIT | TypeScript | 2026-12-10 | 9669 | yes | Job Queue |
-| 77 | [Rudrabha/Wav2Lip](https://github.com/Rudrabha/Wav2Lip) | Lip synchronization (video) | UNCLEAR | Python | 2025-06-22 | 13311 | no | Lip Sync |
-| 78 | [bytedance/LatentSync](https://github.com/bytedance/LatentSync) | Lip synchronization (video) | Apache-2.0 | Python | 2025-06-20 | 6391 | conditional | Lip Sync |
-| 79 | [logocreator](https://github.com/Nutlope/logocreator) | Logo generation | UNCLEAR | TypeScript | 2026-10-23 | 9022 | conditional | Design Studio |
-| 80 | [radiovisual/get-video-id](https://github.com/radiovisual/get-video-id) | Media URL parsing libraries | MIT | JavaScript | 2026-12-07 | 206 | yes | url-parser |
-| 81 | [Whisper](https://github.com/openai/whisper) | Media accessibility (caption/a11y tooling) | MIT | Python | 2026-08-31 | 114462 | yes | Media Accessibility |
-| 82 | [videojs/video.js](https://github.com/videojs/video.js) | Media accessibility tooling | NOASSERTION | TypeScript | 2026-12-10 | 40305 | yes | Video Editor |
-| 83 | [agalwood/Motrix](https://github.com/agalwood/Motrix) | Media downloading / download managers | NOASSERTION | TypeScript | 2026-12-08 | 59409 | conditional | download-queue |
-| 84 | [mikf/gallery-dl](https://github.com/mikf/gallery-dl) | Media downloading / download managers | GPL-2.0 | Python | 2026-12-04 | 20836 | conditional | media-ingest-downloaders |
-| 85 | [mp4box.js](https://github.com/gpac/mp4box.js) | Media metadata extraction in browser | BSD-3-Clause | TypeScript | 2026-12-09 | 2488 | yes | Metadata Inspection |
-| 86 | [mediainfo.js](https://github.com/buzz/mediainfo.js) | Media metadata extraction in browser | BSD-2-Clause | TypeScript | 2026-11-15 | 883 | yes | Metadata Inspection |
-| 87 | [Video.js](https://github.com/videojs/video.js) | Media preview libraries | NOASSERTION | TypeScript | 2026-12-10 | 40305 | yes | Media Preview |
-| 88 | [ExifTool](https://github.com/exiftool/exiftool) | Metadata inspection | GPL-3.0 | Perl | 2026-12-08 | 5386 | yes | Metadata Inspection |
-| 89 | [exiftool-vendored.js](https://github.com/photostructure/exiftool-vendored.js) | Metadata inspection | MIT | TypeScript | 2026-12-05 | 561 | yes | Metadata Inspection |
-| 90 | [MLflow](https://github.com/mlflow/mlflow) | Model management / model registries / model hubs | Apache-2.0 | Python | 2026-12-10 | 29173 | conditional | Model Registry |
-| 91 | [huggingface_hub](https://github.com/huggingface/huggingface_hub) | Model management / model registries / model hubs | Apache-2.0 | Python | 2026-12-10 | 4120 | yes | Model Registry |
-| 92 | [anime](https://github.com/juliangarnier/anime) | Motion graphics / animation libraries | MIT | JavaScript | 2026-12-08 | 75636 | yes | Motion Studio |
-| 93 | [lottie-web](https://github.com/airbnb/lottie-web) | Motion graphics / animation libraries | MIT | JavaScript | 2025-09-01 | 32857 | yes | Motion Studio |
-| 94 | [Track-Anything](https://github.com/gaomingqi/Track-Anything) | Motion tracking | MIT | Python | 2025-12-13 | 7011 | conditional | Motion Tracking & Object Tracking Studio |
-| 95 | [OpenCut-app/OpenCut](https://github.com/OpenCut-app/OpenCut) | Multi-track timeline editor libraries | MIT | TypeScript | 2026-09-24 | 100233 | conditional | Video Editor |
-| 96 | [audiocraft](https://github.com/facebookresearch/audiocraft) | Music generation | MIT | Python | 2026-03-03 | 24019 | conditional | AI Audio Studio |
-| 97 | [Tesseract.js](https://github.com/naptha/tesseract.js) | OCR | Apache-2.0 | JavaScript | 2026-05-17 | 38897 | conditional | OCR |
-| 98 | [Tencent/ncnn](https://github.com/Tencent/ncnn) | ONNX / NCNN inference runtimes | NOASSERTION | C++ | 2026-12-09 | 24177 | yes | Model Serving |
-| 99 | [microsoft/onnxruntime](https://github.com/microsoft/onnxruntime) | ONNX / TensorRT inference runtimes | MIT | C++ | 2026-12-10 | 91 | yes | Model Serving |
-| 100 | [lama](https://github.com/advimman/lama) | Object removal (image/video) | Apache-2.0 | Jupyter Notebook | 2025-02-05 | 10442 | conditional | Object Removal & Inpainting Studio |
-| 101 | [ProPainter](https://github.com/sczhou/ProPainter) | Object removal (image/video) | NOASSERTION (NTU S-Lab 1.0, non-commercial) | Python | 2026-10-27 | 7151 | no | Object Removal & Inpainting Studio |
-| 102 | [inpaint-web](https://github.com/lxfater/inpaint-web) | Object removal (image/video) | GPL-3.0 | TypeScript | 2025-12-23 | 6142 | conditional | Object Removal & Inpainting Studio |
-| 103 | [segment-anything](https://github.com/facebookresearch/segment-anything) | Object segmentation | Apache-2.0 | Jupyter Notebook | 2024-09-18 | 55240 | conditional | Object Segmentation Studio |
-| 104 | [sam2](https://github.com/facebookresearch/sam2) | Object segmentation | Apache-2.0 | Jupyter Notebook | 2026-05-30 | 20326 | conditional | Object Segmentation Studio |
-| 105 | [PDF.js](https://github.com/mozilla/pdf.js) | PDF processing | Apache-2.0 | JavaScript | 2026-12-10 | 54270 | yes | PDF Processing |
-| 106 | [pdf-lib](https://github.com/Hopding/pdf-lib) | PDF processing | MIT | TypeScript | 2024-07-17 | 8719 | conditional | PDF Processing |
-| 107 | [limkokhole/pinterest-downloader](https://github.com/limkokhole/pinterest-downloader) | Pinterest media handling | MIT | Python | 2024-08-09 | 457 | conditional | social-pinterest |
-| 108 | [canvix](https://github.com/mir-ashiq/canvix) | Poster / graphic design (Canva alternative) | MIT | TypeScript | 2026-12-10 | 965 | conditional | Design Studio |
-| 109 | [node-qrcode](https://github.com/soldair/node-qrcode) | QR/barcode generation | MIT | JavaScript | 2024-08-23 | 8196 | yes | Design Studio |
-| 110 | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | React + Vite + TypeScript UI foundations | MIT | TypeScript | 2026-12-10 | 130415 | yes | UI Foundation |
-| 111 | [radix-ui/primitives](https://github.com/radix-ui/primitives) | React + Vite + TypeScript UI foundations | MIT | TypeScript | 2026-12-09 | 19836 | yes | UI Foundation |
-| 112 | [JohannesPertl/reddit-video-download-bot](https://github.com/JohannesPertl/reddit-video-download-bot) | Reddit media handling | MIT | Python | 2021-02-20 | 309 | no | social-reddit |
-| 113 | [thisisppn/reddit-media-downloader](https://github.com/thisisppn/reddit-media-downloader) | Reddit media handling | UNCLEAR | Python | 2024-04-22 | 35 | no | social-reddit |
-| 114 | [rq/rq](https://github.com/rq/rq) | Redis queues / worker patterns | NOASSERTION | Python | 2026-12-10 | 10716 | yes | Job Queue |
-| 115 | [Breakthrough/PySceneDetect](https://github.com/Breakthrough/PySceneDetect) | Scene detection | BSD-3-Clause | Python | 2026-12-05 | 5802 | yes | Video Intelligence |
-| 116 | [jellyfin/jellyfin](https://github.com/jellyfin/jellyfin) | Self-hosted media servers | GPL-2.0 | C# | 2026-12-09 | 60352 | yes | Media Organizer |
-| 117 | [Zooming-Slow-Mo-CVPR-2020](https://github.com/Mukosame/Zooming-Slow-Mo-CVPR-2020) | Slow motion / motion compensation | GPL-3.0 | Python | 2021-09-05 | 930 | no | Frame Interpolation & Slow Motion Studio |
-| 118 | [MMAudio](https://github.com/hkchengrex/MMAudio) | Sound effect generation | MIT | Python | 2026-02-23 | 2389 | conditional | AI Audio Studio |
-| 119 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Speech-to-text | MIT | Python | 2026-11-25 | 27394 | yes | Subtitle & Translation Studio |
-| 120 | [sticker-forge](https://github.com/CatsJuice/sticker-forge) | Sticker creation tools | MIT | JavaScript | 2026-08-01 | 771 | conditional | Design Studio |
-| 121 | [video-dev/hls.js](https://github.com/video-dev/hls.js) | Streaming/protocol handling (HLS/DASH) for legit direct URLs | NOASSERTION | TypeScript | 2026-12-10 | 17088 | yes | streaming-player |
-| 122 | [nilaoda/N_m3u8DL-RE](https://github.com/nilaoda/N_m3u8DL-RE) | Streaming/protocol handling (HLS/DASH) for legit direct URLs | MIT | C# | 2026-11-23 | 9204 | conditional | streaming-player |
-| 123 | [shaka-project/shaka-player](https://github.com/shaka-project/shaka-player) | Streaming/protocol handling (HLS/DASH) for legit direct URLs | Apache-2.0 | JavaScript | 2026-12-10 | 8295 | yes | streaming-player |
-| 124 | [videojs/http-streaming](https://github.com/videojs/http-streaming) | Streaming/protocol handling (HLS/DASH) for legit direct URLs | NOASSERTION | JavaScript | 2026-11-23 | 2669 | conditional | streaming-player |
-| 125 | [laubonghaudoi/subtitle-editor](https://github.com/laubonghaudoi/subtitle-editor) | Subtitle editing web apps | MIT | TypeScript | 2026-12-03 | 60 | conditional | Video Editor |
-| 126 | [pyvideotrans](https://github.com/jianchang512/pyvideotrans) | Subtitle generation | GPL-3.0 | Python | 2026-12-10 | 20019 | conditional | Subtitle & Translation Studio |
-| 127 | [whisperX](https://github.com/m-bain/whisperX) | Subtitle synchronization | BSD-2-Clause | Python | 2026-11-21 | 26633 | conditional | Subtitle & Translation Studio |
-| 128 | [subtitleedit](https://github.com/SubtitleEdit/subtitleedit) | Subtitle translation | MIT | C# | 2026-12-10 | 15278 | conditional | Subtitle & Translation Studio |
-| 129 | [KlingAIResearch/LivePortrait](https://github.com/KlingAIResearch/LivePortrait) | Talking avatars / digital humans | NOASSERTION | Python | 2026-06-01 | 19720 | conditional | Background Studio |
-| 130 | [OpenTalker/SadTalker](https://github.com/OpenTalker/SadTalker) | Talking avatars / digital humans | UNCLEAR | Python | 2024-06-26 | 14238 | no | Talking Avatars |
-| 131 | [TMElyralab/MuseTalk](https://github.com/TMElyralab/MuseTalk) | Talking avatars / digital humans | MIT | Python | 2026-11-30 | 7190 | conditional | Talking Avatars |
-| 132 | [wang-xinyu/tensorrtx](https://github.com/wang-xinyu/tensorrtx) | TensorRT conversion tools | MIT | C++ | 2026-08-18 | 7857 | conditional | Model Serving |
-| 133 | [stable-diffusion](https://github.com/CompVis/stable-diffusion) | Text-to-image generation | NOASSERTION (CreativeML OpenRAIL-M) | Jupyter Notebook | 2024-06-18 | 73622 | no | AI Text-to-Image Studio |
-| 134 | [piper](https://github.com/rhasspy/piper) | Text-to-speech | MIT | C++ | 2025-08-26 | 11346 | yes | AI Audio Studio |
-| 135 | [kokoro-tts](https://github.com/nazdridoy/kokoro-tts) | Text-to-speech | MIT | Python | 2026-08-22 | 2077 | conditional | AI Audio Studio |
-| 136 | [orcanva](https://github.com/TheOrcDev/orcanva) | Thumbnail creation tools | MIT | TypeScript | 2026-12-07 | 162 | conditional | Design Studio |
-| 137 | [JoeanAmier/TikTokDownloader](https://github.com/JoeanAmier/TikTokDownloader) | TikTok media handling | GPL-3.0 | JavaScript | 2026-12-02 | 18013 | conditional | social-tiktok |
-| 138 | [avilash/TikTokAPI-Python](https://github.com/avilash/TikTokAPI-Python) | TikTok media handling | MIT | Python | 2023-04-13 | 507 | no | social-tiktok |
-| 139 | [mifi/editly](https://github.com/mifi/editly) | Timeline editing libraries | MIT | TypeScript | 2025-05-12 | 5677 | conditional | timeline-render-engine |
-| 140 | [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) | Timeline editing libraries | Apache-2.0 | C++ | 2026-12-09 | 2151 | yes | timeline-core |
-| 141 | [inter](https://github.com/rsms/inter) | Typography / open-license fonts | OFL-1.1 | Python | 2024-11-19 | 20172 | yes | Design Studio |
-| 142 | [JetBrainsMono](https://github.com/JetBrains/JetBrainsMono) | Typography / open-license fonts | OFL-1.1 | Shell | 2025-01-31 | 13253 | yes | Design Studio |
-| 143 | [RobustVideoMatting](https://github.com/PeterL1n/RobustVideoMatting) | Video background segmentation | GPL-3.0 | Python | 2024-04-02 | 9700 | conditional | Background & Matting Studio |
-| 144 | [antoyang/VidChapters](https://github.com/antoyang/VidChapters) | Video chapter generation | MIT | Jupyter Notebook | 2023-11-13 | 216 | no | Video Intelligence |
-| 145 | [paulpacifico/shutter-encoder](https://github.com/paulpacifico/shutter-encoder) | Video compression | GPL-3.0 | Java | 2026-12-07 | 2972 | conditional | transcode-service |
-| 146 | [addyosmani/video-compress](https://github.com/addyosmani/video-compress) | Video compression | MIT | TypeScript | 2025-02-07 | 237 | conditional | transcode-browser |
-| 147 | [fastdvdnet](https://github.com/m-tassano/fastdvdnet) | Video denoising | MIT | Python | 2024-03-02 | 694 | conditional | Video Denoising & Cleanup Studio |
-| 148 | [soimort/you-get](https://github.com/soimort/you-get) | Video downloading | NOASSERTION | Python | 2026-11-15 | 56845 | conditional | media-ingest-downloaders |
-| 149 | [iawia002/lux](https://github.com/iawia002/lux) | Video downloading | MIT | Go | 2026-03-29 | 31879 | conditional | media-ingest-downloaders |
-| 150 | [mifi/lossless-cut](https://github.com/mifi/lossless-cut) | Video editors (desktop/CLI) | GPL-2.0 | TypeScript | 2026-12-09 | 46911 | conditional | editor-trim-lossless |
-| 151 | [mltframework/shotcut](https://github.com/mltframework/shotcut) | Video editors (desktop/CLI) | GPL-3.0 | C++ | 2026-12-09 | 15909 | conditional | editor-desktop-reference |
-| 152 | [OpenShot/openshot-qt](https://github.com/OpenShot/openshot-qt) | Video editors (desktop/CLI) | NOASSERTION | Python | 2026-12-10 | 6920 | conditional | editor-desktop-reference |
-| 153 | [KDE/kdenlive](https://github.com/KDE/kdenlive) | Video editors (desktop/CLI) | GPL-3.0 | C++ | 2026-12-10 | 6285 | conditional | editor-desktop-reference |
-| 154 | [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) | Video enhancement suites | BSD-3-Clause | Python | 2024-08-06 | 38079 | conditional | AI Video Enhancement Studio |
-| 155 | [video2x](https://github.com/k4yt3x/video2x) | Video enhancement suites | AGPL-3.0 | C++ | 2026-03-07 | 23051 | conditional | AI Video Enhancement Studio |
-| 156 | [REAL-Video-Enhancer](https://github.com/TNTwise/REAL-Video-Enhancer) | Video enhancement suites | AGPL-3.0 | Python | 2026-11-17 | 2492 | conditional | AI Video Enhancement Studio |
-| 157 | [vapoursynth](https://github.com/vapoursynth/vapoursynth) | Video enhancement suites | LGPL-2.1 | C++ | 2026-12-05 | 2143 | conditional | AI Video Enhancement Studio |
-| 158 | [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe) | Video matting / segmentation | Apache-2.0 | C++ | 2026-12-10 | 38093 | yes | Background Studio |
-| 159 | [facebookresearch/sam2](https://github.com/facebookresearch/sam2) | Video matting / segmentation | Apache-2.0 | Python | 2026-05-30 | 20326 | conditional | Background Studio |
-| 160 | [PeterL1n/RobustVideoMatting](https://github.com/PeterL1n/RobustVideoMatting) | Video matting / segmentation | GPL-3.0 | Python | 2024-04-02 | 9700 | conditional | Background Studio |
-| 161 | [ZhengPeng7/BiRefNet](https://github.com/ZhengPeng7/BiRefNet) | Video matting / segmentation | MIT | Python | 2026-12-05 | 4505 | conditional | Background Studio |
-| 162 | [ZHKKKe/MODNet](https://github.com/ZHKKKe/MODNet) | Video matting / segmentation | Apache-2.0 | Python | 2024-05-06 | 4392 | conditional | Background Studio |
-| 163 | [VMAF](https://github.com/Netflix/vmaf) | Video quality measurement | NOASSERTION | C | 2026-12-01 | 5685 | yes | Quality Analysis |
-| 164 | [gyroflow](https://github.com/gyroflow/gyroflow) | Video stabilization | GPL-3.0 | Rust | 2026-12-02 | 9832 | conditional | Video Stabilization Studio |
-| 165 | [KaiyangZhou/pytorch-vsumm-reinforce](https://github.com/KaiyangZhou/pytorch-vsumm-reinforce) | Video summarization | MIT | Python | 2023-12-11 | 503 | no | Video Intelligence |
-| 166 | [Milkshiift/YouTubeTLDR](https://github.com/Milkshiift/YouTubeTLDR) | Video summarization | MIT | Rust | 2026-06-18 | 257 | conditional | Video Intelligence |
-| 167 | [VideoSuperResolution](https://github.com/LoSealL/VideoSuperResolution) | Video super-resolution | MIT | Python | 2020-09-11 | 1687 | no | AI Video Enhancement Studio |
-| 168 | [EGVSR](https://github.com/Thmen/EGVSR) | Video super-resolution | MIT | Python | 2026-08-27 | 957 | conditional | AI Video Enhancement Studio |
-| 169 | [HandBrake/HandBrake](https://github.com/HandBrake/HandBrake) | Video transcoding | NOASSERTION | C | 2026-12-10 | 25322 | yes | transcode-service |
-| 170 | [dandere2x](https://github.com/akai-katto/dandere2x) | Video upscaling | GPL-3.0 | Python | 2026-12-05 | 1508 | conditional | AI Video Enhancement Studio |
-| 171 | [editly](https://github.com/mifi/editly) | Video/promo template projects | MIT | TypeScript | 2025-05-12 | 5677 | conditional | Motion Studio |
-| 172 | [streamlink/streamlink](https://github.com/streamlink/streamlink) | Vimeo/Dailymotion/Twitch/SoundCloud/other source handling | BSD-2-Clause | Python | 2026-12-08 | 12037 | yes | source-connectors |
-| 173 | [lay295/TwitchDownloader](https://github.com/lay295/TwitchDownloader) | Vimeo/Dailymotion/Twitch/SoundCloud/other source handling | MIT | C# | 2026-12-02 | 4185 | yes | source-connectors |
-| 174 | [zackradisic/node-soundcloud-downloader](https://github.com/zackradisic/node-soundcloud-downloader) | Vimeo/Dailymotion/Twitch/SoundCloud/other source handling | MIT | TypeScript | 2023-01-24 | 151 | no | source-connectors |
-| 175 | [ultimatevocalremovergui](https://github.com/Anjok07/ultimatevocalremovergui) | Vocal removal | MIT | Python | 2026-10-06 | 27611 | conditional | AI Audio Studio |
-| 176 | [Retrieval-based-Voice-Conversion-WebUI](https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI) | Voice conversion | MIT | Python | 2026-08-04 | 39557 | conditional | AI Audio Studio |
-| 177 | [OpenVoice](https://github.com/myshell-ai/OpenVoice) | Voice conversion | MIT | Python | 2025-04-19 | 38419 | conditional | AI Audio Studio |
-| 178 | [katspaugh/wavesurfer.js](https://github.com/katspaugh/wavesurfer.js) | Waveform rendering libraries | BSD-3-Clause | TypeScript | 2026-12-09 | 10496 | yes | Video Editor |
-| 179 | [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) | WebAssembly media processing | MIT | C | 2026-09-29 | 18026 | conditional | Browser Media Processing |
-| 180 | [WebAV-Tech/WebAV](https://github.com/WebAV-Tech/WebAV) | WebCodecs editing libraries | MIT | TypeScript | 2026-01-10 | 2107 | conditional | Video Editor |
-| 181 | [TensorFlow.js](https://github.com/tensorflow/tfjs) | WebGPU inference | Apache-2.0 | TypeScript | 2026-06-23 | 19163 | conditional | WebGPU Inference |
-| 182 | [gatewai-dev/framefields](https://github.com/gatewai-dev/framefields) | WebGPU video/image processing | Apache-2.0 | TypeScript | 2026-11-18 | 535 | conditional | Video Editor |
-| 183 | [n8n](https://github.com/n8n-io/n8n) | Workflow orchestration | NOASSERTION | TypeScript | 2026-12-10 | 213651 | conditional | Workflow Orchestration |
-| 184 | [ComfyUI](https://github.com/Comfy-Org/ComfyUI) | Workflow orchestration | GPL-3.0 | Python | 2026-12-10 | 150747 | conditional | Workflow Orchestration |
-| 185 | [Apache Airflow](https://github.com/apache/airflow) | Workflow orchestration | Apache-2.0 | Python | 2026-12-10 | 47886 | yes | Workflow Orchestration |
-| 186 | [FxEmbed/FxTwitter](https://github.com/FxEmbed/FxTwitter) | X/Twitter media handling | MIT | TypeScript | 2026-12-10 | 6096 | conditional | social-x |
-| 187 | [d60/twikit](https://github.com/d60/twikit) | X/Twitter media handling | MIT | Python | 2026-03-10 | 4807 | no | social-x |
-| 188 | [h4ckninja/twitter-video-downloader](https://github.com/h4ckninja/twitter-video-downloader) | X/Twitter media handling | UNCLEAR | Python | 2021-07-17 | 217 | no | social-x |
-| 189 | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) | YouTube media handling | Unlicense | Python | 2026-12-09 | 214376 | conditional | media-ingest-extractors |
-| 190 | [jely2002/youtube-dl-gui](https://github.com/jely2002/youtube-dl-gui) | YouTube media handling | AGPL-3.0 | Rust | 2026-10-31 | 9849 | no | download-queue |
-| 191 | [ytdl-org/youtube-dl](https://github.com/ytdl-org/youtube-dl) | yt-dlp-style extractor frameworks | Unlicense | Python | 2026-11-28 | 141749 | conditional | media-ingest-extractors |
-| 192 | [TeamNewPipe/NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor) | yt-dlp-style extractor frameworks | GPL-3.0 | Java | 2026-12-09 | 2105 | conditional | media-ingest-extractors |
+| 29 | [OpenCut](https://github.com/OpenCut-app/OpenCut) | Browser-based video editing | MIT | TypeScript | 2026-09-24 | 100250 | conditional | none |
+| 30 | [Remotion](https://github.com/remotion-dev/remotion) | Browser-based video editing | Remotion License (source-available) | TypeScript | 2026-12-10 | 78842 | conditional | none |
+| 31 | [kuldeeprajput-dev/cutnora](https://github.com/kuldeeprajput-dev/cutnora) | Browser-based video editing | MIT | TypeScript | 2026-10-13 | 135 | conditional | editor-web |
+| 32 | [framecrafter/framecrafter](https://github.com/framecrafter/framecrafter) | Browser-based video editing | MIT | TypeScript | 2023-06-24 | 50 | no | editor-web |
+| 33 | [pixijs/pixijs](https://github.com/pixijs/pixijs) | Canvas/WebGL compositing & effects | MIT | TypeScript | 2026-12-01 | 49065 | yes | Video Editor |
+| 34 | [Fabric.js](https://github.com/fabricjs/fabric.js) | Canvas/WebGL compositing & effects | MIT | TypeScript | 2026-12-08 | 31582 | yes | none (documented next step) |
+| 35 | [colour](https://github.com/colour-science/colour) | Color correction / HDR processing | BSD-3-Clause | Python | 2026-12-08 | 2717 | yes | Color Science & HDR Correction Studio |
+| 36 | [OpenColorIO](https://github.com/AcademySoftwareFoundation/OpenColorIO) | Color grading (LUTs, open grading tools) | BSD-3-Clause | C++ | 2026-10-01 | 2163 | yes | Color Grading & LUT Engine |
+| 37 | [FBCNN](https://github.com/jiaxi-jiang/FBCNN) | Compression artifact reduction / deblocking | Apache-2.0 | Python | 2024-04-19 | 541 | conditional | Compression Cleanup Studio |
+| 38 | [Squoosh](https://github.com/GoogleChromeLabs/squoosh) | Compression optimization tools | Apache-2.0 | TypeScript | 2026-12-06 | 26287 | conditional | Compression Optimization |
+| 39 | [amietn/vcsi](https://github.com/amietn/vcsi) | Contact sheet generation (gap-fill) | MIT | Python | 2026-07-21 | 649 | yes | Media Organizer |
+| 40 | [n8n-io/n8n](https://github.com/n8n-io/n8n) | Creative workflow automation | NOASSERTION | TypeScript | 2026-12-10 | 213650 | conditional | Creative Workflow |
+| 41 | [Node-RED](https://github.com/node-red/node-red) | Creative workflow automation (Node-RED/Temporal-style) | Apache-2.0 | JavaScript | 2026-12-08 | 23967 | yes | Creative Workflow Automation |
+| 42 | [Gotenberg](https://github.com/gotenberg/gotenberg) | Document-to-image conversion | MIT | Go | 2026-12-08 | 13758 | yes | Document Conversion |
+| 43 | [elisemercury/Duplicate-Image-Finder](https://github.com/elisemercury/Duplicate-Image-Finder) | Duplicate detection (perceptual hashing) | MIT | Python | 2025-11-17 | 549 | conditional | Media Organizer |
+| 44 | [ffmpegwasm/ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) | FFmpeg WebAssembly builds (ffmpeg.wasm etc.) | MIT | C | 2026-09-29 | 18026 | conditional | transcode-browser |
+| 45 | [kkroening/ffmpeg-python](https://github.com/kkroening/ffmpeg-python) | FFmpeg interfaces/wrappers | Apache-2.0 | Python | 2024-08-04 | 11031 | conditional | ffmpeg-service |
+| 46 | [fluent-ffmpeg/node-fluent-ffmpeg](https://github.com/fluent-ffmpeg/node-fluent-ffmpeg) | FFmpeg interfaces/wrappers | MIT | JavaScript | 2025-05-22 | 8223 | no | ffmpeg-service |
+| 47 | [arthenica/ffmpeg-kit](https://github.com/arthenica/ffmpeg-kit) | FFmpeg interfaces/wrappers | LGPL-3.0 | C | 2026-07-02 | 5860 | no | ffmpeg-service |
+| 48 | [CodeFormer](https://github.com/sczhou/CodeFormer) | Face enhancement | NOASSERTION (NTU S-Lab 1.0, non-commercial) | Python | 2025-11-18 | 18289 | no | Face Restoration & Enhancement Studio |
+| 49 | [GFPGAN](https://github.com/TencentARC/GFPGAN) | Face restoration | NOASSERTION (Apache-2.0 per LICENSE file) | Python | 2024-07-26 | 37725 | conditional | Face Restoration & Enhancement Studio |
+| 50 | [vikas5914/Facebook-Video-Downloader](https://github.com/vikas5914/Facebook-Video-Downloader) | Facebook media handling | MIT | HTML | 2023-11-11 | 235 | no | social-facebook |
+| 51 | [bellingcat/facebook-downloader](https://github.com/bellingcat/facebook-downloader) | Facebook media handling | GPL-3.0 | Python | 2023-10-12 | 40 | no | social-facebook |
+| 52 | [fastapi/full-stack-fastapi-template](https://github.com/fastapi/full-stack-fastapi-template) | FastAPI backend scaffolds | MIT | TypeScript | 2026-12-09 | 46456 | yes | Backend Scaffold |
+| 53 | [MinIO](https://github.com/minio/minio) | File storage / object storage adapters | AGPL-3.0 | Go | 2026-04-24 | 61303 | conditional | Object Storage |
+| 54 | [SeaweedFS](https://github.com/seaweedfs/seaweedfs) | File storage / object storage adapters | Apache-2.0 | Go | 2026-12-10 | 36501 | yes | Object Storage |
+| 55 | [tusd](https://github.com/tus/tusd) | File upload systems | MIT | Go | 2026-12-02 | 3933 | yes | Upload Infrastructure |
+| 56 | [tus-js-client](https://github.com/tus/tus-js-client) | File upload systems | MIT | JavaScript | 2026-12-02 | 2642 | yes | Upload Infrastructure |
+| 57 | [Practical-RIFE](https://github.com/hzwer/Practical-RIFE) | Frame interpolation | MIT | Python | 2026-08-27 | 1068 | conditional | Frame Interpolation & Slow Motion Studio |
+| 58 | [gifenc](https://github.com/mattdesl/gifenc) | GIF creation/optimization | MIT | JavaScript | 2024-09-19 | 438 | yes | Motion Studio |
+| 59 | [piskelapp/piskel](https://github.com/piskelapp/piskel) | GIF/animation editors | Apache-2.0 | TypeScript | 2026-12-10 | 13058 | conditional | Animation Editor |
+| 60 | [gl-chromakey](https://github.com/bhj/gl-chromakey) | Green-screen / chroma key processing | MIT | TypeScript | 2026-02-28 | 31 | conditional | Chroma Key & Compositing Studio |
+| 61 | [lucide-icons/lucide](https://github.com/lucide-icons/lucide) | Icon libraries | NOASSERTION | TypeScript | 2026-12-10 | 26423 | yes | UI Foundation |
+| 62 | [tabler/tabler-icons](https://github.com/tabler/tabler-icons) | Icon libraries | MIT | JavaScript | 2026-12-09 | 22991 | yes | UI Foundation |
+| 63 | [DeOldify](https://github.com/jantic/DeOldify) | Image colorization | MIT | Python | 2024-10-19 | 18439 | conditional | Design Studio |
+| 64 | [FFmpeg](https://github.com/FFmpeg/FFmpeg) | Image conversion / format conversion | NOASSERTION | C | 2026-12-10 | 69169 | yes | Additional Media Tools |
+| 65 | [ImageMagick](https://github.com/ImageMagick/ImageMagick) | Image conversion / format conversion | NOASSERTION | C | 2026-12-10 | 18059 | yes | Additional Media Tools |
+| 66 | [imgproxy](https://github.com/imgproxy/imgproxy) | Image conversion / format conversion | Apache-2.0 | Go | 2026-12-09 | 11244 | yes | Additional Media Tools |
+| 67 | [oidn](https://github.com/RenderKit/oidn) | Image denoising | Apache-2.0 | C++ | 2026-12-04 | 2136 | yes | Image Denoising & Cleanup Studio |
+| 68 | [darktable](https://github.com/darktable-org/darktable) | Image filters / retouching | GPL-3.0 | C | 2026-12-10 | 13596 | conditional | Design Studio |
+| 69 | [jspaint](https://github.com/1j01/jspaint) | Image filters / retouching | MIT | JavaScript | 2026-07-19 | 7946 | conditional | Design Studio |
+| 70 | [generative-models](https://github.com/Stability-AI/generative-models) | Image generation (general) | MIT | Python | 2025-12-16 | 27361 | conditional | AI Image Generation Studio |
+| 71 | [SwinIR](https://github.com/JingyunLiang/SwinIR) | Image restoration | Apache-2.0 | Python | 2024-05-14 | 5647 | conditional | AI Image Restoration Studio |
+| 72 | [EasyOCR](https://github.com/JaidedAI/EasyOCR) | Image text extraction | Apache-2.0 | Python | 2026-11-13 | 30204 | conditional | Image Text Extraction |
+| 73 | [waifu2x-ncnn-vulkan](https://github.com/nihui/waifu2x-ncnn-vulkan) | Image upscaling | MIT | C++ | 2026-04-13 | 3528 | yes | AI Image Upscaling Studio |
+| 74 | [pytorch-CycleGAN-and-pix2pix](https://github.com/junyanz/pytorch-CycleGAN-and-pix2pix) | Image-to-image generation | NOASSERTION (BSD-3-Clause text) | Python | 2025-08-06 | 25288 | conditional | AI Image-to-Image Studio |
+| 75 | [Stability-AI/generative-models](https://github.com/Stability-AI/generative-models) | Image-to-video pipelines | MIT | Python | 2025-12-16 | 27361 | conditional | Image-to-video |
+| 76 | [instaloader/instaloader](https://github.com/instaloader/instaloader) | Instagram media handling | MIT | Python | 2026-12-01 | 14092 | conditional | social-instagram |
+| 77 | [Celery](https://github.com/celery/celery) | Job queues | NOASSERTION | Python | 2026-12-09 | 29343 | yes | Job Queue |
+| 78 | [RQ (Redis Queue)](https://github.com/rq/rq) | Job queues | NOASSERTION | Python | 2026-12-10 | 10716 | conditional | Job Queue |
+| 79 | [BullMQ](https://github.com/taskforcesh/bullmq) | Job queues | MIT | TypeScript | 2026-12-10 | 9669 | yes | Job Queue |
+| 80 | [Rudrabha/Wav2Lip](https://github.com/Rudrabha/Wav2Lip) | Lip synchronization (video) | UNCLEAR | Python | 2025-06-22 | 13311 | no | Lip Sync |
+| 81 | [bytedance/LatentSync](https://github.com/bytedance/LatentSync) | Lip synchronization (video) | Apache-2.0 | Python | 2025-06-20 | 6391 | conditional | Lip Sync |
+| 82 | [logocreator](https://github.com/Nutlope/logocreator) | Logo generation | UNCLEAR | TypeScript | 2026-10-23 | 9022 | conditional | Design Studio |
+| 83 | [radiovisual/get-video-id](https://github.com/radiovisual/get-video-id) | Media URL parsing libraries | MIT | JavaScript | 2026-12-07 | 206 | yes | url-parser |
+| 84 | [Whisper](https://github.com/openai/whisper) | Media accessibility (caption/a11y tooling) | MIT | Python | 2026-08-31 | 114462 | yes | Media Accessibility |
+| 85 | [videojs/video.js](https://github.com/videojs/video.js) | Media accessibility tooling | NOASSERTION | TypeScript | 2026-12-10 | 40305 | yes | Video Editor |
+| 86 | [agalwood/Motrix](https://github.com/agalwood/Motrix) | Media downloading / download managers | NOASSERTION | TypeScript | 2026-12-08 | 59409 | conditional | download-queue |
+| 87 | [mikf/gallery-dl](https://github.com/mikf/gallery-dl) | Media downloading / download managers | GPL-2.0 | Python | 2026-12-04 | 20836 | conditional | media-ingest-downloaders |
+| 88 | [mp4box.js](https://github.com/gpac/mp4box.js) | Media metadata extraction in browser | BSD-3-Clause | TypeScript | 2026-12-09 | 2488 | yes | Metadata Inspection |
+| 89 | [mediainfo.js](https://github.com/buzz/mediainfo.js) | Media metadata extraction in browser | BSD-2-Clause | TypeScript | 2026-11-15 | 883 | yes | Metadata Inspection |
+| 90 | [Video.js](https://github.com/videojs/video.js) | Media preview libraries | NOASSERTION | TypeScript | 2026-12-10 | 40305 | yes | Media Preview |
+| 91 | [ExifTool](https://github.com/exiftool/exiftool) | Metadata inspection | GPL-3.0 | Perl | 2026-12-08 | 5386 | yes | Metadata Inspection |
+| 92 | [exiftool-vendored.js](https://github.com/photostructure/exiftool-vendored.js) | Metadata inspection | MIT | TypeScript | 2026-12-05 | 561 | yes | Metadata Inspection |
+| 93 | [MLflow](https://github.com/mlflow/mlflow) | Model management / model registries / model hubs | Apache-2.0 | Python | 2026-12-10 | 29173 | conditional | Model Registry |
+| 94 | [huggingface_hub](https://github.com/huggingface/huggingface_hub) | Model management / model registries / model hubs | Apache-2.0 | Python | 2026-12-10 | 4120 | yes | Model Registry |
+| 95 | [anime](https://github.com/juliangarnier/anime) | Motion graphics / animation libraries | MIT | JavaScript | 2026-12-08 | 75636 | yes | Motion Studio |
+| 96 | [lottie-web](https://github.com/airbnb/lottie-web) | Motion graphics / animation libraries | MIT | JavaScript | 2025-09-01 | 32857 | yes | Motion Studio |
+| 97 | [Motion Canvas](https://github.com/motion-canvas/motion-canvas) | Motion graphics / animation libraries | MIT | TypeScript | 2026-07-02 | 20879 | conditional | none |
+| 98 | [Track-Anything](https://github.com/gaomingqi/Track-Anything) | Motion tracking | MIT | Python | 2025-12-13 | 7011 | conditional | Motion Tracking & Object Tracking Studio |
+| 99 | [OpenCut-app/OpenCut](https://github.com/OpenCut-app/OpenCut) | Multi-track timeline editor libraries | MIT | TypeScript | 2026-09-24 | 100233 | conditional | Video Editor |
+| 100 | [audiocraft](https://github.com/facebookresearch/audiocraft) | Music generation | MIT | Python | 2026-03-03 | 24019 | conditional | AI Audio Studio |
+| 101 | [Tesseract.js](https://github.com/naptha/tesseract.js) | OCR | Apache-2.0 | JavaScript | 2026-05-17 | 38897 | conditional | OCR |
+| 102 | [Tencent/ncnn](https://github.com/Tencent/ncnn) | ONNX / NCNN inference runtimes | NOASSERTION | C++ | 2026-12-09 | 24177 | yes | Model Serving |
+| 103 | [microsoft/onnxruntime](https://github.com/microsoft/onnxruntime) | ONNX / TensorRT inference runtimes | MIT | C++ | 2026-12-10 | 91 | yes | Model Serving |
+| 104 | [lama](https://github.com/advimman/lama) | Object removal (image/video) | Apache-2.0 | Jupyter Notebook | 2025-02-05 | 10442 | conditional | Object Removal & Inpainting Studio |
+| 105 | [ProPainter](https://github.com/sczhou/ProPainter) | Object removal (image/video) | NOASSERTION (NTU S-Lab 1.0, non-commercial) | Python | 2026-10-27 | 7151 | no | Object Removal & Inpainting Studio |
+| 106 | [inpaint-web](https://github.com/lxfater/inpaint-web) | Object removal (image/video) | GPL-3.0 | TypeScript | 2025-12-23 | 6142 | conditional | Object Removal & Inpainting Studio |
+| 107 | [segment-anything](https://github.com/facebookresearch/segment-anything) | Object segmentation | Apache-2.0 | Jupyter Notebook | 2024-09-18 | 55240 | conditional | Object Segmentation Studio |
+| 108 | [Segment Anything 2 (SAM 2)](https://github.com/facebookresearch/sam2) | Object segmentation | Apache-2.0 | Jupyter Notebook | 2026-05-30 | 20328 | conditional | none yet (Background Studio backend) |
+| 109 | [sam2](https://github.com/facebookresearch/sam2) | Object segmentation | Apache-2.0 | Jupyter Notebook | 2026-05-30 | 20326 | conditional | Object Segmentation Studio |
+| 110 | [PDF.js](https://github.com/mozilla/pdf.js) | PDF processing | Apache-2.0 | JavaScript | 2026-12-10 | 54270 | yes | PDF Processing |
+| 111 | [pdf-lib](https://github.com/Hopding/pdf-lib) | PDF processing | MIT | TypeScript | 2024-07-17 | 8719 | conditional | PDF Processing |
+| 112 | [limkokhole/pinterest-downloader](https://github.com/limkokhole/pinterest-downloader) | Pinterest media handling | MIT | Python | 2024-08-09 | 457 | conditional | social-pinterest |
+| 113 | [canvix](https://github.com/mir-ashiq/canvix) | Poster / graphic design (Canva alternative) | MIT | TypeScript | 2026-12-10 | 965 | conditional | Design Studio |
+| 114 | [node-qrcode](https://github.com/soldair/node-qrcode) | QR/barcode generation | MIT | JavaScript | 2024-08-23 | 8196 | yes | Design Studio |
+| 115 | [shadcn-ui/ui](https://github.com/shadcn-ui/ui) | React + Vite + TypeScript UI foundations | MIT | TypeScript | 2026-12-10 | 130415 | yes | UI Foundation |
+| 116 | [radix-ui/primitives](https://github.com/radix-ui/primitives) | React + Vite + TypeScript UI foundations | MIT | TypeScript | 2026-12-09 | 19836 | yes | UI Foundation |
+| 117 | [JohannesPertl/reddit-video-download-bot](https://github.com/JohannesPertl/reddit-video-download-bot) | Reddit media handling | MIT | Python | 2021-02-20 | 309 | no | social-reddit |
+| 118 | [thisisppn/reddit-media-downloader](https://github.com/thisisppn/reddit-media-downloader) | Reddit media handling | UNCLEAR | Python | 2024-04-22 | 35 | no | social-reddit |
+| 119 | [rq/rq](https://github.com/rq/rq) | Redis queues / worker patterns | NOASSERTION | Python | 2026-12-10 | 10716 | yes | Job Queue |
+| 120 | [Breakthrough/PySceneDetect](https://github.com/Breakthrough/PySceneDetect) | Scene detection | BSD-3-Clause | Python | 2026-12-05 | 5802 | yes | Video Intelligence |
+| 121 | [jellyfin/jellyfin](https://github.com/jellyfin/jellyfin) | Self-hosted media servers | GPL-2.0 | C# | 2026-12-09 | 60352 | yes | Media Organizer |
+| 122 | [Zooming-Slow-Mo-CVPR-2020](https://github.com/Mukosame/Zooming-Slow-Mo-CVPR-2020) | Slow motion / motion compensation | GPL-3.0 | Python | 2021-09-05 | 930 | no | Frame Interpolation & Slow Motion Studio |
+| 123 | [MMAudio](https://github.com/hkchengrex/MMAudio) | Sound effect generation | MIT | Python | 2026-02-23 | 2389 | conditional | AI Audio Studio |
+| 124 | [whisper.cpp](https://github.com/ggml-org/whisper.cpp) | Speech-to-text | MIT | C++ | 2026-12-10 | 56087 | yes | none yet (documented backend path) |
+| 125 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Speech-to-text | MIT | Python | 2026-11-25 | 27394 | yes | Subtitle & Translation Studio |
+| 126 | [sticker-forge](https://github.com/CatsJuice/sticker-forge) | Sticker creation tools | MIT | JavaScript | 2026-08-01 | 771 | conditional | Design Studio |
+| 127 | [video-dev/hls.js](https://github.com/video-dev/hls.js) | Streaming/protocol handling (HLS/DASH) for legit direct URLs | NOASSERTION | TypeScript | 2026-12-10 | 17088 | yes | streaming-player |
+| 128 | [nilaoda/N_m3u8DL-RE](https://github.com/nilaoda/N_m3u8DL-RE) | Streaming/protocol handling (HLS/DASH) for legit direct URLs | MIT | C# | 2026-11-23 | 9204 | conditional | streaming-player |
+| 129 | [shaka-project/shaka-player](https://github.com/shaka-project/shaka-player) | Streaming/protocol handling (HLS/DASH) for legit direct URLs | Apache-2.0 | JavaScript | 2026-12-10 | 8295 | yes | streaming-player |
+| 130 | [videojs/http-streaming](https://github.com/videojs/http-streaming) | Streaming/protocol handling (HLS/DASH) for legit direct URLs | NOASSERTION | JavaScript | 2026-11-23 | 2669 | conditional | streaming-player |
+| 131 | [laubonghaudoi/subtitle-editor](https://github.com/laubonghaudoi/subtitle-editor) | Subtitle editing web apps | MIT | TypeScript | 2026-12-03 | 60 | conditional | Video Editor |
+| 132 | [pyvideotrans](https://github.com/jianchang512/pyvideotrans) | Subtitle generation | GPL-3.0 | Python | 2026-12-10 | 20019 | conditional | Subtitle & Translation Studio |
+| 133 | [whisperX](https://github.com/m-bain/whisperX) | Subtitle synchronization | BSD-2-Clause | Python | 2026-11-21 | 26633 | conditional | Subtitle & Translation Studio |
+| 134 | [subtitleedit](https://github.com/SubtitleEdit/subtitleedit) | Subtitle translation | MIT | C# | 2026-12-10 | 15278 | conditional | Subtitle & Translation Studio |
+| 135 | [KlingAIResearch/LivePortrait](https://github.com/KlingAIResearch/LivePortrait) | Talking avatars / digital humans | NOASSERTION | Python | 2026-06-01 | 19720 | conditional | Background Studio |
+| 136 | [OpenTalker/SadTalker](https://github.com/OpenTalker/SadTalker) | Talking avatars / digital humans | UNCLEAR | Python | 2024-06-26 | 14238 | no | Talking Avatars |
+| 137 | [TMElyralab/MuseTalk](https://github.com/TMElyralab/MuseTalk) | Talking avatars / digital humans | MIT | Python | 2026-11-30 | 7190 | conditional | Talking Avatars |
+| 138 | [wang-xinyu/tensorrtx](https://github.com/wang-xinyu/tensorrtx) | TensorRT conversion tools | MIT | C++ | 2026-08-18 | 7857 | conditional | Model Serving |
+| 139 | [stable-diffusion](https://github.com/CompVis/stable-diffusion) | Text-to-image generation | NOASSERTION (CreativeML OpenRAIL-M) | Jupyter Notebook | 2024-06-18 | 73622 | no | AI Text-to-Image Studio |
+| 140 | [Coqui TTS](https://github.com/coqui-ai/TTS) | Text-to-speech | MPL-2.0 | Python | 2024-08-16 | 46337 | conditional | none |
+| 141 | [piper](https://github.com/rhasspy/piper) | Text-to-speech | MIT | C++ | 2025-08-26 | 11346 | yes | AI Audio Studio |
+| 142 | [kokoro-tts](https://github.com/nazdridoy/kokoro-tts) | Text-to-speech | MIT | Python | 2026-08-22 | 2077 | conditional | AI Audio Studio |
+| 143 | [orcanva](https://github.com/TheOrcDev/orcanva) | Thumbnail creation tools | MIT | TypeScript | 2026-12-07 | 162 | conditional | Design Studio |
+| 144 | [JoeanAmier/TikTokDownloader](https://github.com/JoeanAmier/TikTokDownloader) | TikTok media handling | GPL-3.0 | JavaScript | 2026-12-02 | 18013 | conditional | social-tiktok |
+| 145 | [avilash/TikTokAPI-Python](https://github.com/avilash/TikTokAPI-Python) | TikTok media handling | MIT | Python | 2023-04-13 | 507 | no | social-tiktok |
+| 146 | [mifi/editly](https://github.com/mifi/editly) | Timeline editing libraries | MIT | TypeScript | 2025-05-12 | 5677 | conditional | timeline-render-engine |
+| 147 | [AcademySoftwareFoundation/OpenTimelineIO](https://github.com/AcademySoftwareFoundation/OpenTimelineIO) | Timeline editing libraries | Apache-2.0 | C++ | 2026-12-09 | 2151 | yes | timeline-core |
+| 148 | [react-timeline-editor](https://github.com/xzdarcy/react-timeline-editor) | Timeline editing libraries | MIT | TypeScript | 2026-12-06 | 802 | conditional | none |
+| 149 | [inter](https://github.com/rsms/inter) | Typography / open-license fonts | OFL-1.1 | Python | 2024-11-19 | 20172 | yes | Design Studio |
+| 150 | [JetBrainsMono](https://github.com/JetBrains/JetBrainsMono) | Typography / open-license fonts | OFL-1.1 | Shell | 2025-01-31 | 13253 | yes | Design Studio |
+| 151 | [RobustVideoMatting](https://github.com/PeterL1n/RobustVideoMatting) | Video background segmentation | GPL-3.0 | Python | 2024-04-02 | 9700 | conditional | Background & Matting Studio |
+| 152 | [antoyang/VidChapters](https://github.com/antoyang/VidChapters) | Video chapter generation | MIT | Jupyter Notebook | 2023-11-13 | 216 | no | Video Intelligence |
+| 153 | [paulpacifico/shutter-encoder](https://github.com/paulpacifico/shutter-encoder) | Video compression | GPL-3.0 | Java | 2026-12-07 | 2972 | conditional | transcode-service |
+| 154 | [addyosmani/video-compress](https://github.com/addyosmani/video-compress) | Video compression | MIT | TypeScript | 2025-02-07 | 237 | conditional | transcode-browser |
+| 155 | [fastdvdnet](https://github.com/m-tassano/fastdvdnet) | Video denoising | MIT | Python | 2024-03-02 | 694 | conditional | Video Denoising & Cleanup Studio |
+| 156 | [soimort/you-get](https://github.com/soimort/you-get) | Video downloading | NOASSERTION | Python | 2026-11-15 | 56845 | conditional | media-ingest-downloaders |
+| 157 | [iawia002/lux](https://github.com/iawia002/lux) | Video downloading | MIT | Go | 2026-03-29 | 31879 | conditional | media-ingest-downloaders |
+| 158 | [mifi/lossless-cut](https://github.com/mifi/lossless-cut) | Video editors (desktop/CLI) | GPL-2.0 | TypeScript | 2026-12-09 | 46911 | conditional | editor-trim-lossless |
+| 159 | [mltframework/shotcut](https://github.com/mltframework/shotcut) | Video editors (desktop/CLI) | GPL-3.0 | C++ | 2026-12-09 | 15909 | conditional | editor-desktop-reference |
+| 160 | [MoviePy](https://github.com/Zulko/moviepy) | Video editors (desktop/CLI) | MIT | Python | 2026-08-26 | 15292 | conditional | none |
+| 161 | [OpenShot/openshot-qt](https://github.com/OpenShot/openshot-qt) | Video editors (desktop/CLI) | NOASSERTION | Python | 2026-12-10 | 6920 | conditional | editor-desktop-reference |
+| 162 | [auto-editor](https://github.com/WyattBlue/auto-editor) | Video editors (desktop/CLI) | Unlicense | Nim | 2026-12-08 | 6384 | yes | editor/autoedit (silence-removal concept) |
+| 163 | [KDE/kdenlive](https://github.com/KDE/kdenlive) | Video editors (desktop/CLI) | GPL-3.0 | C++ | 2026-12-10 | 6285 | conditional | editor-desktop-reference |
+| 164 | [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) | Video enhancement suites | BSD-3-Clause | Python | 2024-08-06 | 38079 | conditional | AI Video Enhancement Studio |
+| 165 | [video2x](https://github.com/k4yt3x/video2x) | Video enhancement suites | AGPL-3.0 | C++ | 2026-03-07 | 23051 | conditional | AI Video Enhancement Studio |
+| 166 | [REAL-Video-Enhancer](https://github.com/TNTwise/REAL-Video-Enhancer) | Video enhancement suites | AGPL-3.0 | Python | 2026-11-17 | 2492 | conditional | AI Video Enhancement Studio |
+| 167 | [vapoursynth](https://github.com/vapoursynth/vapoursynth) | Video enhancement suites | LGPL-2.1 | C++ | 2026-12-05 | 2143 | conditional | AI Video Enhancement Studio |
+| 168 | [google-ai-edge/mediapipe](https://github.com/google-ai-edge/mediapipe) | Video matting / segmentation | Apache-2.0 | C++ | 2026-12-10 | 38093 | yes | Background Studio |
+| 169 | [facebookresearch/sam2](https://github.com/facebookresearch/sam2) | Video matting / segmentation | Apache-2.0 | Python | 2026-05-30 | 20326 | conditional | Background Studio |
+| 170 | [PeterL1n/RobustVideoMatting](https://github.com/PeterL1n/RobustVideoMatting) | Video matting / segmentation | GPL-3.0 | Python | 2024-04-02 | 9700 | conditional | Background Studio |
+| 171 | [ZhengPeng7/BiRefNet](https://github.com/ZhengPeng7/BiRefNet) | Video matting / segmentation | MIT | Python | 2026-12-05 | 4505 | conditional | Background Studio |
+| 172 | [ZHKKKe/MODNet](https://github.com/ZHKKKe/MODNet) | Video matting / segmentation | Apache-2.0 | Python | 2024-05-06 | 4392 | conditional | Background Studio |
+| 173 | [VMAF](https://github.com/Netflix/vmaf) | Video quality measurement | NOASSERTION | C | 2026-12-01 | 5685 | yes | Quality Analysis |
+| 174 | [gyroflow](https://github.com/gyroflow/gyroflow) | Video stabilization | GPL-3.0 | Rust | 2026-12-02 | 9832 | conditional | Video Stabilization Studio |
+| 175 | [KaiyangZhou/pytorch-vsumm-reinforce](https://github.com/KaiyangZhou/pytorch-vsumm-reinforce) | Video summarization | MIT | Python | 2023-12-11 | 503 | no | Video Intelligence |
+| 176 | [Milkshiift/YouTubeTLDR](https://github.com/Milkshiift/YouTubeTLDR) | Video summarization | MIT | Rust | 2026-06-18 | 257 | conditional | Video Intelligence |
+| 177 | [VideoSuperResolution](https://github.com/LoSealL/VideoSuperResolution) | Video super-resolution | MIT | Python | 2020-09-11 | 1687 | no | AI Video Enhancement Studio |
+| 178 | [EGVSR](https://github.com/Thmen/EGVSR) | Video super-resolution | MIT | Python | 2026-08-27 | 957 | conditional | AI Video Enhancement Studio |
+| 179 | [HandBrake/HandBrake](https://github.com/HandBrake/HandBrake) | Video transcoding | NOASSERTION | C | 2026-12-10 | 25322 | yes | transcode-service |
+| 180 | [dandere2x](https://github.com/akai-katto/dandere2x) | Video upscaling | GPL-3.0 | Python | 2026-12-05 | 1508 | conditional | AI Video Enhancement Studio |
+| 181 | [editly](https://github.com/mifi/editly) | Video/promo template projects | MIT | TypeScript | 2025-05-12 | 5677 | conditional | Motion Studio |
+| 182 | [streamlink/streamlink](https://github.com/streamlink/streamlink) | Vimeo/Dailymotion/Twitch/SoundCloud/other source handling | BSD-2-Clause | Python | 2026-12-08 | 12037 | yes | source-connectors |
+| 183 | [lay295/TwitchDownloader](https://github.com/lay295/TwitchDownloader) | Vimeo/Dailymotion/Twitch/SoundCloud/other source handling | MIT | C# | 2026-12-02 | 4185 | yes | source-connectors |
+| 184 | [zackradisic/node-soundcloud-downloader](https://github.com/zackradisic/node-soundcloud-downloader) | Vimeo/Dailymotion/Twitch/SoundCloud/other source handling | MIT | TypeScript | 2023-01-24 | 151 | no | source-connectors |
+| 185 | [ultimatevocalremovergui](https://github.com/Anjok07/ultimatevocalremovergui) | Vocal removal | MIT | Python | 2026-10-06 | 27611 | conditional | AI Audio Studio |
+| 186 | [Retrieval-based-Voice-Conversion-WebUI](https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI) | Voice conversion | MIT | Python | 2026-08-04 | 39557 | conditional | AI Audio Studio |
+| 187 | [OpenVoice](https://github.com/myshell-ai/OpenVoice) | Voice conversion | MIT | Python | 2025-04-19 | 38419 | conditional | AI Audio Studio |
+| 188 | [katspaugh/wavesurfer.js](https://github.com/katspaugh/wavesurfer.js) | Waveform rendering libraries | BSD-3-Clause | TypeScript | 2026-12-09 | 10496 | yes | Video Editor |
+| 189 | [ffmpeg.wasm](https://github.com/ffmpegwasm/ffmpeg.wasm) | WebAssembly media processing | MIT | C | 2026-09-29 | 18026 | conditional | Browser Media Processing |
+| 190 | [WebAV-Tech/WebAV](https://github.com/WebAV-Tech/WebAV) | WebCodecs editing libraries | MIT | TypeScript | 2026-01-10 | 2107 | conditional | Video Editor |
+| 191 | [mp4-muxer](https://github.com/vanilagy/mp4-muxer) | WebCodecs editing libraries | MIT | TypeScript | 2025-09-21 | 620 | yes | none (documented in integration-decisions.md) |
+| 192 | [webm-muxer](https://github.com/vanilagy/webm-muxer) | WebCodecs editing libraries | MIT | TypeScript | 2025-07-03 | 341 | yes | none |
+| 193 | [TensorFlow.js](https://github.com/tensorflow/tfjs) | WebGPU inference | Apache-2.0 | TypeScript | 2026-06-23 | 19163 | conditional | WebGPU Inference |
+| 194 | [gatewai-dev/framefields](https://github.com/gatewai-dev/framefields) | WebGPU video/image processing | Apache-2.0 | TypeScript | 2026-11-18 | 535 | conditional | Video Editor |
+| 195 | [n8n](https://github.com/n8n-io/n8n) | Workflow orchestration | NOASSERTION | TypeScript | 2026-12-10 | 213651 | conditional | Workflow Orchestration |
+| 196 | [ComfyUI](https://github.com/Comfy-Org/ComfyUI) | Workflow orchestration | GPL-3.0 | Python | 2026-12-10 | 150747 | conditional | Workflow Orchestration |
+| 197 | [Apache Airflow](https://github.com/apache/airflow) | Workflow orchestration | Apache-2.0 | Python | 2026-12-10 | 47886 | yes | Workflow Orchestration |
+| 198 | [FxEmbed/FxTwitter](https://github.com/FxEmbed/FxTwitter) | X/Twitter media handling | MIT | TypeScript | 2026-12-10 | 6096 | conditional | social-x |
+| 199 | [d60/twikit](https://github.com/d60/twikit) | X/Twitter media handling | MIT | Python | 2026-03-10 | 4807 | no | social-x |
+| 200 | [h4ckninja/twitter-video-downloader](https://github.com/h4ckninja/twitter-video-downloader) | X/Twitter media handling | UNCLEAR | Python | 2021-07-17 | 217 | no | social-x |
+| 201 | [yt-dlp/yt-dlp](https://github.com/yt-dlp/yt-dlp) | YouTube media handling | Unlicense | Python | 2026-12-09 | 214376 | conditional | media-ingest-extractors |
+| 202 | [jely2002/youtube-dl-gui](https://github.com/jely2002/youtube-dl-gui) | YouTube media handling | AGPL-3.0 | Rust | 2026-10-31 | 9849 | no | download-queue |
+| 203 | [ytdl-org/youtube-dl](https://github.com/ytdl-org/youtube-dl) | yt-dlp-style extractor frameworks | Unlicense | Python | 2026-11-28 | 141749 | conditional | media-ingest-extractors |
+| 204 | [TeamNewPipe/NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor) | yt-dlp-style extractor frameworks | GPL-3.0 | Java | 2026-12-09 | 2105 | conditional | media-ingest-extractors |
 
 ## Category breakdown
 
@@ -361,8 +373,16 @@ Every record was fetched from the GitHub API (`gh api`) and assessed for license
   - integration: Use for MP4 box-level inspection, sample extraction, and fragmentation needs in the browser editor.
   - audit: Mature GPAC companion; permissive and active.
 
-### Browser-based video editing (2)
+### Browser-based video editing (4)
 
+- **[OpenCut](https://github.com/OpenCut-app/OpenCut)** — Open-source CapCut alternative — browser video editor with timeline, media bin and export (100k+ stars).
+  - license `MIT` · TypeScript · updated 2026-09-24 (occasional) · install medium · gpu `none` · browser yes · offline yes · production **conditional**
+  - integration: UX comparison reference — no code reused
+  - audit: The largest open browser editor; we benchmarked our feature set against it (multi-track, snapping, autosave, auto-edit, mobile layout) and kept our original Vite architecture.
+- **[Remotion](https://github.com/remotion-dev/remotion)** — Programmatic video creation with React — renders compositions to MP4/WebM via headless Chrome.
+  - license `Remotion License (source-available)` · TypeScript · updated 2026-12-10 (active) · install medium · gpu `none` · browser yes · offline yes · production **conditional**
+  - integration: none — evaluated only
+  - audit: Top reference for programmatic video pipelines (React → frames → encode). We studied its composition model; Kaleido keeps an original timeline architecture under MIT.
 - **[kuldeeprajput-dev/cutnora](https://github.com/kuldeeprajput-dev/cutnora)** — A local-first browser video editor with a multi-track timeline, text and audio layers, recording tools, and MP4/WebM export. Your media and projects stay on your device
   - license `MIT` · TypeScript · updated 2026-10-13 (active) · install low · gpu `optional` · browser yes · offline yes · production **conditional**
   - integration: Reference for local-first export pipeline (WebCodecs/MediaRecorder) in our browser editor.
@@ -372,12 +392,16 @@ Every record was fetched from the GitHub API (`gh api`) and assessed for license
   - integration: Not recommended for adoption; may mine early architecture ideas only.
   - audit: REJECTED for adoption: stale since 2023, only 50 stars, low activity.
 
-### Canvas/WebGL compositing & effects (1)
+### Canvas/WebGL compositing & effects (2)
 
 - **[pixijs/pixijs](https://github.com/pixijs/pixijs)** — PixiJS - fast 2D WebGL/WebGPU renderer for canvas compositing and effects.
   - license `MIT` · TypeScript · updated 2026-12-01 (active) · install low · gpu `optional` · browser yes · offline yes · production **yes**
   - integration: Preview compositor for overlays, transitions and effects in the editor canvas; plugin ecosystem for filters.
   - audit: Active (2026-12), mature. v8 line adds WebGPU renderer - verify feature matrix at integration.
+- **[Fabric.js](https://github.com/fabricjs/fabric.js)** — Canvas library with object model, SVG parsing and serialization — the classic 2D composition engine.
+  - license `MIT` · TypeScript · updated 2026-12-08 (active) · install low · gpu `none` · browser yes · offline yes · production **yes**
+  - integration: evaluated for the future layered canvas designer; current Design Studio tools use plain canvas
+  - audit: The right engine for the missing layered-canvas designer (noted honestly in the Design Studio registry entry) — adopting it is a scoped future milestone, not a silent gap.
 
 ### Color correction / HDR processing (1)
 
@@ -751,7 +775,7 @@ Every record was fetched from the GitHub API (`gh api`) and assessed for license
   - integration: Use as the model-download layer in the model worker: pin revision hashes, store artifacts in local cache/object storage, mirror for offline installs.
   - audit: Active. Core function is network-bound (worksOffline=false until models are cached). Requires HF token only for private models/rate limits.
 
-### Motion graphics / animation libraries (2)
+### Motion graphics / animation libraries (3)
 
 - **[anime](https://github.com/juliangarnier/anime)** — JavaScript animation engine (timeline, transforms, SVG, stagger)
   - license `MIT` · JavaScript · updated 2026-12-08 (active) · install low · gpu `none` · browser yes · offline yes · production **yes**
@@ -761,6 +785,10 @@ Every record was fetched from the GitHub API (`gh api`) and assessed for license
   - license `MIT` · JavaScript · updated 2025-09-01 (occasional) · install low · gpu `optional` · browser yes · offline yes · production **yes**
   - integration: Play exported .json motion templates for promos/intros; renderer for template marketplace
   - audit: Mature, occasional maintenance (stable). Enables designer-authored AE templates without shipping AE.
+- **[Motion Canvas](https://github.com/motion-canvas/motion-canvas)** — TypeScript library and editor for animated motion graphics driven by code (messages, tweens, scenes).
+  - license `MIT` · TypeScript · updated 2026-07-02 (occasional) · install medium · gpu `none` · browser yes · offline yes · production **conditional**
+  - integration: design reference for animated title cards
+  - audit: Inspiration for title-card motion (our text clips animate via CSS/transitions). Not adopted as a dependency: its scene/runtime model would dwarf our text track.
 
 ### Motion tracking (1)
 
@@ -819,12 +847,16 @@ Every record was fetched from the GitHub API (`gh api`) and assessed for license
   - integration: Run as a separate open-source web app, or reimplement the MIT/Apache model inference server-side (LaMa ONNX) inside your MIT backend.
   - audit: Pushed 2025-12 (occasional). Strong proof that WebGPU client-side inference is viable — useful browser-capability reference despite GPL.
 
-### Object segmentation (2)
+### Object segmentation (3)
 
 - **[segment-anything](https://github.com/facebookresearch/segment-anything)** — Meta's Segment Anything Model (SAM): promptable object segmentation with downloadable checkpoints.
   - license `Apache-2.0` · Jupyter Notebook · updated 2024-09-18 (stale) · install medium · gpu `optional` · browser no · offline yes · production **conditional**
   - integration: Use SAM2 (successor) for new work; keep SAM1 for lightweight CPU/ONNX segmentation tasks.
   - audit: Repo frozen since 2024-09 in favor of facebookresearch/sam2; no formal releases. Still widely deployed and license-clean.
+- **[Segment Anything 2 (SAM 2)](https://github.com/facebookresearch/sam2)** — Meta's image+video segmentation foundation model — masks for objects, green-screen replacement and tracking.
+  - license `Apache-2.0` · Jupyter Notebook · updated 2026-05-30 (occasional) · install high · gpu `required` · browser no · offline yes · production **conditional**
+  - integration: backend roadmap candidate for segmentation features
+  - audit: The strongest open segmentation model; clearly REQUIRES_GPU, so our static frontend honestly reports segmentation as backend-only instead of faking it.
 - **[sam2](https://github.com/facebookresearch/sam2)** — Segment Anything Model 2: image and video object segmentation with per-object tracking across frames.
   - license `Apache-2.0` · Jupyter Notebook · updated 2026-05-30 (occasional) · install medium · gpu `required` · browser no · offline yes · production **conditional**
   - integration: Expose as a segmentation microservice (ONNX export for small variants); use for video mask propagation feeding background removal.
@@ -919,8 +951,12 @@ Every record was fetched from the GitHub API (`gh api`) and assessed for license
   - integration: GPU worker producing SFX/WAV aligned to video timeline; feed into promo-video render pipeline
   - audit: Research-grade (periodic updates, not productized). Strong SFX fit: generates audio conditioned on video clips.
 
-### Speech-to-text (1)
+### Speech-to-text (2)
 
+- **[whisper.cpp](https://github.com/ggml-org/whisper.cpp)** — C/C++ port of OpenAI Whisper speech-to-text with quantized models running on CPU/GPU.
+  - license `MIT` · C++ · updated 2026-12-10 (active) · install medium · gpu `optional` · browser no · offline yes · production **yes**
+  - integration: backend STT candidate for Subtitle Studio auto-transcription
+  - audit: The natural CPU-friendly transcription engine for our optional backend; until it is deployed, Subtitle Studio states plainly that automatic transcription requires the backend.
 - **[faster-whisper](https://github.com/SYSTRAN/faster-whisper)** — Faster Whisper transcription with CTranslate2
   - license `MIT` · Python · updated 2026-11-25 (active) · install low · gpu `optional` · browser no · offline yes · production **yes**
   - integration: Direct Python import as transcription microservice; batch or stream audio chunks; CPU int8 mode works without GPU
@@ -1009,8 +1045,12 @@ Every record was fetched from the GitHub API (`gh api`) and assessed for license
   - integration: Do not embed; if needed, call a separately-licensed diffusers-based service and keep license text in NOTICE.
   - audit: Historical reference repo, stale since 2024-06; license is NOASSERTION on GitHub because OpenRAIL-M is not an SPDX-approved standard — flag for legal review.
 
-### Text-to-speech (2)
+### Text-to-speech (3)
 
+- **[Coqui TTS](https://github.com/coqui-ai/TTS)** — Deep-learning text-to-speech toolkit with many voice models (XTTS, VITS and others).
+  - license `MPL-2.0` · Python · updated 2024-08-16 (stale) · install high · gpu `optional` · browser no · offline yes · production **conditional**
+  - integration: backend TTS candidate (heavy GPU/CPU stack — not bundled)
+  - audit: Best-known open TTS but far too heavy for a static frontend; recorded so Audio Studio's TTS status stays honest (REQUIRES_BACKEND).
 - **[piper](https://github.com/rhasspy/piper)** — Fast, local neural text-to-speech system with ONNX inference
   - license `MIT` · C++ · updated 2025-08-26 (occasional) · install medium · gpu `none` · browser no · offline yes · production **yes**
   - integration: Bundle as CLI subprocess or link libpiper; cache voice models locally as data assets
@@ -1038,7 +1078,7 @@ Every record was fetched from the GitHub API (`gh api`) and assessed for license
   - integration: Do not adopt; superseded by actively maintained tools.
   - audit: REJECTED: stale since 2023-04; unofficial API likely broken.
 
-### Timeline editing libraries (2)
+### Timeline editing libraries (3)
 
 - **[mifi/editly](https://github.com/mifi/editly)** — Slick, declarative command line video editing & API
   - license `MIT` · TypeScript · updated 2025-05-12 (occasional) · install medium · gpu `optional` · browser no · offline yes · production **conditional**
@@ -1048,6 +1088,10 @@ Every record was fetched from the GitHub API (`gh api`) and assessed for license
   - license `Apache-2.0` · C++ · updated 2026-12-09 (active) · install medium · gpu `none` · browser no · offline yes · production **yes**
   - integration: Use OTIO as the canonical timeline interchange/serialization format for Kaleido project files.
   - audit: Industry standard (Academy Software Foundation); ideal backbone for timeline model.
+- **[react-timeline-editor](https://github.com/xzdarcy/react-timeline-editor)** — React component for building timeline animations — rows, draggable clips, time scale.
+  - license `MIT` · TypeScript · updated 2026-12-06 (active) · install low · gpu `none` · browser yes · offline yes · production **conditional**
+  - integration: evaluated — not adopted; our multi-track timeline already ships snapping, trimming, touch gestures and undo with tests
+  - audit: Good starter component but lacks edge-trim handles, snapping, per-track locking/muting, pinch zoom and the model/ops separation our Timeline.tsx has (39 tests).
 
 ### Typography / open-license fonts (2)
 
@@ -1103,7 +1147,7 @@ Every record was fetched from the GitHub API (`gh api`) and assessed for license
   - integration: Candidate Go library/CLI for generic video URL downloads where yt-dlp is too heavy.
   - audit: MIT and solid stars; updates occasional (last push 2026-03).
 
-### Video editors (desktop/CLI) (4)
+### Video editors (desktop/CLI) (6)
 
 - **[mifi/lossless-cut](https://github.com/mifi/lossless-cut)** — The swiss army knife of lossless video/audio editing
   - license `GPL-2.0` · TypeScript · updated 2026-12-09 (active) · install low · gpu `none` · browser no · offline yes · production **conditional**
@@ -1113,10 +1157,18 @@ Every record was fetched from the GitHub API (`gh api`) and assessed for license
   - license `GPL-3.0` · C++ · updated 2026-12-09 (active) · install medium · gpu `optional` · browser no · offline yes · production **conditional**
   - integration: Do not link; study MLT/FFmpeg filter usage and optionally shell out to shotcut/mlt CLI for reference rendering.
   - audit: Healthy active upstream; strong candidate as UX/feature reference only due to GPL.
+- **[MoviePy](https://github.com/Zulko/moviepy)** — Python video editing library (clips, concatenation, effects, titles) driving FFmpeg under the hood.
+  - license `MIT` · Python · updated 2026-08-26 (occasional) · install medium · gpu `none` · browser no · offline yes · production **conditional**
+  - integration: backend reference only
+  - audit: Canonical Python editing API; useful as the shape of future optional-backend endpoints. Actual encoding still happens in FFmpeg, so any server integration mirrors this design.
 - **[OpenShot/openshot-qt](https://github.com/OpenShot/openshot-qt)** — OpenShot Video Editor - award-winning free and open-source video editor for Linux, Mac, and Windows
   - license `NOASSERTION` · Python · updated 2026-12-10 (active) · install medium · gpu `optional` · browser no · offline yes · production **conditional**
   - integration: Reference for Python+FFmpeg timeline rendering patterns; do not import GPL code.
   - audit: Active, but license field ambiguous (NOASSERTION) - flagged for license audit.
+- **[auto-editor](https://github.com/WyattBlue/auto-editor)** — Automatically removes silent segments from footage ('effort free video editing') — the reference tool for silence-based cutting.
+  - license `Unlicense` · Nim · updated 2026-12-08 (active) · install medium · gpu `none` · browser no · offline yes · production **yes**
+  - integration: algorithm influence only — original TypeScript reimplementation
+  - audit: Validates our approach: threshold-based silence removal is the established open technique. Our editor/autoedit/analyze.ts implements the concept independently (RMS windows at -45 dBFS) with no code copied.
 - **[KDE/kdenlive](https://github.com/KDE/kdenlive)** — Free and open source video editor, based on MLT Framework and KDE Frameworks
   - license `GPL-3.0` · C++ · updated 2026-12-10 (active) · install high · gpu `optional` · browser no · offline yes · production **conditional**
   - integration: Architecture reference for proxy/workflow editing; ship as separate process only if ever bundled.
@@ -1268,12 +1320,20 @@ Every record was fetched from the GitHub API (`gh api`) and assessed for license
   - integration: npm/CDN module for client-side trim/transcode/thumbnail before upload; keep heavy jobs on server FFmpeg.
   - audit: Pushed 2026-09-29 (occasional). Multi-thread variant needs COOP/COEP on your whole origin - plan headers early.
 
-### WebCodecs editing libraries (1)
+### WebCodecs editing libraries (3)
 
 - **[WebAV-Tech/WebAV](https://github.com/WebAV-Tech/WebAV)** — Web-based video editing SDK built on WebCodecs (demux, decode, compose, encode in browser).
   - license `MIT` · TypeScript · updated 2026-01-10 (occasional) · install medium · gpu `optional` · browser yes · offline yes · production **conditional**
   - integration: Core of the in-browser editing/preview pipeline; pair with WebAV's muxers for export.
   - audit: Occasional activity (last push 2026-01). Requires Chromium-class browser with WebCodecs; Firefox/Safari support partial - feature-detect.
+- **[mp4-muxer](https://github.com/vanilagy/mp4-muxer)** — Pure-TypeScript MP4 multiplexer for the WebCodecs API — fast, non-realtime MP4 writing in the browser.
+  - license `MIT` · TypeScript · updated 2025-09-21 (stale) · install low · gpu `none` · browser yes · offline yes · production **yes**
+  - integration: evaluated for a future WebCodecs fast-export path; MediaRecorder MP4 capability detection shipped instead
+  - audit: Would enable faster-than-realtime MP4 export, but only with a hand-written AAC/PCM audio mixing pipeline (our current export gets audio free via MediaStream). Kept as a documented next step rather than a risky half-finished path.
+- **[webm-muxer](https://github.com/vanilagy/webm-muxer)** — Pure-TypeScript WebM (Matroska) multiplexer for WebCodecs output — counterpart to mp4-muxer.
+  - license `MIT` · TypeScript · updated 2025-07-03 (stale) · install low · gpu `none` · browser yes · offline yes · production **yes**
+  - integration: evaluated — current export already produces WebM via MediaRecorder
+  - audit: Only valuable together with a WebCodecs encoder; MediaRecorder already covers WebM with system audio, so no change was justified.
 
 ### WebGPU inference (1)
 

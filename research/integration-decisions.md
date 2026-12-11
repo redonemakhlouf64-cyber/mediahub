@@ -1,6 +1,6 @@
 # Integration Decisions
 
-How each of the **192 audited repositories** maps into Kaleido Studio. Every decision below was made from the audit records in `research/repository-directory.json`, the license verdicts in `research/repository-license-audit.json`, and the risk analysis in `research/repository-security-audit.md`. The product ships as **MIT**; nothing copyleft, unlicensed, or non-commercial is ever vendored.
+How each of the **204 audited repositories** maps into Kaleido Studio. Every decision below was made from the audit records in `research/repository-directory.json`, the license verdicts in `research/repository-license-audit.json`, and the risk analysis in `research/repository-security-audit.md`. The product ships as **MIT**; nothing copyleft, unlicensed, or non-commercial is ever vendored.
 
 ## Decision classes
 
@@ -70,3 +70,21 @@ How each of the **192 audited repositories** maps into Kaleido Studio. Every dec
 1. User installs FFmpeg (pinned major version) → `transcode-service`, `editor-trim-lossless`, `ffmpeg-service` tools flip from `REQUIRES_BACKEND` to usable.
 2. User runs `backend/` FastAPI locally → provider resolution (`resolve` API), rate-limited, SSRF-guarded.
 3. Model serving (`Model Serving`, `Model Registry`): ONNX Runtime Web for CPU-capable models first (browserCapable subset in the model catalog), then local GPU backends — each gated behind explicit user action, with license verdicts from the audit enforced at bundling time.
+
+## Round-2 decisions — video-editing research batch (2026-12-10, +13 verified repos)
+
+Full comparison: [`research/video-editing-comparison.md`](video-editing-comparison.md).
+
+### Integrated
+- **`Generate My Video` auto-editing engine** (`frontend/src/editor/autoedit/`) — original TypeScript: histogram scene detection, RMS silence removal, onset-flux beat grid, seeded deterministic sequencing, 10 presets. Concepts validated against **auto-editor (Unlicense)** and **PySceneDetect (MIT)**; **zero third-party code copied**.
+- **MP4 export via `MediaRecorder.isTypeSupported` capability detection** — chose detection over vendoring **mp4-muxer / webm-muxer** (both stale; would force a hand-written AAC/PCM mixing pipeline). Documented as the future WebCodecs fast-export path instead.
+- **In-browser WebGL chroma key** for Background Studio (original shader; approach reviewed against `gl-chromakey`).
+
+### Evaluated, not adopted (with reasons)
+- **Remotion** — source-available license, paid company tier → blocked (see rejected-repositories §9).
+- **OpenCut (MIT, 100k★)** — UX benchmark; our Vite+HashRouter stack stays original and fully static.
+- **react-timeline-editor (MIT, active)** — our timeline already exceeds it (snapping, edge-trim, touch pinch-zoom, lock/mute, undo; 39 tests).
+- **whisper.cpp / Piper / Coqui TTS** — backend roadmap for STT/TTS; frontend keeps honest `REQUIRES_BACKEND` states.
+- **SAM 2 (Apache-2.0)** — GPU-only segmentation → backend roadmap, never faked.
+- **Fabric.js (MIT)** — right engine for the future layered canvas designer; scoped milestone, not a silent gap.
+- **ffmpeg.wasm** — ~30 MB payload + COOP/COEP isolation headers incompatible with simple static hosting → rejected (reconfirmed).
