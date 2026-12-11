@@ -50,7 +50,8 @@ Lint was newly set up this mission (flat config, `eslint.config.js`); every erro
 
 ## 5. Deploy & verification
 
-- **GitHub**: `main` pushed — **15 commits** since audit baseline `2472e67`; final code commit `56d3725` (this report lands in a following docs-only commit).
+- **GitHub**: `main` pushed — **18 commits** since audit baseline `2472e67`; final code commit `c126576` (this report lands in a following docs-only commit).
+- **GitHub Actions CI**: **green** on `c126576` — frontend (typecheck + lint +573 tests + build)53s, backend (pyflakes +42 tests)22s, research-integrity6s. The research gate had been **red since before this mission** (it validated `research/_fragments/`, which is gitignored by design); fixed in `c126576` by schema-validating the committed `repository-directory.json` when fragments are absent — verified to still fail (exit2) on corrupted data.
 - **Netlify production**: **live and `ready`** — deploy `6b1c23c682c96cc7f0f11b3f`, `context: production`, branch `main`, published 2026-12-11 (three production publishes total during QA: `6b1c18680a2c4ff539ab7282` → `6b1c1ca41f15a6236c7d1e11` → `6b1c1f0adf71cfbc87ffa594` → `6b1c23c682c96cc7f0f11b3f`).
   - Deploy path that worked: the Netlify MCP's zip flow **with a minimal zip** (repo root `netlify.toml` + `frontend/` source only, ~516KB). The full-repo zip (51MB `backend/.venv` included, ~2.3MB compressed) failed with HTTP500 twice — upload size was the blocker. A stray `deploy-*.zip` the first attempt left behind got swept into commit `bc354c4` and was removed in `3a39c0f`.
   - An Agent Runner run (`6b1c162ddf0d5086e9017543`) synced the workspace and produced a ready deploy-preview, but its environment forbids production publish — production was published via the zip flow instead. Netlify's GitHub integration is not connected to the repo (pushes to `main` do not trigger builds), so no push-based deploy exists.
@@ -69,7 +70,9 @@ Lint was newly set up this mission (flat config, `eslint.config.js`); every erro
 
 ## 7. Final state
 
-- **Code**: `main` = `56d3725` on `github.com/redonemakhlouf64-cyber/mediahub` (15 commits since the audit baseline; this report committed on top, SHA delivered with the report).
+- **Code**: `main` = `c126576` on `github.com/redonemakhlouf64-cyber/mediahub` (18 commits since the audit baseline; this report committed on top, SHA delivered with the report).
+- **CI**: GitHub Actions green (frontend / backend / research-integrity).
 - **Netlify**: project `mediahub-ib1e`, production deploy `6b1c23c682c96cc7f0f11b3f` — **ready** · https://mediahub-ib1e.netlify.app/
 - **QA gates**: tsc clean · ESLint 0 errors · pyflakes clean · vitest **573/573** · pytest **42/42** · vite production build ✓
 - **Verification**: 7-viewport live screenshot matrix (320–1024) + mobile/desktop editor + live RTL capture, all green.
+- **Docs/reports in sync**: README, FEATURES.md, ARCHITECTURE.md updated for this mission; `reports/qa-results.json` and `reports/feature-status.json` regenerated from live gates (background-studio status flip reflected: usable_in_browser_build 35).
