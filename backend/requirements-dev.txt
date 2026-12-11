@@ -1,0 +1,2 @@
+# Development/QA tools (backend)
+pyflakes>=4.1  # lint: .venv/bin/pyflakes app tests
