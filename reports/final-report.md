@@ -28,7 +28,7 @@ Commit `afd3f36` — FastAPI:
 
 ## 3. i18n & RTL (commit `06a58d9`, `bc354c4`)
 
-- 121-key EN/AR dictionary (`src/i18n/index.ts`): nav, shell chrome, status + category labels, common actions, page heads, editor topbar, auto-edit wizard.
+- 141-key EN/AR dictionary (`src/i18n/index.ts`, both languages in lockstep): nav, shell chrome, status + category labels, common actions, page heads, section titles, card labels, editor topbar, auto-edit wizard.
 - `t()` with `{placeholder}` interpolation; missing keys render the key (never blank); `useT()` via `useSyncExternalStore`; persisted in `localStorage`.
 - Switching sets `<html lang>` and `<html dir>` — Arabic flips the whole document to RTL.
 - `/?lang=ar|en` deep link opens the site directly in a given language (persisted).
@@ -50,14 +50,14 @@ Lint was newly set up this mission (flat config, `eslint.config.js`); every erro
 
 ## 5. Deploy & verification
 
-- **GitHub**: `main` pushed (12 commits since audit baseline `2472e67`; final SHA in §7).
-- **Netlify production**: deployed and `ready` on `context: production`, branch `main`.
-  - Deploy path that worked: the Netlify MCP's zip flow **with a minimal zip** (repo root `netlify.toml` + `frontend/` source only). The full-repo zip (51MB `backend/.venv` included) failed with HTTP500 twice — the upload/size limit was the blocker, and a stray `deploy-*.zip` that the first attempt left behind got swept into commit `bc354c4` and was removed in `3a39c0f`.
-  - An Agent Runner run (`6b1c162ddf0d5086e9017543`) synced the workspace to `bc354c4` and produced a ready deploy-preview, but its environment forbids production publish — production was published via the zip flow instead.
-- **Live verification** (`https://mediahub-ib1e.netlify.app/` → HTTP200, `index.html` references the freshly built `assets/index-BvWhKRoF.js` — old production served `index-D3bvMH-q.js`).
-- **Viewport screenshots of the live site** (browser render at each width, no horizontal overflow observed, touch-sized controls, hero/CTA/grid all responsive):
+- **GitHub**: `main` pushed — **15 commits** since audit baseline `2472e67`; final code commit `56d3725` (this report lands in a following docs-only commit).
+- **Netlify production**: **live and `ready`** — deploy `6b1c23c682c96cc7f0f11b3f`, `context: production`, branch `main`, published 2026-12-11 (three production publishes total during QA: `6b1c18680a2c4ff539ab7282` → `6b1c1ca41f15a6236c7d1e11` → `6b1c1f0adf71cfbc87ffa594` → `6b1c23c682c96cc7f0f11b3f`).
+  - Deploy path that worked: the Netlify MCP's zip flow **with a minimal zip** (repo root `netlify.toml` + `frontend/` source only, ~516KB). The full-repo zip (51MB `backend/.venv` included, ~2.3MB compressed) failed with HTTP500 twice — upload size was the blocker. A stray `deploy-*.zip` the first attempt left behind got swept into commit `bc354c4` and was removed in `3a39c0f`.
+  - An Agent Runner run (`6b1c162ddf0d5086e9017543`) synced the workspace and produced a ready deploy-preview, but its environment forbids production publish — production was published via the zip flow instead. Netlify's GitHub integration is not connected to the repo (pushes to `main` do not trigger builds), so no push-based deploy exists.
+- **Live verification** (`https://mediahub-ib1e.netlify.app/` → HTTP200; `index.html` references `assets/index-8LAfresT.js` — the final build; the old production served `index-D3bvMH-q.js`).
+- **Viewport screenshots of the live site** (browser render at each width; no horizontal overflow observed, touch-sized controls, hero/CTA/grid all responsive):
   `320` ✓ · `360` ✓ · `375` ✓ · `390` ✓ (home **and** mobile video editor) · `430` ✓ · `768` ✓ (tablet → hamburger shell) · `1024` ✓ (desktop home **and** full desktop editor workspace with sidebar).
-- **RTL**: verified by committed tests (document `dir` flips, Arabic nav labels, dictionary contract) **and** live screenshots of `https://mediahub-ib1e.netlify.app/?lang=ar` (new `?lang=ar|en` deep link, commit `ea72b5d`). The first live RTL capture exposed a real bug — the closed mobile drawer used a physical `translateX(-100%)`, which pulled it into view once the grid slot flipped to the right edge; fixed with `html[dir=rtl]` overrides + `border-inline-end` (commit `0c4bf06`) and re-verified.
+- **RTL**: verified by committed tests (document `dir` flips, Arabic nav labels, dictionary contract) **and** live screenshots of `https://mediahub-ib1e.netlify.app/?lang=ar` (new `?lang=ar|en` deep link, commit `ea72b5d`). The first live RTL capture exposed a real bug — the closed mobile drawer used a physical `translateX(-100%)`, which pulled it into view once the grid slot flipped to the right edge; fixed with `html[dir=rtl]` overrides + `border-inline-end` (commit `0c4bf06`). Final capture shows the drawer correctly closed and the shell fully Arabic (section titles, CTAs, buttons — commit `56d3725`).
 
 ## 6. Honest limitations
 
@@ -66,3 +66,10 @@ Lint was newly set up this mission (flat config, `eslint.config.js`); every erro
 - Chroma key runs in-browser (WebGL) with an honest fallback when WebGL is unavailable; AI matting stays backend-only.
 - Backend jobs are in-memory (lost on backend restart) — honest by design for an optional local service; no fake persistence claims.
 - Lint warnings (53) are pre-existing React-compiler advisory patterns, deliberately non-gating.
+
+## 7. Final state
+
+- **Code**: `main` = `56d3725` on `github.com/redonemakhlouf64-cyber/mediahub` (15 commits since the audit baseline; this report committed on top, SHA delivered with the report).
+- **Netlify**: project `mediahub-ib1e`, production deploy `6b1c23c682c96cc7f0f11b3f` — **ready** · https://mediahub-ib1e.netlify.app/
+- **QA gates**: tsc clean · ESLint 0 errors · pyflakes clean · vitest **573/573** · pytest **42/42** · vite production build ✓
+- **Verification**: 7-viewport live screenshot matrix (320–1024) + mobile/desktop editor + live RTL capture, all green.
