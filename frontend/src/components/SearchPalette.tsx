@@ -14,14 +14,18 @@ interface Entry {
   iconName: string;
 }
 
-const STATIC: Entry[] = [
-  { id: "nav-home", label: "Go to Home", hint: "Page", route: "/", group: "Navigation", iconName: "Home" },
-  { id: "nav-queue", label: "Open Processing Queue", hint: "Page", route: "/queue", group: "Navigation", iconName: "ListTodo" },
-  { id: "nav-settings", label: "Open Settings", hint: "Page", route: "/settings", group: "Navigation", iconName: "Settings" },
-  { id: "nav-history", label: "Open History", hint: "Page", route: "/history", group: "Navigation", iconName: "History" },
-  { id: "nav-fav", label: "Open Favorites", hint: "Page", route: "/favorites", group: "Navigation", iconName: "Star" },
-  { id: "nav-help", label: "Open Help & About", hint: "Page", route: "/help", group: "Navigation", iconName: "HelpCircle" },
-];
+function buildStatic(t: ReturnType<typeof useT>): Entry[] {
+  const page = t("layout.page");
+  const group = "Navigation";
+  return [
+    { id: "nav-home", label: `${t("layout.go-to")} ${t("nav.home")}`, hint: page, route: "/", group, iconName: "Home" },
+    { id: "nav-queue", label: `${t("layout.open")} ${t("nav.queue")}`, hint: page, route: "/queue", group, iconName: "ListTodo" },
+    { id: "nav-settings", label: `${t("layout.open")} ${t("nav.settings")}`, hint: page, route: "/settings", group, iconName: "Settings" },
+    { id: "nav-history", label: `${t("layout.open")} ${t("nav.history")}`, hint: page, route: "/history", group, iconName: "History" },
+    { id: "nav-fav", label: `${t("layout.open")} ${t("nav.favorites")}`, hint: page, route: "/favorites", group, iconName: "Star" },
+    { id: "nav-help", label: `${t("layout.open")} ${t("nav.help")}`, hint: page, route: "/help", group, iconName: "HelpCircle" },
+  ];
+}
 
 export function SearchPalette({ onClose }: { onClose: () => void }) {
   const t = useT();
@@ -39,7 +43,7 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
       group: "Tools",
       iconName: tool.icon,
     }));
-    const pool = [...tools, ...STATIC];
+    const pool = [...tools, ...buildStatic(t)];
     const needle = q.trim().toLowerCase();
     if (!needle) return pool.slice(0, 12);
     return pool

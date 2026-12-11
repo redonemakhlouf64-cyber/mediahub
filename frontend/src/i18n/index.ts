@@ -63,6 +63,9 @@ const EN: Record<string, string> = {
   "layout.theme-to-dark": "Switch to dark theme",
   "layout.language": "Switch language",
   "layout.brand": "Studio",
+  "layout.go-to": "Go to",
+  "layout.open": "Open",
+  "layout.page": "Page",
 
   // ---- implementation status
   "status.implemented": "Implemented",
@@ -201,6 +204,9 @@ const AR: Record<string, string> = {
   "layout.theme-to-dark": "التبديل إلى المظهر الداكن",
   "layout.language": "تغيير اللغة",
   "layout.brand": "استوديو",
+  "layout.go-to": "اذهب إلى",
+  "layout.open": "فتح",
+  "layout.page": "صفحة",
 
   // ---- implementation status
   "status.implemented": "مُنفَّذ",
