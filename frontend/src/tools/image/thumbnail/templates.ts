@@ -414,3 +414,114 @@ export function resolveScene(template: Template, o: SceneOptions): Scene {
   }
   return scene;
 }
+
+/* ---------------------------------------------------- Design Studio recipes */
+
+/**
+ * One-click design recipe: a size + layout + copy + palette combination the
+ * Design Studio gallery offers. Validated against EXPORT_SIZES/TEMPLATES by
+ * tests, so a gallery card can never point at a missing preset.
+ */
+export interface ThumbnailRecipe {
+  id: string;
+  name: string;
+  hint: string;
+  sizeId: string;
+  templateId: string;
+  title: string;
+  subtitle: string;
+  shapeColor: string;
+  gradTo: string;
+}
+
+/** Gallery presets — every field maps onto real Thumbnail Maker state. */
+export const RECIPES: readonly ThumbnailRecipe[] = [
+  {
+    id: "yt-thumb",
+    name: "YouTube thumbnail",
+    hint: "Loud headline over a full-bleed image",
+    sizeId: "1280x720",
+    templateId: "bold-left",
+    title: "My Thumbnail",
+    subtitle: "Kaleido Studio",
+    shapeColor: "#ff3b5c",
+    gradTo: "#000000",
+  },
+  {
+    id: "yt-title",
+    name: "Episode title card",
+    hint: "Centered bar for series branding",
+    sizeId: "1280x720",
+    templateId: "centered-bar",
+    title: "Big Headline",
+    subtitle: "Episode 01",
+    shapeColor: "#7c5cff",
+    gradTo: "#101828",
+  },
+  {
+    id: "fhd-opener",
+    name: "Full HD opener",
+    hint: "Bottom fade headline for video intros",
+    sizeId: "1920x1080",
+    templateId: "bottom-gradient",
+    title: "Welcome",
+    subtitle: "Kaleido Studio",
+    shapeColor: "#00d4aa",
+    gradTo: "#000000",
+  },
+  {
+    id: "fhd-side",
+    name: "Presentation cover",
+    hint: "Side panel for decks and walkthroughs",
+    sizeId: "1920x1080",
+    templateId: "side-panel",
+    title: "Product Tour",
+    subtitle: "New features",
+    shapeColor: "#ffb020",
+    gradTo: "#101828",
+  },
+  {
+    id: "ig-post",
+    name: "Instagram post",
+    hint: "Square feed post with centered title",
+    sizeId: "1080x1080",
+    templateId: "centered-bar",
+    title: "Square Post",
+    subtitle: "@kaleido",
+    shapeColor: "#ff6b35",
+    gradTo: "#000000",
+  },
+  {
+    id: "ig-quote",
+    name: "Quote card",
+    hint: "Square card with a bottom headline",
+    sizeId: "1080x1080",
+    templateId: "bottom-gradient",
+    title: "Daily Quote",
+    subtitle: "Stay curious",
+    shapeColor: "#7c5cff",
+    gradTo: "#1a1030",
+  },
+  {
+    id: "story-cover",
+    name: "Story cover",
+    hint: "Vertical cover for Stories and Reels",
+    sizeId: "1080x1920",
+    templateId: "bold-left",
+    title: "Story Cover",
+    subtitle: "New episode",
+    shapeColor: "#ff3b5c",
+    gradTo: "#000000",
+  },
+  {
+    id: "story-sale",
+    name: "Story announcement",
+    hint: "Vertical promo with a side panel",
+    sizeId: "1080x1920",
+    templateId: "side-panel",
+    title: "Sale Alert",
+    subtitle: "This weekend",
+    shapeColor: "#00d4aa",
+    gradTo: "#101828",
+  },
+] as const;

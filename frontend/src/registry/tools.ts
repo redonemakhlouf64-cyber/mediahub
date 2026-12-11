@@ -100,7 +100,7 @@ export const TOOLS: Tool[] = [
     runtime: "browser",
     gpuUseful: false,
     statusNote:
-      "This workspace aggregates the implemented design tools: typography animation studio (86 presets, CSS + PNG export), thumbnail maker (4 templates, exact canvas sizes), sticker maker (manual cutout tools) and color palette extraction. The layered canvas designer itself is not yet available; AI-generated assets require the optional backend.",
+      "This workspace aggregates the implemented design tools: a template gallery (8 recipes across all 4 export sizes, live previews rendered by the real thumbnail engine, one-click apply) plus typography animation studio (86 presets, CSS + PNG export), thumbnail maker (4 layouts, exact canvas sizes), sticker maker (manual cutout tools) and color palette extraction. The layered canvas designer itself is not yet available; AI-generated assets require the optional backend.",
     keywords: ["design", "poster", "thumbnail", "banner", "canvas", "layers"],
     group: "studio",
   },

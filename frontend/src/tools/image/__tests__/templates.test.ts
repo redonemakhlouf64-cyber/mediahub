@@ -3,6 +3,7 @@ import {
   TEMPLATES,
   EXPORT_SIZES,
   FONT_STACKS,
+  RECIPES,
   resolveScene,
   type ElementKind,
   type SceneOptions,
@@ -190,5 +191,49 @@ describe("resolveScene", () => {
   it("rejects non-positive canvas sizes", () => {
     expect(() => resolveScene(boldLeft, baseOpts({ width: 0 }))).toThrow(/positive/);
     expect(() => resolveScene(boldLeft, baseOpts({ height: -5 }))).toThrow(/positive/);
+  });
+});
+
+describe("Design Studio recipes (gallery presets)", () => {
+  it("every recipe references a real size, template and valid colours", () => {
+    const sizeIds = new Set(EXPORT_SIZES.map((s) => s.id));
+    const templateIds = new Set(TEMPLATES.map((t) => t.id));
+    expect(RECIPES.length).toBeGreaterThanOrEqual(8);
+    for (const r of RECIPES) {
+      expect(sizeIds.has(r.sizeId), `${r.id} → size ${r.sizeId}`).toBe(true);
+      expect(templateIds.has(r.templateId), `${r.id} → template ${r.templateId}`).toBe(true);
+      expect(r.name.trim()).not.toBe("");
+      expect(r.title.trim()).not.toBe("");
+      expect(r.subtitle.trim()).not.toBe("");
+      expect(r.shapeColor).toMatch(/^#[0-9a-f]{6}$/i);
+      expect(r.gradTo).toMatch(/^#[0-9a-f]{6}$/i);
+    }
+  });
+
+  it("ids are unique and every export size is covered", () => {
+    expect(new Set(RECIPES.map((r) => r.id)).size).toBe(RECIPES.length);
+    const covered = new Set(RECIPES.map((r) => r.sizeId));
+    for (const s of EXPORT_SIZES) {
+      expect(covered.has(s.id), `size ${s.id} covered`).toBe(true);
+    }
+  });
+
+  it("recipes resolve into drawable scenes at their exact target size", () => {
+    for (const r of RECIPES) {
+      const template = TEMPLATES.find((t) => t.id === r.templateId)!;
+      const size = EXPORT_SIZES.find((s) => s.id === r.sizeId)!;
+      const scene = resolveScene(template, {
+        ...baseOpts(),
+        width: size.width,
+        height: size.height,
+        title: r.title,
+        subtitle: r.subtitle,
+        gradientTo: r.gradTo,
+        shapeColor: r.shapeColor,
+      });
+      expect(scene.width, r.id).toBe(size.width);
+      expect(scene.height, r.id).toBe(size.height);
+      expect(scene.texts.length, `${r.id} draws text`).toBeGreaterThan(0);
+    }
   });
 });

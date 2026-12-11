@@ -6,6 +6,7 @@ import {
   TEMPLATES,
   resolveScene,
   type SceneOptions,
+  type ThumbnailRecipe,
 } from "./templates";
 import { renderScene } from "./render";
 import {
@@ -44,8 +45,11 @@ function withAlpha(hex: string, alpha: number): string {
  * Thumbnail Maker — 4 template layouts resolved by pure geometry
  * (`resolveScene`) and drawn by `renderScene`, exported at exact target
  * sizes (1280×720, 1920×1080, 1080×1080, 1080×1920) through the job queue.
+ *
+ * `intent` lets the Design Studio gallery apply a one-click recipe (size +
+ * layout + copy + palette); standalone use passes nothing.
  */
-export function ThumbnailMaker() {
+export function ThumbnailMaker({ intent }: { intent?: ThumbnailRecipe | null } = {}) {
   const { picked, add, remove } = usePickedFiles();
   const active = picked[0] ?? null;
 
@@ -78,6 +82,21 @@ export function ThumbnailMaker() {
   const size = EXPORT_SIZES.find((s) => s.id === sizeId) ?? EXPORT_SIZES[0];
   const font = FONT_STACKS.find((f) => f.id === fontId) ?? FONT_STACKS[0];
   const lossy = format !== "image/png";
+
+  /* ------------------------------------------------ gallery recipe apply */
+
+  useEffect(() => {
+    if (!intent) return;
+    if (EXPORT_SIZES.some((s) => s.id === intent.sizeId)) setSizeId(intent.sizeId);
+    if (TEMPLATES.some((t) => t.id === intent.templateId)) setTemplateId(intent.templateId);
+    setTitle(intent.title);
+    setSubtitle(intent.subtitle);
+    setShapeColor(intent.shapeColor);
+    setGradTo(intent.gradTo);
+    setGradToAlpha(0.88);
+    setError(null);
+    setTick((t) => t + 1);
+  }, [intent]);
 
   /* ------------------------------------------------------ base image */
 
