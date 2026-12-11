@@ -360,7 +360,7 @@ function applyMask(s: Scaffold, mask: number): void {
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
       if (isFunction[y][x]) continue;
-      let invert = false;
+      let invert: boolean;
       switch (mask) {
         case 0:
           invert = (x + y) % 2 === 0;

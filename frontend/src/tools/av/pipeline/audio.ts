@@ -25,6 +25,7 @@ export async function decodeAudioFile(file: File): Promise<AudioBuffer> {
     if (e instanceof Error && e.message !== "aborted") {
       throw new Error(
         `Could not decode “${file.name}” — the format is not supported by this browser (${file.type || "unknown type"}).`,
+        { cause: e },
       );
     }
     throw e;

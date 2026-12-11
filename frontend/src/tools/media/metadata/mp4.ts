@@ -280,7 +280,7 @@ function parseTrak(
       const stsd = first(readBoxes(b, stbl.payload, stbl.end, notes, 5), "stsd");
       if (stsd) {
         const entryCount = readU32BE(b, stsd.payload + 4);
-        let pos = stsd.payload + 8;
+        const pos = stsd.payload + 8;
         if (entryCount === undefined || entryCount < 1) {
           notes.push("stsd has no sample entries.");
         } else {

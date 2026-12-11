@@ -82,7 +82,6 @@ export function parseJpeg(bytes: Uint8Array): JpegMetadata {
     }
     if (marker === 0xd9) {
       meta.segments.push({ marker: "EOI", offset: markerPos, length: 0 });
-      pos = markerPos + 2;
       break;
     }
     if (marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {

@@ -82,6 +82,7 @@ export function expandPattern(pattern: string, meta: RenameMeta, index: number):
 /** Make a string safe as a filename part on Windows/macOS/Linux. */
 export function sanitizeRenamePart(value: string): string {
   const cleaned = value
+    // eslint-disable-next-line no-control-regex -- control chars are illegal in filenames/text
     .replace(/[\u0000-\u001f\u007f]/g, "")
     .replace(/[<>:"/\\|?*]/g, "_")
     .replace(/\s+/g, " ")

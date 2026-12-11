@@ -139,7 +139,7 @@ export async function loadLocalFontFile(file: File): Promise<string> {
   } catch (e) {
     URL.revokeObjectURL(url);
     const msg = e instanceof Error ? e.message : String(e);
-    throw new Error(`Could not load “${file.name}” as a font: ${msg}`);
+    throw new Error(`Could not load “${file.name}” as a font: ${msg}`, { cause: e });
   }
   return family;
 }

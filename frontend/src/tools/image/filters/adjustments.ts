@@ -216,7 +216,7 @@ export function boxBlur(
 ): Uint8ClampedArray {
   const r = Math.max(0, Math.round(radius));
   if (r === 0 || width <= 0 || height <= 0) return copyWithAlpha(src);
-  let buf = copyWithAlpha(src);
+  const buf = copyWithAlpha(src);
   const tmp = new Uint8ClampedArray(buf.length);
   const wInBox = 2 * r + 1;
 

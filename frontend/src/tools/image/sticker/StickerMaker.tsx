@@ -161,7 +161,7 @@ export function StickerMaker() {
     return () => {
       alive = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [active]);
 
   /* -------------------------------------------------------- pointer tools */

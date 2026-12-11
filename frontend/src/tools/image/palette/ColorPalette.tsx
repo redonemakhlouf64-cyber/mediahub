@@ -129,7 +129,7 @@ export function ColorPalette() {
       (s) => `${s.hex}  rgb(${s.r}, ${s.g}, ${s.b})  ${((s.count / total(swatches)) * 100).toFixed(1)}%`,
     );
     return `Kaleido Studio palette (${swatches.length} colors, ${method})\n${lines.join("\n")}\n`;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+     
   }, [swatches, method]);
 
   function total(sw: Swatch[]): number {

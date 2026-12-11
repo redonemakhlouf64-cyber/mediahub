@@ -415,7 +415,7 @@ describe("tracks", () => {
   });
 
   it("adds and removes tracks (never below one)", () => {
-    let p = freshProject();
+    const p = freshProject();
     const added = addTrack(p, "overlay", "Extra");
     expect(added.project.tracks).toHaveLength(5);
     expect(added.project.tracks[added.project.tracks.length - 1].name).toBe("Extra");

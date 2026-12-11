@@ -150,7 +150,6 @@ export function parsePng(bytes: Uint8Array): PngMetadata {
         break;
       }
       case "IEND":
-        pos = bytes.length; // done
         break;
       default:
         break;
@@ -159,7 +158,6 @@ export function parsePng(bytes: Uint8Array): PngMetadata {
     if (type === "IEND") break;
     if (dataStart + length + 4 <= bytes.length) pos = dataStart + length + 4;
     else {
-      pos = bytes.length; // truncated tail
       break;
     }
   }

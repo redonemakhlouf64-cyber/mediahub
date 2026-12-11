@@ -26,6 +26,7 @@ export function kindOf(mime: string): MediaFile["kind"] {
 export function safeFilename(name: string): string {
   const base = name.split(/[\\/]/).pop() ?? "file";
   const cleaned = base
+    // eslint-disable-next-line no-control-regex -- control chars are illegal in filenames/text
     .replace(/[\u0000-\u001f\u007f]/g, "")
     .replace(/^\.+/, "")
     .replace(/[<>:"|?*]/g, "_")

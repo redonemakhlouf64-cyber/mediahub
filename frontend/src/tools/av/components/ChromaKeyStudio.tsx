@@ -228,7 +228,7 @@ export function ChromaKeyStudio() {
     }
     const canvas = canvasRef.current;
     if (!canvas) return;
-    let gl: WebGLRenderingContext | null = null;
+    let gl: WebGLRenderingContext | null;
     try {
       gl = canvas.getContext("webgl", {
         alpha: true,

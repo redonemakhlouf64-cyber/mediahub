@@ -347,7 +347,8 @@ export function VideoEditorApp() {
       const key = e.key.toLowerCase();
       if (mod && key === "z") {
         e.preventDefault();
-        e.shiftKey ? doRedo() : doUndo();
+        if (e.shiftKey) doRedo();
+        else doUndo();
         return;
       }
       if (mod && key === "y") {
