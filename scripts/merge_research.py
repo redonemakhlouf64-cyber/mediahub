@@ -7,7 +7,11 @@ writes:
 
   research/repository-directory.json   (machine-readable)
   research/repository-directory.md     (human-readable)
-  reports/repository-audit.json        (summary counts for reports/)
+  reports/repository-audit.json        (summary counts for reports/
+
+Working fragments are gitignored (merged outputs are committed), so when no
+fragments are present — e.g. on CI — the script validates the committed
+repository-directory.json against the same schema instead of failing.
 
 Usage:  python3 scripts/merge_research.py
 """
@@ -44,14 +48,44 @@ VALID_GPU = {"none", "optional", "required"}
 VALID_PROD = {"yes", "conditional", "no"}
 
 
-def load_records() -> tuple[list[dict], list[str]]:
+def validate_record(rec: dict, where: str) -> tuple[list[str], bool]:
+    """Validate one record. Returns (errors, include_in_output).
+
+    include is False only when required keys are missing (the record cannot
+    be used downstream); other errors are reported but keep the record.
+    """
+    if not isinstance(rec, dict):
+        return [f"{where}: record must be an object"], False
+    missing = REQUIRED_KEYS - set(rec)
+    if missing:
+        return [f"{where} ({rec.get('name', '?')}): missing keys {sorted(missing)}"], False
+    errors: list[str] = []
+    for k in BOOL_KEYS:
+        if not isinstance(rec[k], bool):
+            errors.append(f"{where} ({rec['name']}): {k} must be bool")
+    if rec["releaseActivity"] not in VALID_ACTIVITY:
+        errors.append(f"{where} ({rec['name']}): bad releaseActivity")
+    if rec["installComplexity"] not in VALID_COMPLEXITY:
+        errors.append(f"{where} ({rec['name']}): bad installComplexity")
+    if rec["gpu"] not in VALID_GPU:
+        errors.append(f"{where} ({rec['name']}): bad gpu")
+    if rec["suitableForProduction"] not in VALID_PROD:
+        errors.append(f"{where} ({rec['name']}): bad suitableForProduction")
+    if not isinstance(rec["stars"], int) or not isinstance(rec["forks"], int):
+        errors.append(f"{where} ({rec['name']}): stars/forks must be int")
+    if not str(rec["url"]).startswith("https://github.com/"):
+        errors.append(f"{where} ({rec['name']}): url must be a GitHub URL")
+    return errors, True
+
+
+def load_records() -> tuple[list[dict] | None, list[str]]:
+    """Load fragment files. Returns (None, []) when no fragments exist."""
     records: list[dict] = []
     errors: list[str] = []
     # models.json uses a different schema and is handled by build_model_directory
     files = sorted(f for f in FRAGMENTS.glob("*.json") if f.name != "models.json")
     if not files:
-        print("No fragments found.", file=sys.stderr)
-        sys.exit(1)
+        return None, []
     for f in files:
         try:
             data = json.loads(f.read_text(encoding="utf-8"))
@@ -62,28 +96,51 @@ def load_records() -> tuple[list[dict], list[str]]:
             errors.append(f"{f.name}: root must be an array")
             continue
         for i, rec in enumerate(data):
-            where = f"{f.name}[{i}]"
-            missing = REQUIRED_KEYS - set(rec)
-            if missing:
-                errors.append(f"{where} ({rec.get('name', '?')}): missing keys {sorted(missing)}")
-                continue
-            for k in BOOL_KEYS:
-                if not isinstance(rec[k], bool):
-                    errors.append(f"{where} ({rec['name']}): {k} must be bool")
-            if rec["releaseActivity"] not in VALID_ACTIVITY:
-                errors.append(f"{where} ({rec['name']}): bad releaseActivity")
-            if rec["installComplexity"] not in VALID_COMPLEXITY:
-                errors.append(f"{where} ({rec['name']}): bad installComplexity")
-            if rec["gpu"] not in VALID_GPU:
-                errors.append(f"{where} ({rec['name']}): bad gpu")
-            if rec["suitableForProduction"] not in VALID_PROD:
-                errors.append(f"{where} ({rec['name']}): bad suitableForProduction")
-            if not isinstance(rec["stars"], int) or not isinstance(rec["forks"], int):
-                errors.append(f"{where} ({rec['name']}): stars/forks must be int")
-            if not str(rec["url"]).startswith("https://github.com/"):
-                errors.append(f"{where} ({rec['name']}): url must be a GitHub URL")
-            records.append(rec)
+            rec_errors, include = validate_record(rec, f"{f.name}[{i}]")
+            errors.extend(rec_errors)
+            if include:
+                records.append(rec)
     return records, errors
+
+
+def validate_committed() -> None:
+    """No fragments on disk (CI): validate the committed directory instead.
+
+    The working fragments are gitignored by design, so this path keeps the
+    schema gate meaningful on checkouts that only contain merged outputs.
+    """
+    if not OUT_JSON.exists():
+        print(f"Missing {OUT_JSON.relative_to(ROOT)} — nothing to validate.", file=sys.stderr)
+        sys.exit(1)
+    try:
+        payload = json.loads(OUT_JSON.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        print(f"repository-directory.json: invalid JSON — {exc}", file=sys.stderr)
+        sys.exit(2)
+    repos = payload.get("repositories") if isinstance(payload, dict) else None
+    if not isinstance(repos, list) or not repos:
+        print("repository-directory.json: 'repositories' must be a non-empty array", file=sys.stderr)
+        sys.exit(1)
+    errors: list[str] = []
+    for i, rec in enumerate(repos):
+        rec_errors, _ = validate_record(rec, f"repositories[{i}]")
+        errors.extend(rec_errors)
+    if payload.get("repository_count") != len(repos):
+        errors.append(
+            f"repository_count {payload.get('repository_count')!r} != {len(repos)} actual records"
+        )
+    names = [str(r.get("name", "")).lower() for r in repos if isinstance(r, dict)]
+    if len(names) != len(set(names)):
+        errors.append(f"{len(names) - len(set(names))} duplicate repository names")
+    if errors:
+        print(f"SCHEMA ERRORS ({len(errors)}):", file=sys.stderr)
+        for e in errors[:40]:
+            print(f"  - {e}", file=sys.stderr)
+        sys.exit(2)
+    print(
+        f"OK: {len(repos)} repositories validated in committed directory "
+        "(no fragments present — merge skipped)"
+    )
 
 
 def dedupe(records: list[dict]) -> tuple[list[dict], int]:
@@ -101,6 +158,9 @@ def dedupe(records: list[dict]) -> tuple[list[dict], int]:
 
 def main() -> None:
     records, errors = load_records()
+    if records is None:
+        validate_committed()
+        return
     if errors:
         print(f"SCHEMA ERRORS ({len(errors)}):", file=sys.stderr)
         for e in errors[:40]:
