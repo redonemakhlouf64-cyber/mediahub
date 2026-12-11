@@ -55,6 +55,10 @@ frontend/src/
 ├── App.tsx                # HashRouter routes (static-host friendly)
 ├── types.ts               # Tool, MediaFile, UploadRecord, ProcessingJob…
 ├── registry/tools.ts      # single source of truth: every tool + status
+├── i18n/                  # EN/AR dictionaries, t()/useT(), RTL document switch
+├── editor/                # video editor workspace + Generate My Video wizard
+├── studios/               # subtitle/design studio workspaces
+├── styles/                # app/editor/subtitle CSS (logical properties, RTL pins)
 ├── lib/
 │   ├── upload.ts          # magic-byte validation, probing, safe names
 │   ├── jobs.ts            # job queue: runners, progress, cancel, retry
@@ -114,15 +118,14 @@ Files never leave the device in browser-only mode.
 ```
 backend/
 ├── app/
-│   ├── main.py            # FastAPI app, CORS, rate limit, error mapping
+│   ├── main.py            # FastAPI app, CORS, rate limit, error mapping,
+│   │                      #   /api/jobs*, /api/models, /api/health
 │   ├── config.py          # env-driven settings (no secrets in code)
-│   ├── api/               # /api/health, /api/jobs, /api/download/resolve…
+│   ├── jobs.py            # job store + workers: progress, cancel, retry,
+│   │                      #   system-check handler, host model detection
 │   ├── providers/         # one module per download source + registry
-│   ├── ffmpeg/            # argument builders (NO shell interpolation)
-│   ├── models/            # model registry: license, VRAM, loader
-│   ├── jobs/              # queue, workers, progress events, cancellation
-│   └── storage/           # temp storage adapter + automatic cleanup
-└── tests/
+│   └── security/          # SSRF checks, URL allow-list, rate limiting
+└── tests/                 # pytest suite (42 tests)
 ```
 
 Rules:

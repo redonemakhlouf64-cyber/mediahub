@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T20:11:25+00:00",
+  "generated_at": "2026-12-11T16:34:37+00:00",
   "environment": {
     "platform": "android (Termux)",
     "node": "v22.23.5",
@@ -12,37 +12,77 @@
       "errors": 0,
       "status": "pass"
     },
+    "lint": {
+      "command": "npm run lint",
+      "errors": 0,
+      "warnings": 53,
+      "status": "pass",
+      "note": "flat-config ESLint (typescript-eslint + react-hooks + react-refresh); warnings are pre-existing React-compiler advisory patterns, deliberately non-gating"
+    },
     "tests": {
       "command": "npx vitest run",
-      "files": 42,
-      "passed": 490,
+      "files": 52,
+      "passed": 573,
       "failed": 0,
-      "duration_seconds": 127,
+      "duration_seconds": 164,
       "status": "pass"
     },
     "build": {
       "command": "npm run build",
       "status": "pass",
-      "duration_seconds": 24.79
+      "duration_seconds": 17.14
     }
   },
   "backend": {
     "tests": {
       "command": "pytest -q",
-      "passed": 26,
+      "passed": 42,
       "failed": 0,
+      "status": "pass"
+    },
+    "lint": {
+      "command": ".venv/bin/pyflakes app tests",
+      "violations": 0,
       "status": "pass"
     }
   },
+  "i18n": {
+    "dictionary_keys": 141,
+    "languages": [
+      "en",
+      "ar"
+    ],
+    "parity": "pass — both directions, no empty values, Arabic script verified, status/category key coverage complete",
+    "rtl": "pass — document lang/dir switch (unit + Layout integration tests) and live /?lang=ar screenshots"
+  },
+  "browser_verification": {
+    "viewport_matrix_px": [
+      320,
+      360,
+      375,
+      390,
+      430,
+      768,
+      1024
+    ],
+    "horizontal_overflow": false,
+    "pages": [
+      "home",
+      "/video-editor (mobile layout)",
+      "/video-editor (desktop workspace)"
+    ],
+    "rtl_live": "pass — /?lang=ar at 390px: closed drawer, fully Arabic shell (led to fixing a physical-transform drawer bug)",
+    "method": "rendered screenshots of the deployed production site at each viewport width"
+  },
   "research_integrity": {
     "command": "python3 scripts/merge_research.py",
-    "repositories": 192,
+    "repositories": 204,
     "schema_errors": 0,
     "status": "pass"
   },
   "ci_parity": [
-    "frontend job: npm ci && npm run typecheck && npm test && npm run build",
-    "backend job: pip install -r requirements.txt && pytest -q",
+    "frontend job: npm ci && npm run typecheck && npm run lint && npm test && npm run build",
+    "backend job: pip install -r requirements.txt -r requirements-dev.txt && pyflakes app tests && pytest -q",
     "research-integrity job: python scripts/merge_research.py (schema gate)"
   ],
   "notes": [

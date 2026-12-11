@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-10T20:11:25+00:00",
+  "generated_at": "2026-12-11T16:34:37+00:00",
   "source_of_truth": "frontend/src/registry/tools.ts",
   "totals": {
     "tools": 59,
-    "usable_in_browser_build": 34,
+    "usable_in_browser_build": 35,
     "by_status": {
-      "IMPLEMENTED_WITH_LIMITATIONS": 12,
       "IMPLEMENTED": 22,
-      "REQUIRES_BACKEND": 24,
+      "IMPLEMENTED_WITH_LIMITATIONS": 13,
+      "REQUIRES_BACKEND": 23,
       "REQUIRES_GPU": 1
     }
   },
@@ -29,9 +29,9 @@
       "runtime": "browser",
       "route": "/video-editor",
       "usable_in_browser_build": true,
-      "status_note": "Timeline, preview, trimming, splitting, merging, text overlays, speed, filters and WebCodecs/MediaRecorder export are implemented in-browser. Advanced effects (stabilization, chroma key, AI segmentation) require the optional backend.",
+      "status_note": "Timeline, preview, trimming, splitting, cropping, text overlays, speed, filters, undo/redo and real-time WebM export are implemented in-browser, including touch gestures (pan, pinch zoom) and a dedicated mobile layout. “Generate My Video” runs local scene/silence/beat analysis with 10 presets and applies a real editable timeline; speech-to-text captions, stabilization, chroma key and AI segmentation require the optional backend.",
       "evidence": [
-        "/video-editor — dedicated workspace (VideoEditorApp)"
+        "/video-editor — dedicated workspace (VideoEditorApp): mobile-first layout, touch timeline, undo/redo, autosave, non-destructive crop, Generate My Video auto-edit wizard, capability-detected MP4/WebM export"
       ]
     },
     {
@@ -81,9 +81,9 @@
       "runtime": "hybrid",
       "route": "/subtitle-studio",
       "usable_in_browser_build": true,
-      "status_note": "Editing, SRT/VTT import/export, timing, styling and preview are implemented locally. Automatic transcription and translation require the optional backend (Whisper / local translation models).",
+      "status_note": "Editing, SRT/VTT import/export, timing, styling and preview are implemented locally — Arabic and other right-to-left cues switch direction automatically (bidi first-strong detection). Automatic transcription and translation require the optional backend (Whisper / local translation models).",
       "evidence": [
-        "/subtitle-studio — dedicated workspace (SRT/VTT editor)"
+        "/subtitle-studio — dedicated workspace (SRT/VTT editor) with automatic Arabic RTL (bidi) cue direction and preview"
       ]
     },
     {
@@ -94,9 +94,9 @@
       "runtime": "browser",
       "route": "/design-studio",
       "usable_in_browser_build": true,
-      "status_note": "This workspace aggregates the implemented design tools: typography animation studio (86 presets, CSS + PNG export), thumbnail maker (4 templates, exact canvas sizes), sticker maker (manual cutout tools) and color palette extraction. The layered canvas designer itself is not yet available; AI-generated assets require the optional backend.",
+      "status_note": "This workspace aggregates the implemented design tools: a template gallery (8 recipes across all 4 export sizes, live previews rendered by the real thumbnail engine, one-click apply) plus typography animation studio (86 presets, CSS + PNG export), thumbnail maker (4 layouts, exact canvas sizes), sticker maker (manual cutout tools) and color palette extraction. The layered canvas designer itself is not yet available; AI-generated assets require the optional backend.",
       "evidence": [
-        "/design-studio — workspace aggregating text-studio, thumbnail-maker, sticker-maker, color-palette"
+        "/design-studio — workspace aggregating text-studio, thumbnail-maker, sticker-maker, color-palette + template gallery with live previews wired to the Thumbnail Maker"
       ]
     },
     {
@@ -129,13 +129,13 @@
       "id": "background-studio",
       "name": "Background Studio",
       "category": "video",
-      "status": "REQUIRES_BACKEND",
+      "status": "IMPLEMENTED_WITH_LIMITATIONS",
       "runtime": "hybrid",
       "route": "/background-studio",
-      "usable_in_browser_build": false,
-      "status_note": "Chroma-key (green screen) runs in-browser. AI matting models (SAM 2, RVM, BiRefNet) require the optional backend.",
+      "usable_in_browser_build": true,
+      "status_note": "Chroma-key (green screen) runs in-browser on the GPU (WebGL): real-time preview, click-to-pick key colour, similarity/edge/spill controls, transparent/solid/image backgrounds, PNG frame export and real-time video recording. AI subject matting without a green screen (SAM 2, RVM, BiRefNet) requires the optional backend.",
       "evidence": [
-        "honest placeholder — REQUIRES_BACKEND; no simulated capability in the browser build"
+        "Background Studio — real in-browser WebGL chroma key (YUV chroma distance + spill suppression, straight alpha) with an honest fallback when WebGL is unavailable; AI subject matting remains backend-only"
       ]
     },
     {

@@ -36,7 +36,8 @@ vendor lock-in is required.**
 cd frontend
 npm install
 npm run dev        # http://localhost:5180
-npm test           # vitest suite
+npm test           # vitest suite (573 tests)
+npm run lint       # ESLint (0 errors)
 npm run build      # static bundle in dist/
 ```
 
@@ -55,7 +56,16 @@ uvicorn app.main:app --port 8400
 ```
 
 Then point the frontend at it in **Settings → Optional processing backend**
-(the dev server proxies `/api` automatically).
+(the dev server proxies `/api` automatically). The backend exposes an
+optional job queue (`POST/GET /api/jobs` with cancel/retry/delete and live
+progress) and an honest model-availability registry (`GET /api/models`) —
+availability is detected on the host, never assumed.
+
+### Languages
+
+The UI ships in English and Arabic (141-key dictionary, tested for parity).
+The globe button in the topbar switches instantly; `https://…/?lang=ar`
+opens the site directly in RTL.
 
 ## Documentation
 

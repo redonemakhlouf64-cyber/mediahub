@@ -29,6 +29,12 @@ per-tool list).
 - Favorites, history, projects, settings (theme, limits, backend endpoint,
   privacy) — **IMPLEMENTED**
 - Keyboard shortcuts (search, escape) — **IMPLEMENTED**
+- English/Arabic UI (141-key dictionary, parity-tested), instant language
+  switcher, `?lang=ar|en` deep links, document-level RTL via logical CSS —
+  **IMPLEMENTED**
+- Mobile-first layouts verified with rendered screenshots at 320–1024px
+  (no horizontal overflow; tablet collapses to a drawer shell) —
+  **IMPLEMENTED**
 
 ## 2. Upload & processing infrastructure
 
@@ -39,6 +45,9 @@ per-tool list).
 - Job queue with real progress, cancellation, retry, failure reporting,
   history integration — **IMPLEMENTED**
 - Object URL lifecycle management — **IMPLEMENTED**
+- Optional backend job queue API (submit/poll/cancel/retry/delete, real
+  progress only, host-detected model registry) — **IMPLEMENTED**
+  (optional backend)
 
 ## 3. Downloader center
 
@@ -63,11 +72,17 @@ per-tool list).
   keyboard shortcuts, undo/redo — **IMPLEMENTED**
 - Preview monitor with text overlays and playback mapping — **IMPLEMENTED**
 - Media library with drag-to-timeline — **IMPLEMENTED**
-- Export: WebM via MediaRecorder + project JSON import/export —
-  **IMPLEMENTED_WITH_LIMITATIONS**
+- Mobile-first editor layout with touch timeline — **IMPLEMENTED**
+- Non-destructive crop (rect mask, live preview) — **IMPLEMENTED**
+- "Generate My Video": local auto-edit engine (scene/silence/beat
+  analysis → editable timeline proposal) with presets, preview,
+  regenerate and honest skipped-step reporting — **IMPLEMENTED**
+- Export: WebM via MediaRecorder, MP4 only when the browser reports
+  support (capability-detected, honest label otherwise) + project JSON
+  import/export — **IMPLEMENTED_WITH_LIMITATIONS**
 - Project autosave/restore — **IMPLEMENTED**
-- Frame-accurate multi-clip GPU compositing, transitions, keyframe curves,
-  MP4 export — **NOT_IMPLEMENTED** (backend/next phase)
+- Frame-accurate multi-clip GPU compositing and keyframe curves —
+  **NOT_IMPLEMENTED** (backend/next phase)
 
 ## 5. Image studio & tools
 
@@ -98,6 +113,8 @@ per-tool list).
 - Scene detector, contact sheet, frame extraction, smart renamer —
   **IMPLEMENTED**
 - PDF ⇄ image, duplicate detection, aspect tools — **IMPLEMENTED**
+- Subtitle Studio: SRT/VTT editor with automatic Arabic RTL (bidi) cue
+  direction and preview — **IMPLEMENTED**
 
 ## 8. Text & design
 
@@ -106,6 +123,8 @@ per-tool list).
   **IMPLEMENTED**
 - Rule-based offline writing assistant (titles/descriptions/hashtags/prompts)
   — **IMPLEMENTED_WITH_LIMITATIONS**
+- Design template gallery with live previews wired to the Thumbnail
+  Maker — **IMPLEMENTED**
 - Full layer-based design editor — **NOT_IMPLEMENTED** (Phase 4)
 
 ## 9. AI workspaces
@@ -114,6 +133,9 @@ per-tool list).
 - Image/video/audio AI pipelines (generation, enhancement, matting,
   transcription, TTS, separation) — **REQUIRES_BACKEND** / **REQUIRES_GPU**
   (hardware detected before jobs launch; no fake results)
+- Background Studio: in-browser WebGL chroma key (YUV chroma distance +
+  spill suppression) with honest WebGL-unavailable fallback; AI subject
+  matting stays backend-only — **IMPLEMENTED_WITH_LIMITATIONS**
 
 ## 10. Security & privacy
 
