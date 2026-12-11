@@ -3,6 +3,7 @@ import { Cpu, Gauge, Shield, ArrowRight } from "lucide-react";
 import { getTool, TOOLS } from "../registry/tools";
 import { icon as resolveIcon } from "../components/iconMap";
 import { StatusPill } from "../components/Bits";
+import { useT } from "../i18n";
 import { UploadsPanel } from "../components/UploadsPanel";
 import { QueuePanel } from "../components/QueuePanel";
 import { CATEGORY_LABEL, CATEGORY_VAR, isUsable } from "../lib/status";
@@ -17,6 +18,7 @@ import { useState } from "react";
  * registered runner can be driven from here.
  */
 export function ToolPage({ fixedToolId }: { fixedToolId?: string }) {
+  const t = useT();
   const params = useParams();
   const tool = getTool(fixedToolId ?? params.toolId);
   const [favorites, setFavorites] = useState(getFavorites());
@@ -146,14 +148,14 @@ export function ToolPage({ fixedToolId }: { fixedToolId?: string }) {
 
       <section className="section" style={{ marginTop: 8 }}>
         <div className="section-head">
-          <h2 className="section-title">Files</h2>
+          <h2 className="section-title">{t("sec.files")}</h2>
         </div>
         <UploadsPanel />
       </section>
 
       <section className="section">
         <div className="section-head">
-          <h2 className="section-title">Jobs for this tool</h2>
+          <h2 className="section-title">{t("sec.tool-jobs")}</h2>
         </div>
         <QueuePanel limit={6} />
       </section>
@@ -161,7 +163,7 @@ export function ToolPage({ fixedToolId }: { fixedToolId?: string }) {
       {related.length > 0 && (
         <section className="section">
           <div className="section-head">
-            <h2 className="section-title">Related tools</h2>
+            <h2 className="section-title">{t("sec.related")}</h2>
           </div>
           <div className="row wrap" style={{ gap: 8 }}>
             {related.map((t) => (

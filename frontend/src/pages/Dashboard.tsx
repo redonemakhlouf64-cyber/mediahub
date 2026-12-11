@@ -76,7 +76,7 @@ export function Dashboard() {
 
       <section className="section">
         <div className="section-head">
-          <h2 className="section-title">Implementation status</h2>
+          <h2 className="section-title">{t("sec.status")}</h2>
           <Link className="btn btn-sm btn-ghost" to="/tools">
             Full catalog
           </Link>
@@ -105,7 +105,7 @@ export function Dashboard() {
 
       <section className="section">
         <div className="section-head">
-          <h2 className="section-title">Tools by category</h2>
+          <h2 className="section-title">{t("sec.by-category")}</h2>
         </div>
         <div className="card">
           <div className="table-wrap"><table className="table">
@@ -146,7 +146,7 @@ export function Dashboard() {
 
       <section className="section">
         <div className="section-head">
-          <h2 className="section-title">Load files</h2>
+          <h2 className="section-title">{t("sec.load-files")}</h2>
         </div>
         <UploadsPanel compact />
       </section>

@@ -53,6 +53,7 @@ export function ToolCard({
   favorite: boolean;
   onToggleFavorite: (id: string) => void;
 }) {
+  const t = useT();
   const Icon = icon(tool.icon);
   return (
     <a
@@ -67,7 +68,9 @@ export function ToolCard({
         </div>
         <button
           className={`fav-btn ${favorite ? "on" : ""}`}
-          aria-label={favorite ? `Remove ${tool.name} from favorites` : `Add ${tool.name} to favorites`}
+          aria-label={
+            favorite ? t("card.remove-fav", { name: tool.name }) : t("card.add-fav", { name: tool.name })
+          }
           aria-pressed={favorite}
           onClick={(e) => {
             e.preventDefault();

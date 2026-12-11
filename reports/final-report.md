@@ -31,6 +31,7 @@ Commit `afd3f36` — FastAPI:
 - 121-key EN/AR dictionary (`src/i18n/index.ts`): nav, shell chrome, status + category labels, common actions, page heads, editor topbar, auto-edit wizard.
 - `t()` with `{placeholder}` interpolation; missing keys render the key (never blank); `useT()` via `useSyncExternalStore`; persisted in `localStorage`.
 - Switching sets `<html lang>` and `<html dir>` — Arabic flips the whole document to RTL.
+- `/?lang=ar|en` deep link opens the site directly in a given language (persisted).
 - Timeline internals pinned LTR (media time flows left→right in every locale) so sticky lane heads, ticks and timecode never flip.
 - Contract tests: dictionary parity both directions, no empty values, Arabic script actually present, status/category key coverage, interpolation, dir/lang switching, subscriber notification; Layout integration test switches to Arabic and back.
 
@@ -56,7 +57,7 @@ Lint was newly set up this mission (flat config, `eslint.config.js`); every erro
 - **Live verification** (`https://mediahub-ib1e.netlify.app/` → HTTP200, `index.html` references the freshly built `assets/index-BvWhKRoF.js` — old production served `index-D3bvMH-q.js`).
 - **Viewport screenshots of the live site** (browser render at each width, no horizontal overflow observed, touch-sized controls, hero/CTA/grid all responsive):
   `320` ✓ · `360` ✓ · `375` ✓ · `390` ✓ (home **and** mobile video editor) · `430` ✓ · `768` ✓ (tablet → hamburger shell) · `1024` ✓ (desktop home **and** full desktop editor workspace with sidebar).
-- **RTL**: verified by committed tests (document `dir` flips, Arabic nav labels, dictionary contract) plus the live deep link `/?lang=ar` screenshot (see §7 for the final state).
+- **RTL**: verified by committed tests (document `dir` flips, Arabic nav labels, dictionary contract) **and** live screenshots of `https://mediahub-ib1e.netlify.app/?lang=ar` (new `?lang=ar|en` deep link, commit `ea72b5d`). The first live RTL capture exposed a real bug — the closed mobile drawer used a physical `translateX(-100%)`, which pulled it into view once the grid slot flipped to the right edge; fixed with `html[dir=rtl]` overrides + `border-inline-end` (commit `0c4bf06`) and re-verified.
 
 ## 6. Honest limitations
 

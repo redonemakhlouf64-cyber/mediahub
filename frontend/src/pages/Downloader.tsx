@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useT } from "../i18n";
 import {
   Link,
   CheckCircle2,
@@ -76,6 +77,7 @@ function detect(url: string): SourceDef | null {
 }
 
 export function Downloader() {
+  const t = useT();
   const [url, setUrl] = useState("");
   const [backendOnline, setBackendOnline] = useState<boolean | null>(null);
   const source = useMemo(() => (url.trim() ? detect(url) : null), [url]);
@@ -249,7 +251,7 @@ export function Downloader() {
 
       <div className="section-head">
         <div>
-          <h2 className="section-title">Supported sources</h2>
+          <h2 className="section-title">{t("sec.sources")}</h2>
           <p className="section-sub">
             Modular provider architecture — each source is an independent provider that can
             be marked unavailable without affecting the rest.

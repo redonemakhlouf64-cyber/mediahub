@@ -116,7 +116,7 @@ export function Home() {
             <Clapperboard size={16} /> {tr("page.home-open-editor")}
           </Link>
           <Link className="btn btn-ghost" to="/tools">
-            Browse all {TOOLS.length} tools <ArrowRight size={15} />
+            {tr("page.home-browse", { n: TOOLS.length })} <ArrowRight size={15} />
           </Link>
         </div>
       </section>
@@ -125,8 +125,8 @@ export function Home() {
       <section className="section">
         <div className="section-head">
           <div>
-            <h2 className="section-title">Studios</h2>
-            <p className="section-sub">Four workspaces, one consistent design language.</p>
+            <h2 className="section-title">{tr("nav.studios")}</h2>
+            <p className="section-sub">{tr("page.home-workspaces")}</p>
           </div>
         </div>
         <div className="grid grid-4">
@@ -139,7 +139,7 @@ export function Home() {
               <div className="tool-desc">{s.desc}</div>
               <div className="tool-card-foot" style={{ marginTop: 12 }}>
                 <span className="btn btn-sm btn-ghost">
-                  Open <ArrowRight size={13} />
+                  {tr("common.open")} <ArrowRight size={13} />
                 </span>
               </div>
             </Link>
@@ -151,7 +151,7 @@ export function Home() {
       <section className="section" id="home-upload">
         <div className="section-head">
           <div>
-            <h2 className="section-title">Upload</h2>
+            <h2 className="section-title">{tr("sec.upload")}</h2>
             <p className="section-sub">
               Drag-and-drop, multi-file, validated by magic bytes. Files stay on your
               device.
@@ -165,7 +165,7 @@ export function Home() {
       <section className="section">
         <div className="section-head">
           <div>
-            <h2 className="section-title">Favorite tools</h2>
+            <h2 className="section-title">{tr("sec.favorites")}</h2>
             <p className="section-sub">Star any tool to pin it here.</p>
           </div>
           <Link className="btn btn-sm btn-ghost" to="/favorites">
@@ -195,8 +195,7 @@ export function Home() {
         <div className="section-head">
           <div>
             <h2 className="section-title">
-              <Sparkles size={16} style={{ verticalAlign: -2, color: "var(--cat-ai)" }} /> Featured
-              AI tools
+              <Sparkles size={16} style={{ verticalAlign: -2, color: "var(--cat-ai)" }} /> {tr("sec.featured-ai")}
             </h2>
             <p className="section-sub">
               Model registry included. GPU tools state their requirements before running.
@@ -215,8 +214,7 @@ export function Home() {
         <div className="section-head">
           <div>
             <h2 className="section-title">
-              <Clock size={16} style={{ verticalAlign: -2, color: "var(--text-tertiary)" }} /> Recent
-              projects
+              <Clock size={16} style={{ verticalAlign: -2, color: "var(--text-tertiary)" }} /> {tr("sec.recent")}
             </h2>
             <p className="section-sub">Stored locally in your browser.</p>
           </div>
@@ -249,7 +247,7 @@ export function Home() {
           <div>
             <h2 className="section-title">
               <LayoutTemplate size={16} style={{ verticalAlign: -2, color: "var(--cat-design)" }} />{" "}
-              Templates
+              {tr("sec.templates")}
             </h2>
             <p className="section-sub">
               Open-license presets — typography, thumbnails and social layouts.
@@ -293,7 +291,7 @@ export function Home() {
       <section className="section">
         <div className="section-head">
           <div>
-            <h2 className="section-title">Creative tools library</h2>
+            <h2 className="section-title">{tr("sec.library")}</h2>
             <p className="section-sub">
               {usableCount} of {TOOLS.length} tools are usable today — every card shows its
               real implementation status.
@@ -330,7 +328,7 @@ export function Home() {
       <section className="section">
         <div className="section-head">
           <div>
-            <h2 className="section-title">Processing queue</h2>
+            <h2 className="section-title">{tr("page.queue")}</h2>
             <p className="section-sub">Live progress, cancellation and retry.</p>
           </div>
           <Link className="btn btn-sm btn-ghost" to="/queue">

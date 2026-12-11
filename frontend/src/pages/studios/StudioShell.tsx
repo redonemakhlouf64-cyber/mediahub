@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useT } from "../../i18n";
 import { ArrowRight, Cpu, Shield } from "lucide-react";
 import { getTool, TOOLS } from "../../registry/tools";
 import { icon as resolveIcon } from "../../components/iconMap";
@@ -20,6 +21,7 @@ export function StudioShell({
   roadmap: string[];
   children?: React.ReactNode;
 }) {
+  const t = useT();
   const tool = getTool(toolId);
   if (!tool) return null;
   const Icon = resolveIcon(tool.icon);
@@ -66,7 +68,7 @@ export function StudioShell({
       <section className="section">
         <div className="section-head">
           <div>
-            <h2 className="section-title">What ships next for this workspace</h2>
+            <h2 className="section-title">{t("sec.next")}</h2>
             <p className="section-sub">Tracked in ROADMAP.md — not promised as done.</p>
           </div>
         </div>
@@ -91,14 +93,14 @@ export function StudioShell({
 
       <section className="section">
         <div className="section-head">
-          <h2 className="section-title">Files</h2>
+          <h2 className="section-title">{t("sec.files")}</h2>
         </div>
         <UploadsPanel />
       </section>
 
       <section className="section">
         <div className="section-head">
-          <h2 className="section-title">Queue</h2>
+          <h2 className="section-title">{t("sec.queue")}</h2>
         </div>
         <QueuePanel limit={5} />
       </section>
@@ -106,7 +108,7 @@ export function StudioShell({
       {related.length > 0 && (
         <section className="section">
           <div className="section-head">
-            <h2 className="section-title">Related tools</h2>
+            <h2 className="section-title">{t("sec.related")}</h2>
           </div>
           <div className="row wrap" style={{ gap: 8 }}>
             {related.map((t) => (
