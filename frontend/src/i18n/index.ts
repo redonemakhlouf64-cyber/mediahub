@@ -312,6 +312,21 @@ const STORAGE_KEY = "kaleido.v1.lang";
 
 function readStoredLang(): Lang {
   try {
+    // Deep link: /?lang=ar|en overrides storage — lets anyone (and our QA
+    // screenshots) open the site directly in a given language.
+    const fromUrl = new URLSearchParams(globalThis.location?.search ?? "").get("lang");
+    if (fromUrl === "ar" || fromUrl === "en") {
+      try {
+        localStorage.setItem(STORAGE_KEY, fromUrl);
+      } catch {
+        /* private mode */
+      }
+      return fromUrl;
+    }
+  } catch {
+    /* no location (SSR/tests) — fall through */
+  }
+  try {
     const raw = localStorage.getItem(STORAGE_KEY);
     return raw === "ar" ? "ar" : "en";
   } catch {

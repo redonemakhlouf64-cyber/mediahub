@@ -26,6 +26,9 @@ beforeEach(() => {
 afterEach(() => {
   setLang("en");
   localStorage.clear();
+  // A reset-modules import may have applied RTL directly to the document.
+  document.documentElement.lang = "en";
+  document.documentElement.dir = "ltr";
 });
 
 describe("dictionaries", () => {
@@ -128,5 +131,19 @@ describe("language switching", () => {
     applyDocumentLang("ar");
     applyDocumentLang("ar");
     expect(document.documentElement.dir).toBe("rtl");
+  });
+
+  it("honors a ?lang= deep link over storage (fresh module load)", async () => {
+    window.history.replaceState({}, "", "/?lang=ar");
+    vi.resetModules();
+    const fresh = await import("../index");
+    expect(fresh.getLang()).toBe("ar");
+    expect(document.documentElement.dir).toBe("rtl");
+    expect(fresh.t("nav.home")).toBe("الرئيسية");
+    // ...and the choice was persisted for subsequent visits.
+    expect(localStorage.getItem("kaleido.v1.lang")).toBe("ar");
+    window.history.replaceState({}, "", "/");
+    vi.resetModules();
+    await import("../index");
   });
 });
