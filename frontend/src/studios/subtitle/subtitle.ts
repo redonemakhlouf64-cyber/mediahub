@@ -266,3 +266,37 @@ export const DEFAULT_STYLE: SubtitleStyle = {
 export function scaledFontSize(style: SubtitleStyle, videoHeight: number): number {
   return Math.max(10, Math.round((style.fontSize / 1080) * videoHeight));
 }
+
+/* ------------------------------------------------------------ bidirectional */
+
+/** Unicode ranges written right-to-left (Arabic, Hebrew, Syriac, Thaana…). */
+function isRtlScript(cp: number): boolean {
+  return (
+    (cp >= 0x0590 && cp <= 0x05ff) || // Hebrew
+    (cp >= 0x0600 && cp <= 0x06ff) || // Arabic
+    (cp >= 0x0700 && cp <= 0x074f) || // Syriac
+    (cp >= 0x0750 && cp <= 0x077f) || // Arabic Supplement
+    (cp >= 0x0780 && cp <= 0x07bf) || // Thaana
+    (cp >= 0x07c0 && cp <= 0x07ff) || // NKo
+    (cp >= 0x0800 && cp <= 0x083f) || // Samaritan
+    (cp >= 0x0840 && cp <= 0x085f) || // Mandaic
+    (cp >= 0x08a0 && cp <= 0x08ff) || // Arabic Extended-A
+    (cp >= 0xfb1d && cp <= 0xfdff) || // Hebrew/Arabic presentation forms
+    (cp >= 0xfe70 && cp <= 0xfeff) // Arabic presentation forms-B
+  );
+}
+
+/**
+ * Bidi rule P2/P3: the first *strong* character decides the paragraph
+ * direction. Weak/neutral characters (digits — including Arabic-Indic —,
+ * punctuation, whitespace, tashkeel marks) never decide, so “123 مرحبا”
+ * correctly resolves to RTL and “hello مرحبا” to LTR. Used to set `dir` on
+ * cue editors and the burn-in preview so Arabic shapes and orders properly.
+ */
+export function detectDirection(text: string): "rtl" | "ltr" {
+  for (const ch of text) {
+    if (/[\s\p{N}\p{P}\p{S}\p{M}]/u.test(ch)) continue;
+    return isRtlScript(ch.codePointAt(0) ?? 0) ? "rtl" : "ltr";
+  }
+  return "ltr";
+}

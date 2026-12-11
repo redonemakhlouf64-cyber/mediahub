@@ -22,6 +22,7 @@ import {
 import {
   DEFAULT_STYLE,
   cueAt,
+  detectDirection,
   formatTimestamp,
   mergeCues,
   parseSubtitles,
@@ -49,6 +50,19 @@ Subtitles are edited right here in your browser.
 3
 00:00:06,400 --> 00:00:09,900
 Import an .srt or .vtt file to get started.
+`;
+
+const SAMPLE_AR = `1
+00:00:00,500 --> 00:00:03,000
+مرحباً بكم في كالييدو استوديو
+
+2
+00:00:03,300 --> 00:00:06,500
+يتم تحرير الترجمة هنا داخل متصفحك مباشرة
+
+3
+00:00:06,800 --> 00:00:10,000
+استوردو ملف SRT أو VTT للبدء — النسخة 2
 `;
 
 function download(name: string, text: string, mime: string): void {
@@ -189,6 +203,14 @@ export function SubtitleStudio() {
         >
           <FileText size={14} /> Load sample
         </button>
+        <button
+          type="button"
+          className="btn btn-sm"
+          onClick={() => loadText(SAMPLE_AR, "sample-ar.srt")}
+          title="Arabic sample — cues switch to right-to-left automatically"
+        >
+          <FileText size={14} /> Arabic sample
+        </button>
         <span className="spacer" />
         <button type="button" className="btn btn-sm" onClick={addCue} disabled={false}>
           <Plus size={14} /> Add cue
@@ -299,6 +321,7 @@ export function SubtitleStudio() {
                   className="sub-text"
                   rows={2}
                   value={cue.text}
+                  dir={detectDirection(cue.text)}
                   aria-label={`Cue ${i + 1} text`}
                   onChange={(e) => updateCue(cue.id, { text: e.target.value })}
                 />
@@ -365,6 +388,7 @@ export function SubtitleStudio() {
                   {activeText && (
                     <span
                       className="sub-overlay-text"
+                      dir={detectDirection(activeText)}
                       style={{
                         fontFamily: style.fontFamily,
                         fontSize,

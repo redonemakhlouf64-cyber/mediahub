@@ -14,6 +14,7 @@ import {
   splitCue,
   renumber,
   scaledFontSize,
+  detectDirection,
   DEFAULT_STYLE,
   type Cue,
 } from "../subtitle";
@@ -194,5 +195,38 @@ describe("style", () => {
     expect(scaledFontSize(DEFAULT_STYLE, 1080)).toBe(DEFAULT_STYLE.fontSize);
     expect(scaledFontSize(DEFAULT_STYLE, 2160)).toBe(DEFAULT_STYLE.fontSize * 2);
     expect(scaledFontSize(DEFAULT_STYLE, 100)).toBeGreaterThanOrEqual(10);
+  });
+});
+
+describe("detectDirection (bidi P2/P3)", () => {
+  it("resolves Arabic and Hebrew to RTL", () => {
+    expect(detectDirection("مرحباً بكم")).toBe("rtl");
+    expect(detectDirection("שלום עולם")).toBe("rtl");
+    expect(detectDirection("أهلاً وسهلاً")).toBe("rtl");
+  });
+
+  it("keeps Latin/CJK as LTR", () => {
+    expect(detectDirection("Hello world")).toBe("ltr");
+    expect(detectDirection("你好，世界")).toBe("ltr");
+    expect(detectDirection("Привет")).toBe("ltr");
+  });
+
+  it("ignores weak characters when deciding (digits, punctuation, tashkeel)", () => {
+    // Arabic-Indic and ASCII digits never decide direction
+    expect(detectDirection("123 مرحبا")).toBe("rtl");
+    expect(detectDirection("١٢٣ مرحبا")).toBe("rtl");
+    expect(detectDirection("«مرحبا!»")).toBe("rtl");
+    // tashkeel (combining marks) are skipped
+    expect(detectDirection("مَرْحَبا")).toBe("rtl");
+  });
+
+  it("first strong character wins in mixed text", () => {
+    expect(detectDirection("hello مرحبا")).toBe("ltr");
+    expect(detectDirection("مرحبا hello")).toBe("rtl");
+  });
+
+  it("defaults to LTR for empty/neutral-only text", () => {
+    expect(detectDirection("")).toBe("ltr");
+    expect(detectDirection("123 ... ")).toBe("ltr");
   });
 });

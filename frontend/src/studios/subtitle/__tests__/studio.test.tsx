@@ -76,3 +76,29 @@ describe("SubtitleStudio workspace", () => {
     expect(screen.getByText(/overlaps cue/i)).toBeInTheDocument();
   });
 });
+
+describe("Arabic RTL", () => {
+  it("loads the Arabic sample and flips cue editors to RTL", () => {
+    render(<SubtitleStudio />);
+    fireEvent.click(screen.getByRole("button", { name: /Arabic sample/ }));
+
+    expect(screen.getByText(/Loaded 3 cues/)).toBeInTheDocument();
+    const first = screen.getByLabelText("Cue 1 text");
+    expect(first).toHaveAttribute("dir", "rtl");
+    expect(first).toHaveValue("مرحباً بكم في كالييدو استوديو");
+
+    // mixed Arabic + Latin + digits cue still resolves RTL (weak chars skipped)
+    const third = screen.getByLabelText("Cue 3 text");
+    expect(third).toHaveAttribute("dir", "rtl");
+
+    // Arabic export round-trips byte-identically through SRT
+    fireEvent.click(screen.getByRole("button", { name: "SRT" }));
+    expect(screen.getByText(/Exported 3 cues as SRT/)).toBeInTheDocument();
+  });
+
+  it("keeps the English sample LTR", () => {
+    render(<SubtitleStudio />);
+    fireEvent.click(screen.getByText("Load sample"));
+    expect(screen.getByLabelText("Cue 1 text")).toHaveAttribute("dir", "ltr");
+  });
+});

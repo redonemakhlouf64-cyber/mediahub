@@ -84,7 +84,7 @@ export const TOOLS: Tool[] = [
     runtime: "hybrid",
     gpuUseful: true,
     statusNote:
-      "Editing, SRT/VTT import/export, timing, styling and preview are implemented locally. Automatic transcription and translation require the optional backend (Whisper / local translation models).",
+      "Editing, SRT/VTT import/export, timing, styling and preview are implemented locally — Arabic and other right-to-left cues switch direction automatically (bidi first-strong detection). Automatic transcription and translation require the optional backend (Whisper / local translation models).",
     keywords: ["subtitle", "caption", "srt", "vtt", "translate", "transcribe"],
     group: "studio",
   },

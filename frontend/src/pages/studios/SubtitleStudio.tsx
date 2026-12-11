@@ -12,7 +12,7 @@ export function SubtitleStudio() {
       <StudioShell
         toolId="subtitle-studio"
         roadmap={[
-          "Backend: Whisper transcription, neural subtitle translation, RTL shaping",
+          "Backend: Whisper transcription, neural subtitle translation",
           "Burn-in export through the FFmpeg backend",
           "Word-level timing and karaoke highlighting (backend alignment)",
         ]}
