@@ -1,11 +1,16 @@
 """Kaleido Studio backend — FastAPI entrypoint.
 
-Endpoints are read-only inspection endpoints in Phase 1/2:
-  GET  /api/health          liveness + component availability
-  GET  /api/capabilities    providers, ffmpeg, hardware detection
-  POST /api/download/resolve URL → provider detection + format listing
-
-Long-running job endpoints arrive with the processing queue (Phase 2+).
+Endpoints:
+  GET    /api/health          liveness + component availability
+  GET    /api/capabilities    providers, ffmpeg, hardware detection
+  GET    /api/models          honest model availability (real detection)
+  POST   /api/download/resolve URL → provider detection + format listing
+  POST   /api/jobs            submit a job to the in-memory queue
+  GET    /api/jobs            list queued/running/finished jobs
+  GET    /api/jobs/{id}       poll progress / result / error
+  POST   /api/jobs/{id}/cancel  cooperative cancel
+  POST   /api/jobs/{id}/retry   requeue a failed/cancelled job
+  DELETE /api/jobs/{id}       remove a finished job
 """
 
 from __future__ import annotations
@@ -19,6 +24,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from .config import settings
+from .jobs import (
+    STATES,
+    JobStateError,
+    JOBS,
+    UnknownTool,
+    detect_models,
+)
 from .providers.base import ProviderUnavailable
 from .providers.registry import PROVIDERS, resolve
 
@@ -30,7 +42,7 @@ app = FastAPI(title="Kaleido Studio Backend", version=VERSION)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=list(settings.cors_origins),
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "DELETE"],
     allow_headers=["*"],
 )
 
@@ -141,3 +153,82 @@ def download_resolve(req: ResolveRequest, request: Request) -> dict:
             for f in media.formats
         ],
     }
+
+
+# ------------------------------------------------------------------ job queue
+class SubmitJobRequest(BaseModel):
+    tool: str = Field(min_length=1, max_length=64)
+    detail: str = Field(default="", max_length=500)
+
+
+def _job_or_404(job_id: str):
+    job = JOBS.get(job_id)
+    if job is None:
+        raise HTTPException(status_code=404, detail=f"Job “{job_id}” does not exist.")
+    return job
+
+
+@app.get("/api/models")
+def models(request: Request) -> dict:
+    """Model registry with availability detected on this host — no claims
+    are made about hardware or models that are not actually present."""
+    limiter.check(client_ip(request))
+    return {"models": detect_models()}
+
+
+@app.post("/api/jobs")
+def submit_job(req: SubmitJobRequest, request: Request) -> dict:
+    limiter.check(client_ip(request))
+    try:
+        job = JOBS.submit(req.tool, req.detail)
+    except UnknownTool as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    return job.to_dict()
+
+
+@app.get("/api/jobs")
+def list_jobs(request: Request, state: str | None = None) -> dict:
+    limiter.check(client_ip(request))
+    if state is not None and state not in STATES:
+        raise HTTPException(
+            status_code=400,
+            detail=f"Unknown state “{state}” — use one of: {', '.join(STATES)}.",
+        )
+    return {"jobs": [j.to_dict() for j in JOBS.list(state)]}
+
+
+@app.get("/api/jobs/{job_id}")
+def get_job(job_id: str, request: Request) -> dict:
+    limiter.check(client_ip(request))
+    return _job_or_404(job_id).to_dict()
+
+
+@app.post("/api/jobs/{job_id}/cancel")
+def cancel_job(job_id: str, request: Request) -> dict:
+    limiter.check(client_ip(request))
+    _job_or_404(job_id)
+    try:
+        return JOBS.cancel(job_id).to_dict()
+    except JobStateError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@app.post("/api/jobs/{job_id}/retry")
+def retry_job(job_id: str, request: Request) -> dict:
+    limiter.check(client_ip(request))
+    _job_or_404(job_id)
+    try:
+        return JOBS.retry(job_id).to_dict()
+    except JobStateError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+
+@app.delete("/api/jobs/{job_id}")
+def delete_job(job_id: str, request: Request) -> dict:
+    limiter.check(client_ip(request))
+    _job_or_404(job_id)
+    try:
+        JOBS.delete(job_id)
+    except JobStateError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    return {"deleted": job_id}
