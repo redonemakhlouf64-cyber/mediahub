@@ -21,7 +21,7 @@
   gap: var(--sp-2);
   padding: var(--sp-4) var(--sp-3);
   background: var(--bg-sunken);
-  border-right: 1px solid var(--glass-border);
+  border-inline-end: 1px solid var(--glass-border);
   overflow-y: auto;
 }
 
@@ -745,6 +745,14 @@
     box-shadow: var(--shadow-3);
   }
   .sidebar.open {
+    transform: translateX(0);
+  }
+  /* RTL: the grid slot flips to the right edge, so the closed drawer must
+     slide off to the RIGHT (physical left would pull it into view). */
+  html[dir="rtl"] .sidebar {
+    transform: translateX(100%);
+  }
+  html[dir="rtl"] .sidebar.open {
     transform: translateX(0);
   }
   .sidebar-scrim {

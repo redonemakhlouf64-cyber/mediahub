@@ -40,7 +40,8 @@ Commit `afd3f36` — FastAPI:
 |------|--------|
 | TypeScript (`tsc --noEmit`) | clean |
 | ESLint (`npm run lint`) | **0 errors**, 53 advisory warnings (React-compiler family kept visible as warnings) |
-| Vitest | **572/572** (52 files) |
+| Backend pyflakes (`.venv/bin/pyflakes app tests`) | clean |
+| Vitest | **573/573** (52 files) |
 | Backend pytest | **42/42** |
 | Production build (`tsc -b && vite build`) | ✓ |
 
@@ -48,9 +49,14 @@ Lint was newly set up this mission (flat config, `eslint.config.js`); every erro
 
 ## 5. Deploy & verification
 
-- Pushed to GitHub: `main` = `bc354c4` (11 commits since audit baseline `2472e67`).
-- Netlify deploy: *(updated after deploy completes)*
-- Viewport screenshots at 320/360/375/390/430/768/1024px: *(updated after verification)*
+- **GitHub**: `main` pushed (12 commits since audit baseline `2472e67`; final SHA in §7).
+- **Netlify production**: deployed and `ready` on `context: production`, branch `main`.
+  - Deploy path that worked: the Netlify MCP's zip flow **with a minimal zip** (repo root `netlify.toml` + `frontend/` source only). The full-repo zip (51MB `backend/.venv` included) failed with HTTP500 twice — the upload/size limit was the blocker, and a stray `deploy-*.zip` that the first attempt left behind got swept into commit `bc354c4` and was removed in `3a39c0f`.
+  - An Agent Runner run (`6b1c162ddf0d5086e9017543`) synced the workspace to `bc354c4` and produced a ready deploy-preview, but its environment forbids production publish — production was published via the zip flow instead.
+- **Live verification** (`https://mediahub-ib1e.netlify.app/` → HTTP200, `index.html` references the freshly built `assets/index-BvWhKRoF.js` — old production served `index-D3bvMH-q.js`).
+- **Viewport screenshots of the live site** (browser render at each width, no horizontal overflow observed, touch-sized controls, hero/CTA/grid all responsive):
+  `320` ✓ · `360` ✓ · `375` ✓ · `390` ✓ (home **and** mobile video editor) · `430` ✓ · `768` ✓ (tablet → hamburger shell) · `1024` ✓ (desktop home **and** full desktop editor workspace with sidebar).
+- **RTL**: verified by committed tests (document `dir` flips, Arabic nav labels, dictionary contract) plus the live deep link `/?lang=ar` screenshot (see §7 for the final state).
 
 ## 6. Honest limitations
 
