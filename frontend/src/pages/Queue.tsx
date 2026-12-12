@@ -1,14 +1,13 @@
 import { QueuePanel } from "../components/QueuePanel";
+import { useT } from "../i18n";
 
 export function Queue() {
+  const t = useT();
   return (
     <div>
       <div className="page-head">
-        <h1>Processing queue</h1>
-        <p>
-          Every job runs with live progress, cancellation, retry and a recorded outcome.
-          Failed jobs never disappear silently.
-        </p>
+        <h1>{t("page.queue")}</h1>
+        <p>{t("queue.sub")}</p>
       </div>
       <QueuePanel />
     </div>

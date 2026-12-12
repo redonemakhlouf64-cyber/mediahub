@@ -38,33 +38,33 @@ export function Dashboard() {
     <div>
       <div className="page-head">
         <h1>{t("page.dashboard")}</h1>
-        <p>Live status of your studio: tools, jobs, files and history — all measured, not estimated.</p>
+        <p>{t("dash.sub")}</p>
       </div>
 
       <div className="stat-grid">
         <div className="stat">
           <div className="s-val">{TOOLS.length}</div>
-          <div className="s-key">Registered tools</div>
+          <div className="s-key">{t("dash.registered")}</div>
         </div>
         <div className="stat">
           <div className="s-val" style={{ color: "var(--ok)" }}>
             {TOOLS.filter((t) => isUsable(t.status)).length}
           </div>
-          <div className="s-key">Usable today</div>
+          <div className="s-key">{t("dash.usable")}</div>
         </div>
         <div className="stat">
           <div className="s-val" style={{ color: "var(--info)" }}>
             {running + queued}
           </div>
-          <div className="s-key">Active jobs</div>
+          <div className="s-key">{t("dash.jobs")}</div>
         </div>
         <div className="stat">
           <div className="s-val">{uploads.list.length}</div>
-          <div className="s-key">Files loaded</div>
+          <div className="s-key">{t("dash.files")}</div>
         </div>
         <div className="stat">
           <div className="s-val">{history.length}</div>
-          <div className="s-key">History entries</div>
+          <div className="s-key">{t("dash.history")}</div>
         </div>
         <div className="stat">
           <div className="s-val" style={{ color: "var(--warn)" }}>
@@ -113,7 +113,7 @@ export function Dashboard() {
               <tr>
                 <th>Category</th>
                 <th>Tools</th>
-                <th>Usable now</th>
+                <th>{t("dash.usable-now")}</th>
               </tr>
             </thead>
             <tbody>

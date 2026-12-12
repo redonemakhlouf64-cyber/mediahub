@@ -112,39 +112,39 @@ export function SettingsPage() {
     <div>
       <div className="page-head">
         <h1>{t("page.settings")}</h1>
-        <p>Preferences are stored locally. Nothing here is sent to a third party.</p>
+        <p>{t("set.sub")}</p>
       </div>
 
       <div className="grid grid-2">
         <div className="card">
-          <div className="tool-name">Appearance</div>
+          <div className="tool-name">{t("set.appearance")}</div>
           <div className="tool-desc" style={{ marginBottom: 12 }}>
-            Dark is the default; light mode is fully supported.
+            {t("set.appearance-desc")}
           </div>
           <div className="row" style={{ gap: 8 }}>
-            {(["dark", "light"] as Theme[]).map((t) => (
+            {(["dark", "light"] as Theme[]).map((mode) => (
               <button
-                key={t}
-                className={`btn ${theme === t ? "btn-primary" : ""}`}
+                key={mode}
+                className={`btn ${theme === mode ? "btn-primary" : ""}`}
                 onClick={() => {
-                  setTheme(t);
-                  setThemeState(t);
+                  setTheme(mode);
+                  setThemeState(mode);
                 }}
-                aria-pressed={theme === t}
+                aria-pressed={theme === mode}
               >
-                {t === "dark" ? "Dark" : "Light"}
+                {mode === "dark" ? t("set.dark") : t("set.light")}
               </button>
             ))}
           </div>
         </div>
 
         <div className="card">
-          <div className="tool-name">Processing limits</div>
+          <div className="tool-name">{t("set.limits")}</div>
           <div className="tool-desc" style={{ marginBottom: 12 }}>
-            File-size cap and queue depth. Defaults protect against runaway jobs.
+            {t("set.limits-desc")}
           </div>
           <label className="small muted" htmlFor="max-size">
-            Max file size (MB)
+            {t("set.max-size")}
           </label>
           <input
             id="max-size"
@@ -162,7 +162,7 @@ export function SettingsPage() {
             style={{ width: "100%", marginTop: 6, marginBottom: 12 }}
           />
           <label className="small muted" htmlFor="max-queue">
-            Max queue depth
+            {t("set.max-queue")}
           </label>
           <input
             id="max-queue"
@@ -182,10 +182,9 @@ export function SettingsPage() {
         </div>
 
         <div className="card">
-          <div className="tool-name">Optional processing backend</div>
+          <div className="tool-name">{t("set.backend")}</div>
           <div className="tool-desc" style={{ marginBottom: 12 }}>
-            Point at your self-hosted Kaleido backend to unlock extractors, FFmpeg jobs and
-            AI models. Leave empty for browser-only mode.
+            {t("set.backend-desc")}
           </div>
           <div className="row" style={{ gap: 8 }}>
             <input
@@ -197,18 +196,18 @@ export function SettingsPage() {
               style={{ flex: 1 }}
             />
             <button className="btn" onClick={probe}>
-              Test
+              {t("set.test")}
             </button>
           </div>
           <div style={{ marginTop: 10 }}>
             {backendState === "ok" && (
-              <span className="pill pill-ok">Backend reachable</span>
+              <span className="pill pill-ok">{t("set.reachable")}</span>
             )}
             {backendState === "down" && (
-              <span className="pill pill-err">Not reachable</span>
+              <span className="pill pill-err">{t("set.not-reachable")}</span>
             )}
             {backendState === "unknown" && backend === "" && (
-              <span className="pill pill-muted">Browser-only mode</span>
+              <span className="pill pill-muted">{t("set.browser-only")}</span>
             )}
           </div>
 
@@ -220,21 +219,21 @@ export function SettingsPage() {
                   className="btn btn-primary btn-sm"
                   onClick={() => void runSystemCheck()}
                 >
-                  Run system check
+                  {t("set.sys-check")}
                 </button>
                 <button
                   type="button"
                   className="btn btn-sm"
                   onClick={() => void refreshJobs()}
                 >
-                  Refresh jobs
+                  {t("set.refresh-jobs")}
                 </button>
                 {jobError && <span className="pill pill-err">{jobError}</span>}
               </div>
 
               {jobs.length > 0 && (
                 <div style={{ display: "grid", gap: 6 }}>
-                  <span className="small muted">Recent backend jobs</span>
+                  <span className="small muted">{t("set.recent-jobs")}</span>
                   {jobs.slice(0, 6).map((j) => (
                     <div key={j.id} className="row wrap" style={{ gap: 8 }}>
                       <span className={pillFor(j.state)}>{j.state}</span>
@@ -246,7 +245,7 @@ export function SettingsPage() {
                         </span>
                       )}
                       {j.state === "succeeded" && (
-                        <span className="small muted">{summarizeResult(j.result) ?? "Done"}</span>
+                        <span className="small muted">{summarizeResult(j.result) ?? t("set.done")}</span>
                       )}
                       {j.state === "failed" && (
                         <span className="small" style={{ color: "var(--err, #ff6b6b)" }}>
@@ -260,7 +259,7 @@ export function SettingsPage() {
                           className="btn btn-sm btn-ghost"
                           onClick={() => void act(cancelJob, j.id)}
                         >
-                          {j.cancel_requested ? "Cancelling…" : "Cancel"}
+                          {j.cancel_requested ? t("set.cancelling") : t("common.cancel")}
                         </button>
                       )}
                       {(j.state === "failed" || j.state === "cancelled") && (
@@ -269,7 +268,7 @@ export function SettingsPage() {
                           className="btn btn-sm btn-ghost"
                           onClick={() => void act(retryJob, j.id)}
                         >
-                          Retry
+                          {t("common.retry")}
                         </button>
                       )}
                       {(j.state === "succeeded" ||
@@ -280,7 +279,7 @@ export function SettingsPage() {
                           className="btn btn-sm btn-ghost"
                           onClick={() => void act(deleteJob, j.id)}
                         >
-                          Delete
+                          {t("common.delete")}
                         </button>
                       )}
                     </div>
@@ -290,13 +289,11 @@ export function SettingsPage() {
 
               {models && (
                 <div style={{ display: "grid", gap: 4 }}>
-                  <span className="small muted">
-                    Model registry — availability detected on the backend host
-                  </span>
+                  <span className="small muted">{t("set.models")}</span>
                   {models.map((m) => (
                     <div key={m.id} className="row wrap" style={{ gap: 8 }}>
                       <span className={`pill ${m.available ? "pill-ok" : "pill-muted"}`}>
-                        {m.available ? "available" : "unavailable"}
+                        {m.available ? t("set.available") : t("set.unavailable")}
                       </span>
                       <span className="mono small">{m.id}</span>
                       <span className="small muted">{m.note}</span>
@@ -309,13 +306,13 @@ export function SettingsPage() {
         </div>
 
         <div className="card">
-          <div className="tool-name">Privacy</div>
+          <div className="tool-name">{t("set.privacy")}</div>
           <div className="tool-desc">
-            <ul style={{ margin: "8px 0 0", paddingLeft: 18 }}>
-              <li>Files are processed locally and never uploaded without consent.</li>
-              <li>No analytics, no telemetry, no third-party trackers.</li>
-              <li>No API keys are embedded in this app.</li>
-              <li>Clearing site data removes projects, favorites and history.</li>
+            <ul style={{ margin: "8px 0 0", paddingInlineStart: 18 }}>
+              <li>{t("set.privacy-1")}</li>
+              <li>{t("set.privacy-2")}</li>
+              <li>{t("set.privacy-3")}</li>
+              <li>{t("set.privacy-4")}</li>
             </ul>
           </div>
         </div>
@@ -323,9 +320,9 @@ export function SettingsPage() {
 
       <div className="row" style={{ marginTop: 18, gap: 10 }}>
         <button className="btn btn-primary" onClick={save}>
-          Save settings
+          {t("set.save")}
         </button>
-        {saved && <span className="pill pill-ok">Saved</span>}
+        {saved && <span className="pill pill-ok">{t("set.saved")}</span>}
       </div>
     </div>
   );
