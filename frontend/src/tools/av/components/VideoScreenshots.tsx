@@ -10,9 +10,9 @@ import {
   JobBar,
   DownloadLink,
   Limitation,
-  downloadSequentially,
-  useAvJobs,
 } from "./ui";
+import { downloadSequentially } from "./download";
+import { useAvJobs } from "./hooks";;
 
 type Mode = "interval" | "timestamps";
 

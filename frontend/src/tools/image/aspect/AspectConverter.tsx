@@ -23,10 +23,10 @@ import {
   LimitNote,
   Select,
   Slider,
-  bytes,
-  usePickedFiles,
   type ResultItem,
 } from "../common/ui";
+import { bytes } from "../common/file";
+import { usePickedFiles } from "../common/hooks";;
 
 /** Preview canvas cap on the longest side. */
 const PREVIEW_MAX = 720;
@@ -56,10 +56,9 @@ export function AspectConverter() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [results, setResults] = useState<ResultItem[]>([]);
-  const [tick, setTick] = useState(0);
 
   const srcRef = useRef<ImageSource | null>(null);
-  const dimRef = useRef<{ w: number; h: number } | null>(null);
+  const [dim, setDim] = useState<{ w: number; h: number } | null>(null);
   const previewRef = useRef<HTMLCanvasElement>(null);
 
   /* -------------------------------------------------------- load source */
@@ -70,11 +69,8 @@ export function AspectConverter() {
       closeSource(srcRef.current);
       srcRef.current = null;
     }
-    dimRef.current = null;
-    if (!active) {
-      setTick((t) => t + 1);
-      return;
-    }
+    setDim(null);
+    if (!active) return;
     const file = active.file;
     void (async () => {
       try {
@@ -84,8 +80,7 @@ export function AspectConverter() {
           return;
         }
         srcRef.current = src;
-        dimRef.current = { w: src.width, h: src.height };
-        setTick((t) => t + 1);
+        setDim({ w: src.width, h: src.height });
       } catch (e) {
         if (alive) setError(e instanceof Error ? e.message : "Could not decode this image.");
       }
@@ -108,7 +103,7 @@ export function AspectConverter() {
 
   useEffect(() => {
     const src = srcRef.current;
-    const dims = dimRef.current;
+    const dims = dim;
     const cv = previewRef.current;
     if (!src || !dims || !cv || !ratio) return;
 
@@ -136,7 +131,7 @@ export function AspectConverter() {
       draw.width,
       draw.height,
     );
-  }, [tick, ratio, mode, outWidth, focusX, focusY, bg, useGradient, gradFrom, gradTo, padFrac]);
+  }, [dim, ratio, mode, outWidth, focusX, focusY, bg, useGradient, gradFrom, gradTo, padFrac]);
 
   /* ------------------------------------------------------------- export */
 
@@ -247,7 +242,7 @@ export function AspectConverter() {
               )}
             </div>
             <div className="small muted" style={{ marginTop: 8 }}>
-              Source: {dimRef.current ? `${dimRef.current.w}×${dimRef.current.h}` : "…"} ·{" "}
+              Source: {dim ? `${dim.w}×${dim.h}` : "…"} ·{" "}
               Output: {ratio ? `${targetDims(ratio.w, ratio.h, outWidth).width}×${targetDims(ratio.w, ratio.h, outWidth).height}` : "—"}
             </div>
           </div>

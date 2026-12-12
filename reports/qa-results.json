@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T16:34:37+00:00",
+  "generated_at": "2026-12-12T14:03:00+00:00",
   "environment": {
     "platform": "android (Termux)",
     "node": "v22.23.5",
@@ -15,22 +15,22 @@
     "lint": {
       "command": "npm run lint",
       "errors": 0,
-      "warnings": 53,
+      "warnings": 19,
       "status": "pass",
-      "note": "flat-config ESLint (typescript-eslint + react-hooks + react-refresh); warnings are pre-existing React-compiler advisory patterns, deliberately non-gating"
+      "note": "flat-config ESLint (typescript-eslint + react-hooks + react-refresh); warnings are advisory React-compiler patterns (reset-on-prop-change effects,2 compiler memoization skips), deliberately non-gating"
     },
     "tests": {
       "command": "npx vitest run",
       "files": 52,
       "passed": 573,
       "failed": 0,
-      "duration_seconds": 164,
+      "duration_seconds": 166,
       "status": "pass"
     },
     "build": {
       "command": "npm run build",
       "status": "pass",
-      "duration_seconds": 17.14
+      "duration_seconds": 17.31
     }
   },
   "backend": {

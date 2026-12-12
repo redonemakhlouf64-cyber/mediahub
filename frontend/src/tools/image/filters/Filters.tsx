@@ -24,10 +24,10 @@ import {
   LimitNote,
   Select,
   Slider,
-  bytes,
-  usePickedFiles,
   type ResultItem,
 } from "../common/ui";
+import { bytes } from "../common/file";
+import { usePickedFiles } from "../common/hooks";;
 
 /** Preview is processed at ≤720 px so sliders stay responsive; export is full-res. */
 const PREVIEW_MAX = 720;

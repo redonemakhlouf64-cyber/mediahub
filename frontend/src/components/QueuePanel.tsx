@@ -1,25 +1,13 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { X, RotateCcw, Pause as PauseIcon, Download as Dl } from "lucide-react";
 import {
-  subscribeJobs,
-  getJobs,
   cancelJob,
   retryJob,
   removeJob,
   clearFinishedJobs,
 } from "../lib/jobs";
-import type { ProcessingJob } from "../types";
+import { useJobs } from "../lib/useJobs";
 import { getTool } from "../registry/tools";
-
-export function useJobs(): ProcessingJob[] {
-  const [jobs, setJobs] = useState<ProcessingJob[]>(getJobs);
-  useEffect(() => {
-    setJobs(getJobs());
-    return subscribeJobs(setJobs);
-  }, []);
-  return jobs;
-}
 
 export function QueuePanel({ limit }: { limit?: number }) {
   const jobs = useJobs();

@@ -7,8 +7,8 @@ import {
   ErrorNote,
   Field,
   Limitation,
-  downloadSequentially,
 } from "./ui";
+import { downloadSequentially } from "./download";;
 
 interface Entry {
   key: string;

@@ -9,8 +9,8 @@ import {
   DownloadLink,
   Limitation,
   Stat,
-  useAvJobs,
 } from "./ui";
+import { useAvJobs } from "./hooks";;
 
 /** Histogram-difference scene detection with a sensitivity slider. */
 export function SceneDetector() {

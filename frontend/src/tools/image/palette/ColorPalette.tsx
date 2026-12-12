@@ -9,10 +9,9 @@ import {
   LimitNote,
   Select,
   Slider,
-  bytes,
-  copyText,
-  usePickedFiles,
 } from "../common/ui";
+import { bytes, copyText } from "../common/file";
+import { usePickedFiles } from "../common/hooks";;
 
 /** Downsample cap — quantization runs on this many pixels at most. */
 const SAMPLE_MAX = 1024;
@@ -35,18 +34,17 @@ export function ColorPalette() {
   const [computing, setComputing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState<string | null>(null);
-  const [samplesTick, setSamplesTick] = useState(0);
   const [exportUrl, setExportUrl] = useState<{ url: string; name: string } | null>(null);
   const [exporting, setExporting] = useState(false);
 
-  const samplesRef = useRef<number[][] | null>(null);
+  const [sampleList, setSampleList] = useState<number[][] | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   /* --------------------------------------------------- sample the image */
 
   useEffect(() => {
     let alive = true;
-    samplesRef.current = null;
+    setSampleList(null);
     setSwatches([]);
     setExportUrl(null);
     if (!active) return;
@@ -72,7 +70,7 @@ export function ColorPalette() {
           setError("Every sampled pixel is transparent — there is no palette to extract.");
           return;
         }
-        samplesRef.current = samples;
+        setSampleList(samples);
         // paint the sampled preview
         const cv = canvasRef.current;
         if (cv) {
@@ -85,7 +83,6 @@ export function ColorPalette() {
             ctx.putImageData(img, 0, 0);
           }
         }
-        setSamplesTick((t) => t + 1);
       } catch (e) {
         if (alive) setError(e instanceof Error ? e.message : "Could not decode this image.");
       }
@@ -98,7 +95,7 @@ export function ColorPalette() {
   /* ------------------------------------------------------- quantize */
 
   useEffect(() => {
-    const samples = samplesRef.current;
+    const samples = sampleList;
     if (!samples || samples.length === 0) return;
     let alive = true;
     setComputing(true);
@@ -119,7 +116,7 @@ export function ColorPalette() {
       alive = false;
       clearTimeout(timer);
     };
-  }, [samplesTick, count, method, seed]);
+  }, [sampleList, count, method, seed]);
 
   /* --------------------------------------------------------- exports */
 
@@ -232,8 +229,8 @@ export function ColorPalette() {
               style={{ width: "100%", height: "auto", borderRadius: "var(--r-sm)", display: "block" }}
             />
             <div className="small muted" style={{ marginTop: 8 }}>
-              {samplesRef.current
-                ? `${samplesRef.current.length.toLocaleString()} pixels sampled (transparent pixels skipped)`
+              {sampleList
+                ? `${sampleList.length.toLocaleString()} pixels sampled (transparent pixels skipped)`
                 : "Sampling…"}
             </div>
           </div>

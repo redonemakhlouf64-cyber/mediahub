@@ -2,32 +2,10 @@
  * Shared UI building blocks for the AV tool workspaces: file dropzone,
  * job progress with cancel/retry, download buttons, stats and notes.
  */
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Download, Upload, RotateCcw, X } from "lucide-react";
-import { subscribeJobs, getJobs, cancelJob, retryJob } from "../../../lib/jobs";
+import { cancelJob, retryJob } from "../../../lib/jobs";
 import type { ProcessingJob } from "../../../types";
-
-/** Live view of the shared job queue. */
-export function useAvJobs(): ProcessingJob[] {
-  const [jobs, setJobs] = useState<ProcessingJob[]>(getJobs);
-  useEffect(() => subscribeJobs(setJobs), []);
-  return jobs;
-}
-
-/** Object URL for a local blob preview; revoked on change/unmount. */
-export function useObjectUrl(data: Blob | null | undefined): string | null {
-  const [url, setUrl] = useState<string | null>(null);
-  useEffect(() => {
-    if (!data) {
-      setUrl(null);
-      return;
-    }
-    const u = URL.createObjectURL(data);
-    setUrl(u);
-    return () => URL.revokeObjectURL(u);
-  }, [data]);
-  return url;
-}
 
 export function Dropzone({
   accept,
@@ -195,28 +173,3 @@ export function Stat({ k, v }: { k: string; v: string }) {
   );
 }
 
-export function sleep(ms: number): Promise<void> {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-/** Click a download for one object URL. */
-export function triggerDownload(url: string, name: string): void {
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = name;
-  a.rel = "noopener";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-}
-
-/** Sequential anchor clicks — browsers allow one download per click. */
-export async function downloadSequentially(
-  items: { url: string; name: string }[],
-  delayMs = 400,
-): Promise<void> {
-  for (const item of items) {
-    triggerDownload(item.url, item.name);
-    await sleep(delayMs);
-  }
-}

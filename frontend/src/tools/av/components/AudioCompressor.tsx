@@ -10,9 +10,8 @@ import {
   DownloadLink,
   Limitation,
   Stat,
-  useAvJobs,
-  useObjectUrl,
 } from "./ui";
+import { useAvJobs, useObjectUrl } from "./hooks";;
 
 interface Params {
   thresholdDb: number;

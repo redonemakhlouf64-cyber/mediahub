@@ -9,9 +9,9 @@ import {
   Field,
   Limitation,
   Stat,
-  triggerDownload,
-  useObjectUrl,
 } from "./ui";
+import { triggerDownload } from "./download";
+import { useObjectUrl } from "./hooks";;
 
 interface Decoded {
   name: string;

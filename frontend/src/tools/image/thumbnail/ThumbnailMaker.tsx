@@ -24,10 +24,10 @@ import {
   LimitNote,
   Select,
   Slider,
-  bytes,
-  usePickedFiles,
   type ResultItem,
 } from "../common/ui";
+import { bytes } from "../common/file";
+import { usePickedFiles } from "../common/hooks";;
 
 /** Preview is rendered at this cap on the longest side; export is full size. */
 const PREVIEW_MAX = 640;
@@ -85,18 +85,23 @@ export function ThumbnailMaker({ intent }: { intent?: ThumbnailRecipe | null } =
 
   /* ------------------------------------------------ gallery recipe apply */
 
-  useEffect(() => {
-    if (!intent) return;
-    if (EXPORT_SIZES.some((s) => s.id === intent.sizeId)) setSizeId(intent.sizeId);
-    if (TEMPLATES.some((t) => t.id === intent.templateId)) setTemplateId(intent.templateId);
-    setTitle(intent.title);
-    setSubtitle(intent.subtitle);
-    setShapeColor(intent.shapeColor);
-    setGradTo(intent.gradTo);
-    setGradToAlpha(0.88);
-    setError(null);
-    setTick((t) => t + 1);
-  }, [intent]);
+  // Apply a Design Studio recipe when the prop changes — tracked during
+  // render (intent identity is stable: it lives in the studio's useState).
+  const [appliedIntent, setAppliedIntent] = useState<typeof intent>(null);
+  if (intent !== appliedIntent) {
+    setAppliedIntent(intent);
+    if (intent) {
+      if (EXPORT_SIZES.some((s) => s.id === intent.sizeId)) setSizeId(intent.sizeId);
+      if (TEMPLATES.some((t) => t.id === intent.templateId)) setTemplateId(intent.templateId);
+      setTitle(intent.title);
+      setSubtitle(intent.subtitle);
+      setShapeColor(intent.shapeColor);
+      setGradTo(intent.gradTo);
+      setGradToAlpha(0.88);
+      setError(null);
+      setTick((t) => t + 1);
+    }
+  }
 
   /* ------------------------------------------------------ base image */
 

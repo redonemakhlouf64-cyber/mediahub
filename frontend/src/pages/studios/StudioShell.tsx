@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import { Link } from "react-router-dom";
 import { useT } from "../../i18n";
 import { ArrowRight, Cpu, Shield } from "lucide-react";
@@ -24,7 +25,7 @@ export function StudioShell({
   const t = useT();
   const tool = getTool(toolId);
   if (!tool) return null;
-  const Icon = resolveIcon(tool.icon);
+  const toolIcon = createElement(resolveIcon(tool.icon), { size: 26 });
   const related = TOOLS.filter((t) => t.category === tool.category && t.id !== tool.id).slice(0, 5);
 
   return (
@@ -34,7 +35,7 @@ export function StudioShell({
           className="tool-icon"
           style={{ ["--tool-accent" as string]: CATEGORY_VAR[tool.category], width: 52, height: 52 }}
         >
-          <Icon size={26} />
+          {toolIcon}
         </div>
         <div style={{ flex: 1, minWidth: 260 }}>
           <div className="row wrap" style={{ gap: 10 }}>

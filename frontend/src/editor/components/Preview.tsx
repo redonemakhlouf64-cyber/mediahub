@@ -53,9 +53,10 @@ function useElementWidth(): [(node: HTMLDivElement | null) => void, number] {
     }
   };
   useEffect(() => {
-    window.addEventListener("resize", onResize.current);
+    const handleResize = onResize.current;
+    window.addEventListener("resize", handleResize);
     return () => {
-      window.removeEventListener("resize", onResize.current);
+      window.removeEventListener("resize", handleResize);
       observer.current?.disconnect();
     };
   }, []);
@@ -80,8 +81,7 @@ export function Preview({
 }: PreviewProps) {
   const [frameRef, containerWidth] = useElementWidth();
   const mediaRefs = useRef(new Map<string, HTMLMediaElement>());
-  const byId = useRef(new Map<string, MediaAsset>());
-  byId.current = new Map(assets.map((a) => [a.id, a]));
+  const byId = new Map(assets.map((a) => [a.id, a]));
 
   const duration = projectDuration(project);
   const { width: cw, height: ch } = project.canvasSize;
@@ -129,7 +129,7 @@ export function Preview({
 
   const renderMediaLayer = (entry: { track: Track; clip: Clip }, zIndex: number) => {
     const { clip } = entry;
-    const asset = byId.current.get(clip.assetId);
+    const asset = byId.get(clip.assetId);
     const opacity = clipOpacityAt(clip, playhead);
     const filter = filtersToCss(clip.filters);
     const style = asset ? mediaLayerStyle(asset, clip, project.canvasSize, opacity, filter) : undefined;
@@ -312,7 +312,7 @@ export function Preview({
 }
 
 /** #rrggbb / #rgb → rgba() with the given alpha. */
-export function hexToRgba(hex: string, alpha: number): string {
+function hexToRgba(hex: string, alpha: number): string {
   const raw = hex.replace("#", "");
   const full =
     raw.length === 3

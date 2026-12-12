@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { TOOLS } from "../registry/tools";
 import { CATEGORY_LABEL, isUsable, CATEGORY_VAR } from "../lib/status";
 import type { ImplementationStatus, ToolCategory } from "../types";
-import { useJobs } from "../components/QueuePanel";
+import { useJobs } from "../lib/useJobs";
 import { getHistory, getFavorites } from "../lib/storage";
 import { uploads } from "../lib/upload";
 import { UploadsPanel } from "../components/UploadsPanel";

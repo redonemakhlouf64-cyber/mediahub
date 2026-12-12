@@ -39,10 +39,10 @@ import {
   FileDrop,
   LimitNote,
   Slider,
-  bytes,
-  usePickedFiles,
   type ResultItem,
 } from "../common/ui";
+import { bytes } from "../common/file";
+import { usePickedFiles } from "../common/hooks";;
 
 /** Editing happens on a copy capped to this longest side. */
 const EDIT_MAX = 1600;

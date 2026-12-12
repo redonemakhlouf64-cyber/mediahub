@@ -22,10 +22,9 @@ import {
   LimitNote,
   Select,
   Slider,
-  bytes,
-  copyText,
-  usePickedFiles,
 } from "../common/ui";
+import { bytes, copyText } from "../common/file";
+import { usePickedFiles } from "../common/hooks";;
 
 /** Images are downscaled to this cap before hashing (hashes resample anyway). */
 const HASH_INPUT_MAX = 256;
@@ -48,13 +47,12 @@ export function DuplicateDetector() {
   const [busy, setBusy] = useState(false);
   const [total, setTotal] = useState(0);
   const [finished, setFinished] = useState(0);
+
+  // Completion clamp adjusted during render; converges once busy flips false.
+  if (busy && total > 0 && finished >= total) setBusy(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [reportUrl, setReportUrl] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (busy && total > 0 && finished >= total) setBusy(false);
-  }, [busy, total, finished]);
 
   // Drop hashes for files the user removed.
   useEffect(() => {

@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Cpu, Gauge, Shield, ArrowRight } from "lucide-react";
 import { getTool, TOOLS } from "../registry/tools";
@@ -37,7 +38,7 @@ export function ToolPage({ fixedToolId }: { fixedToolId?: string }) {
     );
   }
 
-  const Icon = resolveIcon(tool.icon);
+  const toolIcon = createElement(resolveIcon(tool.icon), { size: 26 });
   const related = TOOLS.filter(
     (t) => t.category === tool.category && t.id !== tool.id,
   ).slice(0, 4);
@@ -52,7 +53,7 @@ export function ToolPage({ fixedToolId }: { fixedToolId?: string }) {
           className="tool-icon"
           style={{ ["--tool-accent" as string]: CATEGORY_VAR[tool.category], width: 52, height: 52 }}
         >
-          <Icon size={26} />
+          {toolIcon}
         </div>
         <div style={{ flex: 1, minWidth: 260 }}>
           <div className="row wrap" style={{ gap: 10 }}>

@@ -10,7 +10,8 @@ import { ArrowDown, ArrowUp, Film, Trash2 } from "lucide-react";
 import { encodeGif, type GifFrame } from "./gif-encoder";
 import { filesToFrames } from "./frames";
 import { createObjectUrl, downloadBytes, revokeUrl } from "../common/download";
-import { Field, MediaDropzone, Notice, Stat, errorMessage, formatBytes } from "../common/ui";
+import { Field, MediaDropzone, Notice, Stat } from "../common/ui";
+import { errorMessage, formatBytes } from "../common/format";;
 
 export interface FramesToGifProps {
   title: string;

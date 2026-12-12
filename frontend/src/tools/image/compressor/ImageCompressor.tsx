@@ -19,10 +19,10 @@ import {
   LimitNote,
   Select,
   Slider,
-  bytes,
-  usePickedFiles,
   type ResultItem,
 } from "../common/ui";
+import { bytes } from "../common/file";
+import { usePickedFiles } from "../common/hooks";;
 
 /**
  * Image Compressor — every reported number is measured from a real encoded

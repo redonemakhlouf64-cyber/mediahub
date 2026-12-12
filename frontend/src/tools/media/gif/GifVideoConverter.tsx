@@ -17,7 +17,8 @@ import { Film, Repeat } from "lucide-react";
 import { decodeGif, type DecodedGif } from "./decode";
 import { encodeGif, type GifFrame } from "./gif-encoder";
 import { downloadBytes, revokeUrl } from "../common/download";
-import { MediaDropzone, Notice, formatBytes } from "../common/ui";
+import { MediaDropzone, Notice } from "../common/ui";
+import { formatBytes } from "../common/format";;
 
 interface GifLoaded {
   name: string;

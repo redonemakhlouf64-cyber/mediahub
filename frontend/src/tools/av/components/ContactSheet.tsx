@@ -9,8 +9,8 @@ import {
   DownloadLink,
   Limitation,
   Stat,
-  useAvJobs,
 } from "./ui";
+import { useAvJobs } from "./hooks";;
 
 /** Sample N frames from a video and compose a labeled grid PNG. */
 export function ContactSheet() {

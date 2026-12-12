@@ -16,7 +16,8 @@ import {
 } from "./qr-encoder";
 import { qrToPngBlob } from "./qr-export";
 import { downloadDataUri, downloadBytes } from "../common/download";
-import { Field, Notice, Stat, errorMessage, formatBytes } from "../common/ui";
+import { Field, Notice, Stat } from "../common/ui";
+import { errorMessage, formatBytes } from "../common/format";;
 
 const byteLength = (text: string): number => new TextEncoder().encode(text).length;
 

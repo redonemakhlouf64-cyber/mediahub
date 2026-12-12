@@ -7,7 +7,8 @@
 import { useState } from "react";
 import { FileSearch } from "lucide-react";
 import { inspectMedia, type Inspection } from "./index";
-import { MediaDropzone, Notice, formatBytes } from "../common/ui";
+import { MediaDropzone, Notice } from "../common/ui";
+import { formatBytes } from "../common/format";;
 
 interface Loaded {
   name: string;

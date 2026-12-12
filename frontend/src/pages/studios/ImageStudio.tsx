@@ -59,9 +59,8 @@ export function ImageStudio() {
     (r) => r.file.kind === "image" && r.state === "completed",
   );
 
-  useEffect(() => {
-    if (!selected && imageFiles.length) setSelected(imageFiles[0].file.id);
-  }, [imageFiles, selected]);
+  // Select the first image during render; converges on the next pass.
+  if (!selected && imageFiles.length) setSelected(imageFiles[0].file.id);
 
   const current = imageFiles.find((r) => r.file.id === selected);
 

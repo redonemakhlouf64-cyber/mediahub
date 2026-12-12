@@ -40,7 +40,7 @@ Commit `afd3f36` — FastAPI:
 | Gate | Result |
 |------|--------|
 | TypeScript (`tsc --noEmit`) | clean |
-| ESLint (`npm run lint`) | **0 errors**, 53 advisory warnings (React-compiler family kept visible as warnings) |
+| ESLint (`npm run lint`) | **0 errors**, 19 advisory warnings (burned down from 53 on 2026-12-12: split 5 component modules for fast-refresh, converted render-phase refs to state/elements, render-phase clamps, `useSyncExternalStore` for the job-queue hooks; remaining 17 are reset-on-prop-change effects + 2 compiler memoization skips, kept visible as warnings) |
 | Backend pyflakes (`.venv/bin/pyflakes app tests`) | clean |
 | Vitest | **573/573** (52 files) |
 | Backend pytest | **42/42** |
@@ -66,7 +66,7 @@ Lint was newly set up this mission (flat config, `eslint.config.js`); every erro
 - MP4 export depends on `MediaRecorder.isTypeSupported`; unsupported browsers get WebM with an honest label — no silent failure.
 - Chroma key runs in-browser (WebGL) with an honest fallback when WebGL is unavailable; AI matting stays backend-only.
 - Backend jobs are in-memory (lost on backend restart) — honest by design for an optional local service; no fake persistence claims.
-- Lint warnings (53) are pre-existing React-compiler advisory patterns, deliberately non-gating.
+- Lint warnings (19, down from 53 after a dedicated burn-down pass) are React-compiler advisory patterns — reset-on-prop-change effects and 2 compiler memoization skips — deliberately non-gating.
 
 ## 7. Final state
 

@@ -9,7 +9,8 @@ import { Eye, ShieldOff } from "lucide-react";
 import { parseExif, type ExifResult } from "./exif";
 import { stripExif } from "./strip";
 import { downloadBytes } from "../common/download";
-import { MediaDropzone, Notice, formatBytes } from "../common/ui";
+import { MediaDropzone, Notice } from "../common/ui";
+import { formatBytes } from "../common/format";;
 
 interface Loaded {
   name: string;

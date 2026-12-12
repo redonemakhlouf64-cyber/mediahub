@@ -13,7 +13,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Download, Pause, Pipette, Play, RotateCcw, Square, Video } from "lucide-react";
-import { Dropzone, ErrorNote, Field, Limitation, Stat, triggerDownload } from "./ui";
+import { Dropzone, ErrorNote, Field, Limitation, Stat } from "./ui";
+import { triggerDownload } from "./download";;
 import { hexToRgb, mimeToExt, probeChromaExportMime, rgbToHex } from "../chroma";
 
 /** Preview/recording cap so real-time GPU upload stays smooth on phones. */
@@ -151,16 +152,18 @@ export function ChromaKeyStudio() {
     bgMode,
     bgRgb,
   });
-  paramsRef.current = {
-    kind: src?.kind ?? "image",
-    keyRgb,
-    sim: similarity,
-    smooth: smoothness,
-    spill,
-    bgMode,
-    bgRgb,
-  };
-  playingRef.current = playing;
+  useEffect(() => {
+    paramsRef.current = {
+      kind: src?.kind ?? "image",
+      keyRgb,
+      sim: similarity,
+      smooth: smoothness,
+      spill,
+      bgMode,
+      bgRgb,
+    };
+    playingRef.current = playing;
+  });
 
   /* ------------------------------- source ------------------------------- */
 

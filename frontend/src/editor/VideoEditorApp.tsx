@@ -73,7 +73,7 @@ function readInitial(): InitialState {
 
 export function VideoEditorApp() {
   const t = useT();
-  const initial = useMemo(readInitial, []);
+  const initial = useMemo(() => readInitial(), []);
   const [history, setHistory] = useState<History<Project>>(initial.history);
   const [assets, setAssets] = useState<MediaAsset[]>(initial.assets);
   const [restoredAt] = useState<string | null>(initial.restoredAt);
@@ -97,6 +97,10 @@ export function VideoEditorApp() {
 
   const project = history.present;
   const duration = projectDuration(project);
+  // Clamp the playhead when the timeline shrinks — adjusted during render;
+  // both conditions converge on the following pass.
+  if (playhead > duration) setPlayhead(duration);
+  if (duration <= 0 && playing) setPlaying(false);
   const tool = getTool("video-editor");
   const loadFileRef = useRef<HTMLInputElement | null>(null);
 
@@ -113,12 +117,6 @@ export function VideoEditorApp() {
     const id = setTimeout(() => saveAutosave(project, assets), AUTOSAVE_DELAY);
     return () => clearTimeout(id);
   }, [project, assets]);
-
-  // Clamp the playhead when the timeline shrinks.
-  useEffect(() => {
-    if (playhead > duration) setPlayhead(duration);
-    if (duration <= 0 && playing) setPlaying(false);
-  }, [duration, playhead, playing]);
 
   // ------------------------------- playback --------------------------------
   useEffect(() => {

@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import { Star } from "lucide-react";
 import { icon } from "./iconMap";
 import type { Tool } from "../types";
@@ -54,7 +55,7 @@ export function ToolCard({
   onToggleFavorite: (id: string) => void;
 }) {
   const t = useT();
-  const Icon = icon(tool.icon);
+  const toolIcon = createElement(icon(tool.icon), { size: 20, "aria-hidden": true });
   return (
     <a
       className="card hoverable tool-card"
@@ -64,7 +65,7 @@ export function ToolCard({
     >
       <div className="tool-card-top">
         <div className="tool-icon">
-          <Icon size={20} aria-hidden />
+          {toolIcon}
         </div>
         <button
           className={`fav-btn ${favorite ? "on" : ""}`}
