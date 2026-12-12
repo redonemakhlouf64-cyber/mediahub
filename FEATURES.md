@@ -51,15 +51,26 @@ per-tool list).
 
 ## 3. Downloader center
 
-- Live URL detection for 16 sources with honest availability badges —
+- Six-step workflow (paste → detect → check availability → media details →
+  format choice → download, or an honest explanation with an official
+  alternative) — **IMPLEMENTED**
+- Six-status truthful provider vocabulary (available · limited · backend
+  required · temporarily unavailable · unsupported · authentication
+  required), synced frontend ↔ backend by test — **IMPLEMENTED**
+- Individual provider modules for all 16 sources (frontend
+  `src/downloader/providers/`, backend `backend/app/providers/`) with a
+  defensive registry — one broken module cannot break detection —
   **IMPLEMENTED**
+- `GET /api/download/providers` status listing + `POST /api/download/resolve`
+  format listing — **IMPLEMENTED** (optional backend)
 - Direct media URL download with streaming progress and safe filenames —
-  **IMPLEMENTED**
+  **IMPLEMENTED** (status `limited`: host must allow CORS)
+- Internet Archive provider — public metadata API, browser-native
+  (CORS verified `*`) and backend — **IMPLEMENTED**
 - Platform extractors (YouTube/TikTok/Instagram/Facebook/Reddit/X/
-  Pinterest/Vimeo/Dailymotion/Twitch/SoundCloud/Tumblr/Threads/LinkedIn) —
-  **REQUIRES_BACKEND** (registered but honestly unavailable without it)
-- Internet Archive provider (backend, public metadata API) —
-  **IMPLEMENTED_WITH_LIMITATIONS**
+  Pinterest/Vimeo/Dailymotion/Twitch/SoundCloud/Tumblr) —
+  **REQUIRES_BACKEND** (registered but honestly unavailable without it;
+  Threads = unsupported, LinkedIn = auth_required — never bypassed)
 - Backend URL/SSRF validation with private-range blocking — **IMPLEMENTED**
 - Backend provider registry with `ProviderUnavailable` honesty contract —
   **IMPLEMENTED**

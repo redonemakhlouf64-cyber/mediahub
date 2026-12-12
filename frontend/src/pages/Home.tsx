@@ -25,37 +25,55 @@ const STUDIO_ENTRIES = [
   {
     to: "/video-editor",
     icon: Clapperboard,
-    title: "Video Editor",
-    desc: "Multi-track timeline: trim, split, merge, text, transitions, export.",
+    titleKey: "home.studio-video-t",
+    descKey: "home.studio-video-d",
     accent: "var(--cat-video)",
   },
   {
     to: "/image-studio",
     icon: ImageIcon,
-    title: "Image Studio",
-    desc: "Convert, resize, compress, filter and annotate — fully local.",
+    titleKey: "home.studio-image-t",
+    descKey: "home.studio-image-d",
     accent: "var(--cat-image)",
   },
   {
     to: "/audio-studio",
     icon: AudioLines,
-    title: "Audio Studio",
-    desc: "Waveform editing, fades, normalization and export.",
+    titleKey: "home.studio-audio-t",
+    descKey: "home.studio-audio-d",
     accent: "var(--cat-audio)",
   },
   {
     to: "/downloader",
     icon: Download,
-    title: "Downloader Center",
-    desc: "Detect sources, inspect formats, download what you're entitled to.",
+    titleKey: "home.studio-dl-t",
+    descKey: "home.studio-dl-d",
     accent: "var(--cat-download)",
   },
 ] as const;
+
+const ONBOARD_KEY = "kaleido.v1.onboarded";
 
 export function Home() {
   const tr = useT();
   const [favorites, setFavorites] = useState<string[]>(getFavorites());
   const [recents, setRecents] = useState<RecentProject[]>(getRecents());
+  // Short first-time onboarding — dismissible, persisted, never a modal trap.
+  const [showOnboard, setShowOnboard] = useState(() => {
+    try {
+      return localStorage.getItem(ONBOARD_KEY) !== "1";
+    } catch {
+      return false;
+    }
+  });
+  const dismissOnboard = () => {
+    try {
+      localStorage.setItem(ONBOARD_KEY, "1");
+    } catch {
+      /* private mode — dismissal lasts this session only */
+    }
+    setShowOnboard(false);
+  };
 
   useEffect(() => {
     const sync = () => setFavorites(getFavorites());
@@ -97,9 +115,9 @@ export function Home() {
         <div className="row wrap" style={{ gap: 10, marginBottom: 14 }}>
           <Logo size={30} />
           <span className="pill pill-ok" style={{ fontWeight: 650 }}>
-            Open source · MIT
+            {tr("home.pill-oss")}
           </span>
-          <span className="pill pill-muted">Phase 1 foundation</span>
+          <span className="pill pill-muted">{tr("home.pill-phase")}</span>
         </div>
         <h1>
           {tr("page.home-title-a")} <em>{tr("page.home-title-em")}</em> {tr("page.home-title-b")}
@@ -121,6 +139,34 @@ export function Home() {
         </div>
       </section>
 
+      {/* ------------------------------------------------- onboarding (first visit) */}
+      {showOnboard && (
+        <section className="section" aria-label={tr("home.onboard.title")}>
+          <div
+            className="card row wrap"
+            style={{ gap: 14, borderColor: "var(--accent)" }}
+          >
+            <div
+              className="tool-icon"
+              style={{ ["--tool-accent" as string]: "var(--cat-ai)" }}
+            >
+              <Sparkles size={18} aria-hidden />
+            </div>
+            <div style={{ flex: "1 1 260px", minWidth: 0 }}>
+              <div className="tool-name">{tr("home.onboard.title")}</div>
+              <ul style={{ margin: "6px 0 0", paddingInlineStart: 18 }}>
+                <li>{tr("home.onboard.1")}</li>
+                <li>{tr("home.onboard.2")}</li>
+                <li>{tr("home.onboard.3")}</li>
+              </ul>
+            </div>
+            <button className="btn btn-primary" onClick={dismissOnboard}>
+              {tr("home.onboard.dismiss")}
+            </button>
+          </div>
+        </section>
+      )}
+
       {/* -------------------------------------------------- studio entries */}
       <section className="section">
         <div className="section-head">
@@ -135,8 +181,8 @@ export function Home() {
               <div className="tool-icon" style={{ ["--tool-accent" as string]: s.accent, marginBottom: 12 }}>
                 <s.icon size={20} aria-hidden />
               </div>
-              <div className="tool-name">{s.title}</div>
-              <div className="tool-desc">{s.desc}</div>
+              <div className="tool-name">{tr(s.titleKey)}</div>
+              <div className="tool-desc">{tr(s.descKey)}</div>
               <div className="tool-card-foot" style={{ marginTop: 12 }}>
                 <span className="btn btn-sm btn-ghost">
                   {tr("common.open")} <ArrowRight size={13} />
@@ -152,10 +198,7 @@ export function Home() {
         <div className="section-head">
           <div>
             <h2 className="section-title">{tr("sec.upload")}</h2>
-            <p className="section-sub">
-              Drag-and-drop, multi-file, validated by magic bytes. Files stay on your
-              device.
-            </p>
+            <p className="section-sub">{tr("home.upload-sub")}</p>
           </div>
         </div>
         <UploadsPanel />
@@ -166,16 +209,14 @@ export function Home() {
         <div className="section-head">
           <div>
             <h2 className="section-title">{tr("sec.favorites")}</h2>
-            <p className="section-sub">Star any tool to pin it here.</p>
+            <p className="section-sub">{tr("home.fav-sub")}</p>
           </div>
           <Link className="btn btn-sm btn-ghost" to="/favorites">
-            All favorites
+            {tr("home.fav-all")}
           </Link>
         </div>
         {favTools.length === 0 ? (
-          <div className="empty">
-            No favorites yet — tap the ★ on a tool card to pin it here.
-          </div>
+          <div className="empty">{tr("home.fav-empty")}</div>
         ) : (
           <div className="grid grid-4">
             {favTools.map((t) => (
@@ -197,9 +238,7 @@ export function Home() {
             <h2 className="section-title">
               <Sparkles size={16} style={{ verticalAlign: -2, color: "var(--cat-ai)" }} /> {tr("sec.featured-ai")}
             </h2>
-            <p className="section-sub">
-              Model registry included. GPU tools state their requirements before running.
-            </p>
+            <p className="section-sub">{tr("home.ai-sub")}</p>
           </div>
         </div>
         <div className="grid grid-4">
@@ -216,17 +255,14 @@ export function Home() {
             <h2 className="section-title">
               <Clock size={16} style={{ verticalAlign: -2, color: "var(--text-tertiary)" }} /> {tr("sec.recent")}
             </h2>
-            <p className="section-sub">Stored locally in your browser.</p>
+            <p className="section-sub">{tr("home.recent-sub")}</p>
           </div>
           <Link className="btn btn-sm btn-ghost" to="/projects">
-            My Projects
+            {tr("home.recent-all")}
           </Link>
         </div>
         {recents.length === 0 ? (
-          <div className="empty">
-            No projects yet. Open a studio and start editing — sessions appear here
-            automatically.
-          </div>
+          <div className="empty">{tr("home.recent-empty")}</div>
         ) : (
           <div className="grid grid-4">
             {recents.map((r) => (
@@ -249,17 +285,15 @@ export function Home() {
               <LayoutTemplate size={16} style={{ verticalAlign: -2, color: "var(--cat-design)" }} />{" "}
               {tr("sec.templates")}
             </h2>
-            <p className="section-sub">
-              Open-license presets — typography, thumbnails and social layouts.
-            </p>
+            <p className="section-sub">{tr("home.templates-sub")}</p>
           </div>
         </div>
         <div className="grid grid-4">
           {[
-            { id: "t-caption", name: "Caption preset pack", to: "/tools/text-studio", accent: "var(--cat-subtitle)" },
-            { id: "t-thumb", name: "Thumbnail layouts", to: "/tools/thumbnail-maker", accent: "var(--cat-image)" },
-            { id: "t-post", name: "Social post grids", to: "/design-studio", accent: "var(--cat-design)" },
-            { id: "t-lower3", name: "Lower thirds", to: "/tools/text-studio", accent: "var(--cat-video)" },
+            { id: "t-caption", nameKey: "home.tpl-caption", to: "/tools/text-studio", accent: "var(--cat-subtitle)" },
+            { id: "t-thumb", nameKey: "home.tpl-thumb", to: "/tools/thumbnail-maker", accent: "var(--cat-image)" },
+            { id: "t-post", nameKey: "home.tpl-post", to: "/design-studio", accent: "var(--cat-design)" },
+            { id: "t-lower3", nameKey: "home.tpl-lower", to: "/tools/text-studio", accent: "var(--cat-video)" },
           ].map((tpl) => {
             const tool = getTool(tpl.id.replace("t-", ""));
             return (
@@ -270,11 +304,9 @@ export function Home() {
                 >
                   <LayoutTemplate size={18} />
                 </div>
-                <div className="tool-name">{tpl.name}</div>
+                <div className="tool-name">{tr(tpl.nameKey)}</div>
                 <div className="tool-desc">
-                  {tpl.id === "t-post"
-                    ? "Grid-based post layouts with snap guides."
-                    : "Original presets with open-license fonts."}
+                  {tr(tpl.id === "t-post" ? "home.tpl-post-desc" : "home.tpl-desc")}
                 </div>
                 {tool && (
                   <div style={{ marginTop: 8 }}>
@@ -293,12 +325,11 @@ export function Home() {
           <div>
             <h2 className="section-title">{tr("sec.library")}</h2>
             <p className="section-sub">
-              {usableCount} of {TOOLS.length} tools are usable today — every card shows its
-              real implementation status.
+              {tr("home.library-sub", { usable: usableCount, total: TOOLS.length })}
             </p>
           </div>
           <Link className="btn btn-sm btn-ghost" to="/tools">
-            Full catalog <ArrowRight size={13} />
+            {tr("home.library-all")} <ArrowRight size={13} />
           </Link>
         </div>
         <div className="grid grid-4">
@@ -329,10 +360,10 @@ export function Home() {
         <div className="section-head">
           <div>
             <h2 className="section-title">{tr("page.queue")}</h2>
-            <p className="section-sub">Live progress, cancellation and retry.</p>
+            <p className="section-sub">{tr("home.queue-sub")}</p>
           </div>
           <Link className="btn btn-sm btn-ghost" to="/queue">
-            Open queue
+            {tr("home.queue-open")}
           </Link>
         </div>
         <QueuePanel limit={5} />
@@ -345,13 +376,11 @@ export function Home() {
             <Settings size={18} />
           </div>
           <div style={{ flex: 1, minWidth: 220 }}>
-            <div className="tool-name">User settings</div>
-            <div className="tool-desc">
-              Theme, file-size limits, queue depth, backend endpoint and privacy controls.
-            </div>
+            <div className="tool-name">{tr("home.settings-name")}</div>
+            <div className="tool-desc">{tr("home.settings-desc")}</div>
           </div>
           <Link className="btn" to="/settings">
-            Open Settings <ArrowRight size={14} />
+            {tr("home.settings-open")} <ArrowRight size={14} />
           </Link>
         </div>
       </section>

@@ -119,7 +119,8 @@ Files never leave the device in browser-only mode.
 backend/
 ├── app/
 │   ├── main.py            # FastAPI app, CORS, rate limit, error mapping,
-│   │                      #   /api/jobs*, /api/models, /api/health
+│   │                      #   /api/jobs*, /api/models, /api/health,
+│   │                      #   /api/download/providers + /resolve
 │   ├── config.py          # env-driven settings (no secrets in code)
 │   ├── jobs.py            # job store + workers: progress, cancel, retry,
 │   │                      #   system-check handler, host model detection

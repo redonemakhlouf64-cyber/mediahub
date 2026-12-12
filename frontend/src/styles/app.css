@@ -924,3 +924,102 @@
 .design-recipe-hint {
   opacity: 0.85;
 }
+
+/* ---------------------------------------------------- downloader workflow */
+.dl-steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+.dl-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  color: var(--text-tertiary);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+.dl-step.on {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.dl-step.done {
+  color: var(--ok);
+  border-color: color-mix(in srgb, var(--ok) 45%, transparent);
+}
+.dl-step-n {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--glass-border);
+  font-size: 10px;
+  font-weight: 700;
+}
+.dl-step.on .dl-step-n {
+  background: var(--accent);
+  color: #fff;
+}
+.dl-step.done .dl-step-n {
+  background: transparent;
+}
+.dl-step-sep {
+  opacity: 0.55;
+}
+.dl-formats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dl-format {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--r-sm);
+  background: var(--bg-sunken);
+  cursor: pointer;
+}
+.dl-format.on {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent) inset;
+}
+.dl-format input {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  accent-color: var(--accent);
+}
+.dl-format-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}

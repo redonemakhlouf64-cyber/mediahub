@@ -4,6 +4,7 @@ Endpoints:
   GET    /api/health          liveness + component availability
   GET    /api/capabilities    providers, ffmpeg, hardware detection
   GET    /api/models          honest model availability (real detection)
+  GET    /api/download/providers truthful per-provider status listing
   POST   /api/download/resolve URL → provider detection + format listing
   POST   /api/jobs            submit a job to the in-memory queue
   GET    /api/jobs            list queued/running/finished jobs
@@ -32,7 +33,7 @@ from .jobs import (
     detect_models,
 )
 from .providers.base import ProviderUnavailable
-from .providers.registry import PROVIDERS, resolve
+from .providers.registry import PROVIDERS, REGISTRY_ERRORS, provider_statuses, resolve
 
 APP_START = time.time()
 VERSION = "0.1.0"
@@ -86,6 +87,8 @@ def health() -> dict:
         "ffmpeg": shutil.which("ffmpeg") is not None,
         "providers_available": sum(1 for p in PROVIDERS if p.available),
         "providers_total": len(PROVIDERS),
+        # a module that failed to import is recorded, never hidden
+        "provider_errors": list(REGISTRY_ERRORS),
     }
 
 
@@ -112,7 +115,15 @@ def capabilities(request: Request) -> dict:
             gpu_name = None
     return {
         "providers": [
-            {"id": p.id, "name": p.name, "available": p.available} for p in PROVIDERS
+            {
+                "id": p.id,
+                "name": p.name,
+                "available": p.available,
+                "status": p.status,
+                "note": p.note,
+                "official": p.official,
+            }
+            for p in PROVIDERS
         ],
         "ffmpeg": {"present": ffmpeg is not None, "path": ffmpeg},
         "gpu": {"nvidia": nvidia is not None, "name": gpu_name},
@@ -122,6 +133,13 @@ def capabilities(request: Request) -> dict:
             "rate_limit_per_minute": settings.rate_limit_per_minute,
         },
     }
+
+
+@app.get("/api/download/providers")
+def download_providers() -> dict:
+    """Truthful status for every provider module (one broken module cannot
+    appear here as anything but an honest status or a recorded error)."""
+    return {"providers": provider_statuses(), "errors": list(REGISTRY_ERRORS)}
 
 
 @app.post("/api/download/resolve")

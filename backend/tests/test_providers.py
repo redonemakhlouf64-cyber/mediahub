@@ -4,12 +4,14 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.main import app
-from app.providers.base import ProviderUnavailable
+from app.providers.base import ALL_STATUSES, ProviderUnavailable
 from app.providers.registry import (
     ArchiveProvider,
     DirectProvider,
     YouTubeProvider,
+    _load_providers,
     detect,
+    provider_statuses,
     resolve,
 )
 
@@ -96,3 +98,80 @@ class TestAPI:
             "/api/download/resolve", json={"url": "http://127.0.0.1/a.mp4"}
         )
         assert r.status_code == 503
+
+
+class TestProviderStatuses:
+    """The six-status vocabulary must be used truthfully, per module."""
+
+    def test_every_status_in_vocabulary(self):
+        for p in provider_statuses():
+            assert p["status"] in ALL_STATUSES, p["id"]
+
+    def test_truthful_static_statuses(self):
+        by_id = {p["id"]: p for p in provider_statuses()}
+        # works end-to-end in this build
+        assert by_id["archive"]["status"] == "available"
+        # conditional: browser transfer depends on the host allowing CORS
+        assert by_id["direct"]["status"] == "limited"
+        # never bypasses authentication
+        assert by_id["linkedin"]["status"] == "auth_required"
+        # no reliable permitted extractor exists
+        assert by_id["threads"]["status"] == "unsupported"
+        # platform extractors are honestly not installed in this build
+        for pid in ("youtube", "tiktok", "instagram", "facebook", "reddit",
+                    "x", "pinterest", "vimeo", "dailymotion", "twitch",
+                    "soundcloud", "tumblr"):
+            assert by_id[pid]["status"] == "backend_required", pid
+
+    def test_every_provider_explains_itself(self):
+        for p in provider_statuses():
+            assert p["note"].strip(), f"{p['id']} has no honest note"
+            if p["status"] != "available":
+                # anything not fully available offers an official alternative
+                # or is a direct URL (no single official service)
+                if p["id"] != "direct":
+                    assert p["official"], f"{p['id']} offers no official alternative"
+
+    def test_available_flag_matches_status(self):
+        for p in provider_statuses():
+            assert p["available"] == (p["status"] in ("available", "limited"))
+
+    def test_providers_endpoint(self):
+        r = client.get("/api/download/providers")
+        assert r.status_code == 200
+        body = r.json()
+        assert len(body["providers"]) >= 16
+        assert body["errors"] == []
+        ids = {p["id"] for p in body["providers"]}
+        assert {"direct", "archive", "youtube", "threads", "linkedin"} <= ids
+
+    def test_honest_failure_messages_differ_by_status(self):
+        with pytest.raises(ProviderUnavailable) as li:
+            resolve("https://www.linkedin.com/in/someone")
+        assert "authenticated" in str(li.value).lower() and "never bypasses" in str(li.value).lower()
+        with pytest.raises(ProviderUnavailable) as th:
+            resolve("https://www.threads.net/@u/post/1")
+        assert "permitted" in str(th.value).lower()
+        with pytest.raises(ProviderUnavailable) as yt:
+            resolve("https://www.youtube.com/watch?v=x")
+        assert "not installed" in str(yt.value)
+
+    def test_one_broken_module_cannot_break_the_registry(self, monkeypatch):
+        import importlib
+
+        real_import = importlib.import_module
+
+        def fake_import(name, package=None):
+            if name == ".twitch":
+                raise ImportError("simulated broken provider module")
+            return real_import(name, package)
+
+        monkeypatch.setattr(
+            "app.providers.registry.importlib.import_module", fake_import
+        )
+        providers, errors = _load_providers()
+        assert len(providers) == len(provider_statuses()) - 1
+        assert any("twitch" in e for e in errors)
+        # detection still works for every surviving provider
+        assert detect("https://www.youtube.com/watch?v=x").id == "youtube"
+        assert detect("https://example.com/a.mp4").id == "direct"

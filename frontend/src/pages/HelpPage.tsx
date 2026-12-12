@@ -5,27 +5,24 @@ import { statusKey, useT } from "../i18n";
 
 export function HelpPage() {
   const t = useT();
-  const counts = TOOLS.reduce<Record<string, number>>((acc, t) => {
-    acc[t.status] = (acc[t.status] ?? 0) + 1;
+  const counts = TOOLS.reduce<Record<string, number>>((acc, tool) => {
+    acc[tool.status] = (acc[tool.status] ?? 0) + 1;
     return acc;
   }, {});
+  const usable = TOOLS.filter((tool) => isUsable(tool.status)).length;
 
   return (
     <div>
       <div className="page-head">
         <h1>{t("page.help")}</h1>
-        <p>
-          Kaleido Studio is an open-source (MIT) creative media platform: video editing,
-          image/audio processing, subtitles, design and downloader tools in one interface.
-        </p>
+        <p>{t("help.intro")}</p>
       </div>
 
       <div className="grid grid-2">
         <div className="card">
-          <div className="tool-name">Honest capability reporting</div>
+          <div className="tool-name">{t("help.honest-t")}</div>
           <div className="tool-desc">
-            Every tool carries one of seven statuses. Nothing is labelled complete unless a
-            real pipeline backs it:
+            {t("help.honest-d")}
             <div className="row wrap" style={{ gap: 6, marginTop: 10 }}>
               {Object.entries(counts).map(([s, n]) => (
                 <span key={s} className="pill pill-muted">
@@ -34,97 +31,82 @@ export function HelpPage() {
               ))}
             </div>
             <div style={{ marginTop: 10 }}>
-              {TOOLS.filter((t) => isUsable(t.status)).length} of {TOOLS.length} tools are
-              usable in this build.
+              {t("help.honest-count", { usable, total: TOOLS.length })}
             </div>
           </div>
         </div>
 
         <div className="card">
-          <div className="tool-name">Keyboard shortcuts</div>
-          <div className="table-wrap"><table className="table" style={{ marginTop: 8 }}>
-            <tbody>
-              <tr>
-                <td>Global search</td>
-                <td>
-                  <span className="kbd">Ctrl</span> <span className="kbd">K</span>
-                </td>
-              </tr>
-              <tr>
-                <td>Close dialog</td>
-                <td>
-                  <span className="kbd">Esc</span>
-                </td>
-              </tr>
-              <tr>
-                <td>Upload</td>
-                <td>
-                  Top bar <strong>Upload</strong> button
-                </td>
-              </tr>
-            </tbody>
-          </table></div>
+          <div className="tool-name">{t("help.shortcuts-t")}</div>
+          <div className="table-wrap">
+            <table className="table" style={{ marginTop: 8 }}>
+              <tbody>
+                <tr>
+                  <td>{t("help.sc-search")}</td>
+                  <td>
+                    <span className="kbd">Ctrl</span> <span className="kbd">K</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>{t("help.sc-close")}</td>
+                  <td>
+                    <span className="kbd">Esc</span>
+                  </td>
+                </tr>
+                <tr>
+                  <td>{t("help.sc-upload")}</td>
+                  <td>{t("help.sc-upload-d")}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <div className="card">
-          <div className="tool-name">Architecture at a glance</div>
+          <div className="tool-name">{t("help.arch-t")}</div>
           <div className="tool-desc">
-            <ul style={{ margin: "8px 0 0", paddingLeft: 18 }}>
+            <ul style={{ margin: "8px 0 0", paddingInlineStart: 18 }}>
               <li>
-                <strong>Frontend</strong>: React + Vite + TypeScript — static, deployable
-                anywhere, no vendor lock-in.
+                <strong>{t("help.arch-fe-t")}</strong>: {t("help.arch-fe-d")}
               </li>
               <li>
-                <strong>Browser pipelines</strong>: Canvas/WebGL, Web Audio, WebCodecs,
-                Web Workers, WASM.
+                <strong>{t("help.arch-pipes-t")}</strong>: {t("help.arch-pipes-d")}
               </li>
               <li>
-                <strong>Optional backend</strong>: Python + FastAPI + FFmpeg + queue for
-                extractors, transcoding and model inference.
+                <strong>{t("help.arch-be-t")}</strong>: {t("help.arch-be-d")}
               </li>
               <li>
-                <strong>Providers &amp; registry</strong>: download sources and AI models
-                are modular and independently disable-able.
+                <strong>{t("help.arch-reg-t")}</strong>: {t("help.arch-reg-d")}
               </li>
             </ul>
           </div>
         </div>
 
         <div className="card">
-          <div className="tool-name">Download policy</div>
-          <div className="tool-desc">
-            Only public content you are entitled to access. The app never bypasses
-            authentication, DRM, private accounts or anti-bot protections, and never
-            extracts undocumented internal streaming endpoints. A source that stops working
-            is marked unavailable instead of pretending to succeed.
-          </div>
+          <div className="tool-name">{t("help.policy-t")}</div>
+          <div className="tool-desc">{t("help.policy-d")}</div>
         </div>
 
         <div className="card">
-          <div className="tool-name">Getting started</div>
+          <div className="tool-name">{t("help.start-t")}</div>
           <div className="tool-desc">
             <div className="row wrap" style={{ gap: 8, marginTop: 8 }}>
               <Link className="btn btn-sm" to="/tools">
-                Tools catalog
+                {t("help.start-tools")}
               </Link>
               <Link className="btn btn-sm" to="/dashboard">
-                Dashboard
+                {t("help.start-dash")}
               </Link>
               <Link className="btn btn-sm" to="/settings">
-                Settings
+                {t("help.start-settings")}
               </Link>
             </div>
           </div>
         </div>
 
         <div className="card">
-          <div className="tool-name">Repository research</div>
-          <div className="tool-desc">
-            100+ open-source repositories were audited for license, security, dependencies
-            and fitness before integration. See <code>research/</code> and{" "}
-            <code>docs/REPOSITORY_RESEARCH.md</code> in the repository for the full
-            directory, license audit and rejected list.
-          </div>
+          <div className="tool-name">{t("help.research-t")}</div>
+          <div className="tool-desc">{t("help.research-d")}</div>
         </div>
       </div>
     </div>
