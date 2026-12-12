@@ -50,6 +50,8 @@ interface MediaInfo {
   duration_seconds?: number | null;
   note?: string | null;
   formats: RemoteFormat[];
+  /** True when the item has more files than we list (honest truncation). */
+  truncated?: boolean;
   checkedBy: "backend" | "local";
 }
 
@@ -156,6 +158,7 @@ async function resolveArchive(raw: string): Promise<MediaInfo> {
     duration_seconds: duration,
     note: "archive",
     formats,
+    truncated: files.length > MAX_ARCHIVE_FILES,
     checkedBy: "local",
   };
 }
@@ -265,7 +268,12 @@ export function Downloader() {
             note?: string | null;
             formats: RemoteFormat[];
           };
-          setMedia({ ...data, checkedBy: "backend" });
+          setMedia({
+            ...data,
+            formats: data.formats.slice(0, MAX_ARCHIVE_FILES),
+            truncated: data.formats.length > MAX_ARCHIVE_FILES,
+            checkedBy: "backend",
+          });
           setFormatId(data.formats[0]?.format_id ?? null);
           setPhase("resolved");
           return;
@@ -592,7 +600,7 @@ export function Downloader() {
           <fieldset style={{ border: 0, padding: 0, margin: "16px 0 0" }}>
             <legend className="small muted" style={{ marginBottom: 8 }}>
               {t("dl.formats")}
-              {media.formats.length > MAX_ARCHIVE_FILES && (
+              {media.truncated && (
                 <span> — {t("dl.formats-truncated", { n: MAX_ARCHIVE_FILES })}</span>
               )}
             </legend>
