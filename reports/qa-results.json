@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T14:03:00+00:00",
+  "generated_at": "2026-12-12T16:50:00+00:00",
   "environment": {
     "platform": "android (Termux)",
     "node": "v22.23.5",
@@ -21,24 +21,26 @@
     },
     "tests": {
       "command": "npx vitest run",
-      "files": 52,
-      "passed": 573,
+      "files": 54,
+      "passed": 611,
       "failed": 0,
-      "duration_seconds": 166,
-      "status": "pass"
+      "duration_seconds": 136,
+      "status": "pass",
+      "note": "includes +38 new tests: provider detection/status/lockstep (parses backend provider modules) and Downloader workflow paths"
     },
     "build": {
       "command": "npm run build",
       "status": "pass",
-      "duration_seconds": 17.31
+      "duration_seconds": 16.66
     }
   },
   "backend": {
     "tests": {
       "command": "pytest -q",
-      "passed": 42,
+      "passed": 49,
       "failed": 0,
-      "status": "pass"
+      "status": "pass",
+      "note": "includes +7 provider-status tests (vocabulary, endpoint, per-status messages, broken-module isolation)"
     },
     "lint": {
       "command": ".venv/bin/pyflakes app tests",
@@ -47,13 +49,13 @@
     }
   },
   "i18n": {
-    "dictionary_keys": 141,
+    "dictionary_keys": 305,
     "languages": [
       "en",
       "ar"
     ],
-    "parity": "pass — both directions, no empty values, Arabic script verified, status/category key coverage complete",
-    "rtl": "pass — document lang/dir switch (unit + Layout integration tests) and live /?lang=ar screenshots"
+    "parity": "pass — both directions, no empty values, Arabic script verified, status/category key coverage complete; this round added 164 keys (Downloader workflow + provider notes/statuses, Home incl. onboarding, Help, Dashboard, Settings, Queue, Favorites)",
+    "rtl": "pass — document lang/dir switch (unit + Layout integration tests) and live /?lang=ar screenshots; Help/Settings privacy lists converted to paddingInlineStart"
   },
   "browser_verification": {
     "viewport_matrix_px": [
@@ -67,12 +69,13 @@
     ],
     "horizontal_overflow": false,
     "pages": [
-      "home",
+      "home (incl. first-visit onboarding card)",
+      "/downloader at 320/390/768/1024 (six-step workflow, status pills, provider grid)",
       "/video-editor (mobile layout)",
       "/video-editor (desktop workspace)"
     ],
-    "rtl_live": "pass — /?lang=ar at 390px: closed drawer, fully Arabic shell (led to fixing a physical-transform drawer bug)",
-    "method": "rendered screenshots of the deployed production site at each viewport width"
+    "rtl_live": "pass — /?lang=ar at 390px: closed drawer, fully Arabic shell (led to fixing a physical-transform drawer bug); /?lang=ar#/downloader renders mirrored steps, Arabic notes/pills",
+    "method": "rendered screenshots of the deployed production site at each viewport width; workflow interactions covered by 38 RTL/jsdom tests (no Playwright available on Termux)"
   },
   "research_integrity": {
     "command": "python3 scripts/merge_research.py",
